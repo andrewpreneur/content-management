@@ -16,3 +16,11 @@ Instagram basic for reels and ads, V1–V8 for podcast clips, never touch the vo
 | Looking for another skill | `awesome-video-skills/README.md` (catalog) | index |
 
 Rules: no 100% AI talking heads; outputs go to Drive with tools/drive_upload.py; report timings in data.minutes.
+
+## Lessons from the Nov 29 benchmark (Pod3)
+- 4K/HEVC sources: make a 1080p proxy first (`ffmpeg -i src -vf scale=-2:1080 -c:v libx264 -crf 18 -preset veryfast proxy.mp4`), edit
+  the proxy, and only touch the original for a final cut. Re-encoding 4K three times was 80% of a 24-minute job.
+- Loudness: LINEAR gain only (measure with loudnorm print_format=json, then `loudnorm=...:linear=true` or a plain `volume=` gain).
+  Never dynamic loudnorm/compression on the voice. If linear can't reach -14 LUFS without clipping, stop at -1 dBTP and say so.
+- Fast multi-person podcasts have few long pauses: tighten at cuts instead (engine tools/tighten_cuts.py), not silence removal.
+- faster-whisper small.en int8 on 4 CPUs ≈ 2.8× realtime; tiny.en for a first pass.
