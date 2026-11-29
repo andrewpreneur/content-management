@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Your Content System welcome</title><style>
+@font-face{font-family:ID;src:url(../../styles/saassuite/fonts/InterDisplay-Bold.ttf);font-weight:800}
+@font-face{font-family:ID;src:url(../../styles/saassuite/fonts/InterDisplay-SemiBold.ttf);font-weight:700}
+@font-face{font-family:ID;src:url(../../styles/saassuite/fonts/InterDisplay-SemiBold.ttf);font-weight:600}
+@font-face{font-family:ID;src:url(../../styles/saassuite/fonts/InterDisplay-Medium.ttf);font-weight:500}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F6F5F2;font-family:ID;color:#141418}
+#stage{position:absolute;inset:0;overflow:hidden;background:#F6F5F2}
+#bg{position:absolute;inset:0;overflow:hidden}
+#grid{position:absolute;inset:0;background-image:radial-gradient(rgba(20,20,40,.085) 1.6px,transparent 1.6px);background-size:48px 48px}
+#dark{position:absolute;inset:0;background:radial-gradient(1200px 800px at 50% 42%,rgba(255,255,255,.045),transparent 70%),#0B0B10;opacity:0}
+#world{position:absolute;inset:0}
+/* captions: Inter Display Bold, no box, no outline, no colour. Ink on light scenes, white on dark scenes (coordinator, Nov 29: readability on a light UI explainer) */
+#cap{position:absolute;left:50%;bottom:142px;white-space:nowrap;z-index:50;font:800 54px ID;letter-spacing:-.025em;color:#141418}
+#cap.dk{color:#fff}
+#cap .w{display:inline-block}
+</style></head><body><div id="stage"><div id="bg"><div id="grid"></div></div><div id="dark"></div><div id="world"></div><div id="cap" data-qa="caption"></div></div>
+<script src="../../styles/saassuite/lib.js"></script><script src="build/timing.js"></script><script src="engine.js"></script></body></html>
