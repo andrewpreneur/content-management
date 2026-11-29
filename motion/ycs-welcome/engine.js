@@ -382,7 +382,7 @@ const SCN = [
   { at: 'into posts', type: 'grind', tr: 'up', id: 'grind', z: 1.06 },
   { at: 'So this is', type: 'onePlace', tr: 'left', id: 'oneplace', z: 1.06 },
   { at: 'Drop one video', type: 'drive', tr: 'zoom', id: 'drive', z: 1.1 },
-  { at: 'Your AI agent', type: 'multiply', tr: 'left', id: 'multiply', z: 1.0 },
+  { at: 'Claude Code cuts', type: 'multiply', tr: 'left', id: 'multiply', z: 1.0 },
   { at: 'Short clips', type: 'formats', tr: 'up', id: 'formats', z: 1.03 },
   { at: 'Got a long', type: 'longform', tr: 'zoom', id: 'longform', z: 1.04 },
   { at: 'But nothing goes', type: 'gate', tr: 'up', id: 'gate', z: 1.08 },

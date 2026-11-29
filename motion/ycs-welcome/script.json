@@ -1,24 +1,87 @@
 {
- "voice": {"id": "iP95p4xoKVk53GoZ742B", "name": "Chris (ElevenLabs premade)", "model": "eleven_multilingual_v2",
-           "settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": true, "speed": 1.04}},
- "lead": 0.9, "gap": 0.32, "chapterGap": 0.6, "tail": 3.4,
+ "voice": {
+  "id": "r1KmysJdVYZjJCm4mL3b",
+  "name": "Jessica - Playful, Bright, Warm (ElevenLabs, American, conversational, upbeat)",
+  "model": "eleven_multilingual_v2",
+  "settings": {
+   "stability": 0.35,
+   "similarity_boost": 0.8,
+   "style": 0.4,
+   "use_speaker_boost": true,
+   "speed": 1.03
+  }
+ },
+ "lead": 0.9,
+ "gap": 0.32,
+ "chapterGap": 0.6,
+ "tail": 3.4,
  "lines": [
-  {"ch": 1, "t": "Welcome to Your Content System."},
-  {"ch": 1, "t": "You already record videos. But turning one video into posts for every platform can eat your whole week."},
-  {"ch": 1, "t": "So this is the one place that does it for you."},
-  {"ch": 2, "t": "Drop one video in your Google Drive. Your AI agent, Claude Code, cuts it into 20+ posts."},
-  {"ch": 2, "t": "Short clips, carousels and captions, all in your style."},
-  {"ch": 2, "t": "Got a long video? It edits it for YouTube, with an intro and a thumbnail."},
-  {"ch": 3, "t": "But nothing goes out until you say so. Everything lands on a smart calendar, and you approve it."},
-  {"ch": 3, "t": "Once you do, it posts to Instagram, TikTok, YouTube, Facebook and LinkedIn through your own connections."},
-  {"ch": 3, "t": "Need something else? Ask your agent in Chat."},
-  {"ch": 4, "t": "Running an agency? Put the whole thing under your own name, logo, colors and domain."},
-  {"ch": 4, "t": "Every client gets a sub account. They connect their socials and approve. You run everything."},
-  {"ch": 5, "t": "Here's how we'll set it up. First, brand it."},
-  {"ch": 5, "t": "Then connect your Google Drive script. Do that one on a computer."},
-  {"ch": 5, "t": "Connect Claude Code. Make your first post."},
-  {"ch": 5, "t": "Approve it, post it, and invite your first client."},
-  {"ch": 6, "t": "Let's set it up. It takes about ten minutes."}
+  {
+   "ch": 1,
+   "t": "Welcome to Your Content System."
+  },
+  {
+   "ch": 1,
+   "t": "You already record videos. But turning one video into posts for every platform can eat your whole week."
+  },
+  {
+   "ch": 1,
+   "t": "So this is the one place that does it for you."
+  },
+  {
+   "ch": 2,
+   "t": "Drop one video in your Google Drive. Your AI agent, Claude Code, cuts it into 20+ posts."
+  },
+  {
+   "ch": 2,
+   "t": "Short clips, carousels and captions, all in your style."
+  },
+  {
+   "ch": 2,
+   "t": "Got a long video? It edits it for YouTube, with an intro and a thumbnail."
+  },
+  {
+   "ch": 3,
+   "t": "But nothing goes out until you say so. Everything lands on a smart calendar, and you approve it."
+  },
+  {
+   "ch": 3,
+   "t": "Once you do, it posts to Instagram, TikTok, YouTube, Facebook and LinkedIn through your own connections."
+  },
+  {
+   "ch": 3,
+   "t": "Need something else? Ask your agent in Chat."
+  },
+  {
+   "ch": 4,
+   "t": "Running an agency? Put the whole thing under your own name, logo, colors and domain."
+  },
+  {
+   "ch": 4,
+   "t": "Every client gets a sub account. They connect their socials and approve. You run everything."
+  },
+  {
+   "ch": 5,
+   "t": "Here's how we'll set it up. First, brand it."
+  },
+  {
+   "ch": 5,
+   "t": "Then connect your Google Drive script. Do that one on a computer."
+  },
+  {
+   "ch": 5,
+   "t": "Connect Claude Code. Make your first post."
+  },
+  {
+   "ch": 5,
+   "t": "Approve it, post it, and invite your first client."
+  },
+  {
+   "ch": 6,
+   "t": "Let's set it up. It takes about ten minutes."
+  }
  ],
- "say": {"20+": "twenty plus"}
+ "say": {
+  "20+": "twenty plus"
+ }
 }

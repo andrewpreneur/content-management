@@ -1,6 +1,6 @@
 # Your Content System: welcome video script (final, as voiced)
 
-Voice: ElevenLabs "Chris" (premade, casual American male), eleven_multilingual_v2, speed 1.04. 79.6 s.
+Voice: ElevenLabs "Jessica - Playful, Bright, Warm" (`r1KmysJdVYZjJCm4mL3b`, American, conversational, upbeat), eleven_multilingual_v2, stability 0.35, style 0.4, speed 1.03. 77.7 s. The script is unchanged from v2.
 Shape: problem (but) → the one place (therefore) → what it does → the approval turn (but) → posting (therefore) → agencies → setup steps → close.
 
 | # | Scene | Line |

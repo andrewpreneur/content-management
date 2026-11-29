@@ -16,7 +16,7 @@ cues = [c for c in C['sfx'] if c['kind'] in KIND]
 files = sorted({KIND[c['kind']][0] for c in cues})
 ins = ['-i', str(B / 'voice.wav'), '-i', str(B / 'music.mp3')] + sum([['-i', str(SFXD / f)] for f in files], [])
 f = [f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={D}[vo]", "[vo]asplit=2[vo1][vo2]",
-     f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{D},afade=t=in:d=1.0,afade=t=out:st={D-2.8}:d=2.8,loudnorm=I=-14:TP=-2:linear=true,volume=0.24[mu]",
+     f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{D},afade=t=in:d=1.0,afade=t=out:st={D-2.8}:d=2.8,loudnorm=I=-14:TP=-2:linear=true,volume=0.17[mu]",
      "[mu][vo2]sidechaincompress=threshold=0.05:ratio=3:attack=40:release=500[mud]"]
 for j, fl in enumerate(files):
     n = sum(1 for c in cues if KIND[c['kind']][0] == fl)
@@ -32,7 +32,7 @@ fc = ';'.join(f)
 def run(extra, out):
     return subprocess.run(['ffmpeg', '-hide_banner', '-y', *ins, '-filter_complex', fc + ';[mx]' + extra + '[o]', '-map', '[o]', '-ar', '48000', str(out)], capture_output=True, text=True)
 r = run('loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', B / 'm1.wav')
-j = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1]); g = -14 - float(j["input_i"]) + 0.8
+j = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1]); g = -14 - float(j["input_i"]) + 0.4
 print('in', j['input_i'], 'tp', j['input_tp'], 'gain', round(g, 2))
 r = run(f"volume={g:.2f}dB,alimiter=limit=0.74:attack=3:release=50:level=false", B / 'mix.wav')
 print('ok' if r.returncode == 0 else r.stderr[-800:]); (B / 'm1.wav').unlink(missing_ok=True)
