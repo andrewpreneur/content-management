@@ -22,6 +22,8 @@ PACKS = {
     'explainer.tar.gz': (['tools/explainer_render.mjs', 'tools/explainer_setup.sh', 'tools/explainer_measure.py', 'tools/explainer_qa.mjs', 'tools/explainer_data.py', 'tools/explainer_selftest.sh', 'tools/drive_upload.py', 'docs/sops/13-explainer-from-zip.md', 'docs/sops/14-video-projects.md', 'tools/remix.py', 'styles/README.md'],
                          [], b"Your Content System explainer kit. Follow docs/sops/13-explainer-from-zip.md. Needs node 18+, ffmpeg, python3 + numpy/scipy/pillow (bash tools/explainer_setup.sh installs Playwright + Chromium).\n"),
 }
+# Video skills kit (Nov 29): ghost-editor, claude-shorts, ffmpeg-skill, HyperFrames (+craft), catalog; setup.sh installs them + whisper/yt-dlp.
+PACKS['video-skills.tar.gz'] = ([], ['vendor/video-skills'], b"Video skills kit. Run: bash vendor/video-skills/setup.sh, then read vendor/video-skills/ROUTING.md.\n")
 # Style packs: one download each (styles/<id>/ -> style-<id>.tar.gz, unpacked as style/). Every video job links exactly one.
 STYLES = sorted(p.name for p in (R / 'styles').iterdir() if p.is_dir()) if (R / 'styles').exists() else []
 for _id in STYLES:
