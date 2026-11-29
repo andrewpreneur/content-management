@@ -12,6 +12,8 @@ mkdir -p "$SK/ffmpeg-skill" && cp -r "$HERE/ffmpeg-skill/." "$SK/ffmpeg-skill/"
 for d in "$HERE"/hyperframes/*/ "$HERE"/hyperframes-craft/*/; do [ -f "$d/SKILL.md" ] && link "${d#$HERE/}" "$(basename "$d")"; done
 cp "$HERE/ROUTING.md" "$SK/VIDEO-SKILLS-ROUTING.md"
 command -v ffmpeg >/dev/null || { (sudo -n apt-get update -qq && sudo -n apt-get install -y -qq ffmpeg) 2>/dev/null || apt-get install -y -qq ffmpeg 2>/dev/null || echo "!! ffmpeg missing: install it"; }
-python3 -m pip install -q --upgrade yt-dlp faster-whisper openai-whisper 2>/dev/null || python3 -m pip install -q --break-system-packages --upgrade yt-dlp faster-whisper openai-whisper || echo "!! pip install failed"
+# faster-whisper covers transcription (no PyTorch). openai-whisper pulls PyTorch (~2 min): only with WITH_OPENAI_WHISPER=1.
+PKGS="yt-dlp faster-whisper"; [ "${WITH_OPENAI_WHISPER:-0}" = 1 ] && PKGS="$PKGS openai-whisper"
+python3 -m pip install -q --upgrade $PKGS 2>/dev/null || python3 -m pip install -q --break-system-packages --upgrade $PKGS || echo "!! pip install failed"
 command -v node >/dev/null && echo "node $(node -v) ok (HyperFrames: npx hyperframes …)" || echo "!! node 18+ missing: HyperFrames and claude-shorts captions need it"
 echo "video skills installed in $SK: $(ls "$SK" | wc -l) entries"
