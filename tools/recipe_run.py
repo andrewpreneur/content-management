@@ -198,7 +198,8 @@ def main():
     job = json.loads(Path(a.job).read_text()); o = job.get("options") or {}
     R = merge(DEFAULT, o.get("recipe") or {})
     if R["kind"] != "talking_head_short": raise SystemExit(f"unknown recipe kind {R['kind']}")
-    name = re.sub(r"[^\w .()+-]", "", str(job.get("name") or "video"))[:70].strip() or "video"
+    name = re.sub(r"\.(mov|mp4|m4v|mkv|avi|webm)$", "", str(job.get("name") or "video"), flags=re.I)
+    name = re.sub(r"[^\w .()+-]", "", name)[:70].strip() or "video"
     os.makedirs(a.out, exist_ok=True)
     sw, sh, dur = probe(a.video)
     log("transcribing"); words, sents = transcribe(a.video); T["transcribe_s"] = round(time.time() - t0, 1)
