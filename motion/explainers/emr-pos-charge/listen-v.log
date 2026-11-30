@@ -1,0 +1,52 @@
+{
+ "file": "emr-pos-charge-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.02,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 36.8,
+  "last_word": "menu.",
+  "last_word_end": 34.74,
+  "gap_after_voice": 2.06,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 7.0,
+  "last3s_rms": [
+   -17.7,
+   -13.0,
+   -13.1,
+   -26.2,
+   -21.5,
+   -19.4,
+   -18.1,
+   -15.7,
+   -24.9,
+   -31.7,
+   -34.7,
+   -39.3,
+   -35.7,
+   -35.7,
+   -42.6,
+   -42.5,
+   -44.8,
+   -40.3,
+   -46.6,
+   -46.5,
+   -45.5,
+   -48.5,
+   -52.0,
+   -54.2,
+   -57.9,
+   -63.3,
+   -73.8,
+   -110.4,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

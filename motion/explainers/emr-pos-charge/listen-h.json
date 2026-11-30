@@ -1,0 +1,112 @@
+{
+ "file": "emr-pos-charge-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.02,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the charge feature on the EMR. It's built for checkout at the chair, so you can take payment with a card on file, a card reader, or a payment link without leaving the room. First, open in room from the left menu. This is where you pick a patient, then choose an action, like check -in, photos, or forms. Then, pick the patient and click charge at the bottom. That takes payment for today's treatment, right there in the room. And that's it! If you get stuck, open support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Charge feature on the EMR.",
+    "start": 0.35,
+    "end": 4.07,
+    "rise": -0.179,
+    "land": -0.307,
+    "ok": true
+   },
+   {
+    "text": "It's built for check-out at the chair, so you can take payment with a card on file, a card reader or a payment link, without leaving the room.",
+    "start": 4.48,
+    "end": 12.48,
+    "rise": -0.221,
+    "land": -0.287,
+    "ok": true
+   },
+   {
+    "text": "First, open In-Room from the left menu.",
+    "start": 12.86,
+    "end": 16.1,
+    "rise": -0.151,
+    "land": -0.15,
+    "ok": true
+   },
+   {
+    "text": "This is where you pick a patient, then choose an action, like check in, photos or forms.",
+    "start": 16.38,
+    "end": 22.06,
+    "rise": 0.104,
+    "land": 0.436,
+    "ok": true
+   },
+   {
+    "text": "Then pick the patient and click Charge at the bottom.",
+    "start": 22.44,
+    "end": 25.88,
+    "rise": -0.211,
+    "land": -0.271,
+    "ok": true
+   },
+   {
+    "text": "That takes payment for today's treatment, right there in the room.",
+    "start": 26.12,
+    "end": 29.32,
+    "rise": -0.187,
+    "land": -0.333,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 29.75,
+    "end": 34.31,
+    "rise": -0.207,
+    "land": -0.369,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 35.97,
+  "last_word": "menu.",
+  "last_word_end": 33.92,
+  "gap_after_voice": 2.05,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 10.2,
+  "last3s_rms": [
+   -17.6,
+   -12.6,
+   -13.4,
+   -29.6,
+   -19.9,
+   -20.1,
+   -17.9,
+   -15.8,
+   -26.5,
+   -31.3,
+   -32.6,
+   -33.4,
+   -40.5,
+   -45.8,
+   -41.3,
+   -38.9,
+   -35.5,
+   -45.6,
+   -51.6,
+   -46.4,
+   -44.8,
+   -42.4,
+   -50.4,
+   -53.5,
+   -57.0,
+   -60.2,
+   -71.9,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

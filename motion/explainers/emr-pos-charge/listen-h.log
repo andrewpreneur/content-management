@@ -1,0 +1,52 @@
+{
+ "file": "emr-pos-charge-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.02,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 35.97,
+  "last_word": "menu.",
+  "last_word_end": 33.92,
+  "gap_after_voice": 2.05,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 10.2,
+  "last3s_rms": [
+   -17.6,
+   -12.6,
+   -13.4,
+   -29.6,
+   -19.9,
+   -20.1,
+   -17.9,
+   -15.8,
+   -26.5,
+   -31.3,
+   -32.6,
+   -33.4,
+   -40.5,
+   -45.8,
+   -41.3,
+   -38.9,
+   -35.5,
+   -45.6,
+   -51.6,
+   -46.4,
+   -44.8,
+   -42.4,
+   -50.4,
+   -53.5,
+   -57.0,
+   -60.2,
+   -71.9,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

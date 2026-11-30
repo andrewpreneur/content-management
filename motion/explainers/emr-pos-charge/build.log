@@ -1,0 +1,14 @@
+  take desktop#1 (seed 11): 5 lines, rising endings in: ['s1']
+  take desktop#2 (seed 23): 5 lines, rising endings in: none
+  take phone#1 (seed 11): 2 lines, rising endings in: ['s1m']
+  take phone#2 (seed 23): 2 lines, rising endings in: none
+intro   3.77s  Today I'm going to show you the Charge feature on the EMR.
+why     8.11s  It's built for check-out at the chair, so you can take payment with a card on file, a card reader or a payment link, without leaving the room.
+s1      9.31s  First, open In-Room from the left menu. This is where you pick a patient, then choose an action, like check in, photos or forms.
+s1m     9.75s  First, open the menu and tap In-Room. This is where you pick a patient, then choose an action, like check in, photos or forms.
+s2      6.99s  Then pick the patient and click Charge at the bottom. That takes payment for today's treatment, right there in the room.
+s2m     7.39s  Then pick the patient and tap the big Charge button. That takes payment for today's treatment, right there in the room.
+outro   4.67s  And that's it, if you get stuck, open Support and chat from the menu.
+wrote /home/user/content-management/motion/explainers/emr-pos-charge/audio/lines.json (50.0 s of speech)
+wrote /home/user/content-management/motion/explainers/emr-pos-charge/data.js (5 screenshots, 7 lines)
+ready: /home/user/content-management/motion/explainers/emr-pos-charge
