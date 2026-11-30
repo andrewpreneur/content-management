@@ -175,19 +175,27 @@ def build_ass(path, words, total, plan, R, W=1080, H=1920):
 
 
 def render(src, ranges, ass, out, R, sw, sh):
-    parts, n = [], len(ranges)
-    for i, (a, b) in enumerate(ranges):
-        parts.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS[a{i}]")
-    cat = "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac]"
+    """Cut each piece on its own (seek, crop/scale to 1080x1920), join them, then captions + loudness in one pass.
+    One filter graph that trims a 4K source many times holds raw 4K frames in memory and gets killed (Nov 30)."""
     if sw / sh > 9 / 16 + 0.01:   # wider than 9:16: centre crop
         frame = "crop=trunc(ih*9/16/2)*2:ih,scale=1080:1920"
     else:                         # already vertical (or taller): fit and pad
         frame = "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:black"
-    fc = ";".join(parts) + ";" + cat + f";[vc]{frame},setsar=1,ass={ass}:fontsdir={FONTS}[vo];[ac]loudnorm=I={R['audio']['lufs']}:TP=-1.5:LRA=11[ao]"
-    Path("/tmp/rr_fc.txt").write_text(fc)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex_script", "/tmp/rr_fc.txt", "-map", "[vo]", "-map", "[ao]",
+    tmp = Path("/tmp/rr_parts"); tmp.mkdir(exist_ok=True)
+    for f in tmp.glob("*"): f.unlink()
+    lst = []
+    for i, (a, b) in enumerate(ranges):
+        part = tmp / f"p{i:04d}.mkv"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", src, "-t", f"{b - a:.3f}",
+                        "-vf", f"{frame},setsar=1,fps=30", "-af", "aresample=48000", "-ac", "2",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", str(part)], check=True)
+        lst.append(f"file '{part}'")
+    (tmp / "list.txt").write_text("\n".join(lst) + "\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
+                    "-vf", f"ass={ass}:fontsdir={FONTS}", "-af", f"loudnorm=I={R['audio']['lufs']}:TP=-1.5:LRA=11",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
+    for f in tmp.glob("*"): f.unlink()
 
 
 def main():
