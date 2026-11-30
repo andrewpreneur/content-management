@@ -29,7 +29,8 @@ from a "Watch how" button, often on a phone, often on mute. Approved source: the
 The kit's script gives the facts; SCRIPT.md gives the wording.
 
 ## Sound
-One calm, friendly ElevenLabs voice (the brand's voice from the job when given) (the In-Room video used "Kalala – Calm & Friendly"), one clip per line with word timings;
+One calm, friendly ElevenLabs voice (the brand's voice from the job when given; EMR explainers since Nov 30: Claire on eleven_v4, see
+`docs/voices.md`), voiced as ONE take and cut into one clip per line with word timings (`tools/explainer_tts.py`);
 captions come from those word timings. Light music bed ≈ −24 LUFS under the voice, fading out under the outro. Final mix −16 LUFS.
 
 ## Using the example
