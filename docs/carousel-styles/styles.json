@@ -1,0 +1,116 @@
+[
+ {
+  "id": "split-screen",
+  "name": "Split screen",
+  "about": "Two stacked frames per slide with subtitle-style white captions; frames from the person's own video.",
+  "best_for": "talking head video",
+  "refs": [
+   "refs/split-screen-1.jpg",
+   "refs/split-screen-2.jpg",
+   "refs/split-screen-3.jpg",
+   "refs/split-screen-4.jpg",
+   "refs/split-screen-5.jpg",
+   "refs/split-screen-6.jpg",
+   "refs/split-screen-7.jpg",
+   "refs/split-screen-8.jpg",
+   "refs/split-screen-9.jpg"
+  ],
+  "slide": "1080x1350"
+ },
+ {
+  "id": "illustrated",
+  "name": "Illustrated",
+  "about": "Full-bleed illustration per slide, headline inside the art.",
+  "best_for": "ideas, metaphors",
+  "refs": [
+   "refs/illustrated-1.jpg",
+   "refs/illustrated-2.jpg",
+   "refs/illustrated-3.jpg",
+   "refs/illustrated-4.jpg",
+   "refs/illustrated-5.jpg",
+   "refs/illustrated-6.jpg",
+   "refs/illustrated-7.jpg",
+   "refs/illustrated-8.jpg",
+   "refs/illustrated-9.jpg"
+  ],
+  "slide": "1080x1350"
+ },
+ {
+  "id": "this-vs-that",
+  "name": "This vs that",
+  "about": "Comparison on every slide: vs, strike-through, arrows, before/after.",
+  "best_for": "myths, mistakes, upgrades",
+  "refs": [
+   "refs/this-vs-that-1.jpg",
+   "refs/this-vs-that-2.jpg",
+   "refs/this-vs-that-3.jpg",
+   "refs/this-vs-that-4.jpg",
+   "refs/this-vs-that-5.jpg",
+   "refs/this-vs-that-6.jpg",
+   "refs/this-vs-that-7.jpg",
+   "refs/this-vs-that-8.jpg",
+   "refs/this-vs-that-9.jpg"
+  ],
+  "slide": "1080x1350"
+ },
+ {
+  "id": "minimal-text",
+  "name": "Minimal text",
+  "about": "Plain background, one short serif/typewriter statement, lots of space.",
+  "best_for": "opinions, confessions, lessons",
+  "refs": [
+   "refs/minimal-text-1.jpg",
+   "refs/minimal-text-2.jpg",
+   "refs/minimal-text-3.jpg",
+   "refs/minimal-text-4.jpg",
+   "refs/minimal-text-5.jpg",
+   "refs/minimal-text-6.jpg",
+   "refs/minimal-text-7.jpg",
+   "refs/minimal-text-8.jpg",
+   "refs/minimal-text-9.jpg"
+  ],
+  "slide": "1080x1350"
+ },
+ {
+  "id": "text-on-photo",
+  "name": "Text on photo",
+  "about": "Casual real photo of the person, one white line of text over it.",
+  "best_for": "personal stories",
+  "refs": [
+   "refs/text-on-photo-1.jpg",
+   "refs/text-on-photo-2.jpg",
+   "refs/text-on-photo-3.jpg",
+   "refs/text-on-photo-4.jpg",
+   "refs/text-on-photo-5.jpg",
+   "refs/text-on-photo-6.jpg",
+   "refs/text-on-photo-7.jpg",
+   "refs/text-on-photo-8.jpg",
+   "refs/text-on-photo-9.jpg"
+  ],
+  "slide": "1080x1350"
+ },
+ {
+  "id": "cutout-objects",
+  "name": "Cutout objects",
+  "about": "Cut-out objects around a bold headline on a light background; rankings, stacks.",
+  "best_for": "lists, rankings, tools",
+  "refs": [],
+  "slide": "1080x1350"
+ },
+ {
+  "id": "magazine-cover",
+  "name": "Magazine cover",
+  "about": "Editorial portrait, kicker + serif/condensed headline in the lower third.",
+  "best_for": "stories, news, quotes",
+  "refs": [],
+  "slide": "1080x1350"
+ },
+ {
+  "id": "youtube-thumbnail",
+  "name": "YouTube thumbnail",
+  "about": "Dramatic photo, dark gradient, huge condensed caps headline with one accent word, SWIPE FOR MORE.",
+  "best_for": "numbered lists, big claims",
+  "refs": [],
+  "slide": "1080x1350"
+ }
+]
