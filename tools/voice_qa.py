@@ -157,7 +157,9 @@ def main():
     elif cmd == 'video':                  # video MP4 DIR h|v → expected words from DIR/cues-<f>.json + DIR/audio/lines.json
         d = Path(a[2]); fmt = a[3]
         cues = json.loads((d / f'cues-{fmt}.json').read_text())['cues']; L = json.loads((d / 'audio/lines.json').read_text())
-        r = all_checks(f, ' '.join(L[k]['text'] for k, _ in cues))
+        # sentences from the SCRIPT (each line's own word timings placed at its cue), not from the transcript's punctuation
+        aw = [[w, t + s, t + e] for k, t in cues for w, s, e in L[k]['words']]
+        r = all_checks(f, ' '.join(L[k]['text'] for k, _ in cues), aw)
         r['ok'] = r['words']['ok'] and r['pitch']['ok'] and r['ending']['ok']
         (d / f'listen-{fmt}.json').write_text(json.dumps(r, indent=1))
         print(json.dumps({k: (v if k != 'words' else {x: y for x, y in v.items() if x != 'heard'}) for k, v in r.items() if k != 'pitch'}, indent=1))
