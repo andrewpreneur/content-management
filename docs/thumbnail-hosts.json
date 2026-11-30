@@ -1,0 +1,74 @@
+{
+ "5db5ce5c-95fd-41c8-a687-3375fa9540ae": {
+  "short": "5db5ce5c",
+  "w": 1386,
+  "h": 1400,
+  "cx": 572,
+  "top": 0,
+  "hh": 624,
+  "pose": "excited, pointing up-right"
+ },
+ "bc6aeee1-65c3-4d4e-9e35-e8b93768571f": {
+  "short": "bc6aeee1",
+  "w": 1400,
+  "h": 1249,
+  "cx": 936,
+  "top": 0,
+  "hh": 595,
+  "pose": "shocked, pointing up-left"
+ },
+ "c31a4bb7-3cf8-406b-bab1-3a3fb59cd242": {
+  "short": "c31a4bb7",
+  "w": 1400,
+  "h": 1243,
+  "cx": 990,
+  "top": 0,
+  "hh": 525,
+  "pose": "shocked, looking + pointing left"
+ },
+ "a75eec4b-034f-4c64-bc57-31ed0d983f01": {
+  "short": "a75eec4b",
+  "w": 1400,
+  "h": 954,
+  "cx": 717,
+  "top": 30,
+  "hh": 440,
+  "pose": "shocked, hands on head"
+ },
+ "cd3b5c6f-bc7c-42b2-993e-06c223b5926a": {
+  "short": "cd3b5c6f",
+  "w": 1400,
+  "h": 846,
+  "cx": 735,
+  "top": 0,
+  "hh": 367,
+  "pose": "flexing, shocked"
+ },
+ "aee885cd-9348-442b-8ed2-c9fe8afa1cbc": {
+  "short": "aee885cd",
+  "w": 1245,
+  "h": 1400,
+  "cx": 590,
+  "top": 0,
+  "hh": 591,
+  "pose": "skeptical, pointing right"
+ },
+ "0485b834-9756-42f2-b5de-f604b7f64731": {
+  "short": "0485b834",
+  "w": 1233,
+  "h": 1400,
+  "cx": 560,
+  "top": 0,
+  "hh": 540,
+  "pose": "thinking, looking up-right"
+ },
+ "f70dfc98-f0ff-4686-aa82-082036cb95d0": {
+  "short": "f70dfc98",
+  "w": 862,
+  "h": 1400,
+  "cx": 500,
+  "top": 22,
+  "hh": 452,
+  "pose": "confident smile, arms crossed"
+ }
+}

@@ -74,12 +74,33 @@ Skip to 3; `full` = the source video.
 bands, captions one line and in reading order, graphics on-brand (pack colours, accent used once per frame), text readable on a
 phone. Fix and re-render before uploading. Say in `notes` what you checked.
 
-## 3. Thumbnails (2-3 options)
-1280×720 JPG, ≤1.5 MB each. Built as HTML at 1280×720 and screenshotted (Playwright):
-- The speaker's most expressive frame from the video (face big, on one third), cut-out or on a clean background in the pack's palette.
-- 2-5 words of text that ADD to the title (never repeat it), Inter Display 800, huge; one accent colour.
-- Readable at 160 px wide (check by shrinking it). Vary the options (different frame / words / layout), don't make 3 copies.
-Send them in the report's `images` (`{base64, note}`); the app saves them and offers them on the approval card.
+## 3. Thumbnails (3 options): made WITH CODE from the brand's kit (Andrew, Nov 30)
+**Why this changed:** the first 6 uploads used frames grabbed from the video in a generic look and ignored the reference
+thumbnails Andrew picked. Never again: **no video frames, no AI image model, no layout you invented.**
+
+`input.json thumbKit` = `references` (his proven thumbnails, with ids), `headshots` (real photos of him, transparent cutouts
+first), `logos` (approved only). Use exactly these.
+1. Write 3 concepts (`data.thumbConcepts`, each with `ref` = the reference id it follows, a different reference each).
+   Headline 3-5 words that ADD to the title (never repeat it), one word in the yellow box. Truthful: only what the video shows.
+2. If the app says it renders them (brief: "Don't render images"), stop here. Otherwise compose them:
+   ```
+   python3 tools/thumb_compose.py setup --work th && python3 tools/thumb_compose.py kit --work th --input input.json
+   # crop the logo icon you need from th/logos/* into th/<name>.png (approved logos only)
+   # write th/concepts.py with add(...) per thumbnail (copy the closest one from tools/thumb_examples/*.py)
+   python3 tools/thumb_compose.py render --work th th/concepts.py
+   python3 tools/thumb_compose.py sheet --work th && python3 tools/thumb_compose.py report --work th
+   ```
+   For each concept, copy the reference's layout: where the host stands and how big (head ≈ 45% of the frame height),
+   text size/placement/colour (Anton, white on dark / black on light, yellow box), background (navy-to-black grid or
+   light grid / whiteboard), the hero object type (glossy app icon, phone with bubbles, notification cards, whiteboard,
+   chart), and the host's expression from the reference (shocked / pointing / skeptical / smiling): pick the headshot cutout
+   with that expression (docs/thumbnail-hosts.json lists the measured cutouts and their poses).
+3. LOOK at `th/contact_sheet.jpg` (each option beside its reference): text fully inside the frame, face not covered,
+   readable at 160 px wide, bottom-right corner clear, 3 options clearly different. Fix and re-render.
+4. Report `data.thumbnails` [{headline, ref, headshot, logo, layout, why}] + `images` in the same order (`th/report.json`
+   has both). The app rejects any image that doesn't name a reference + a real headshot (`kitThumbCheck`).
+
+The app never swaps a thumbnail that's already live on YouTube: Andrew presses "Use on YouTube" on the option he likes.
 
 ## 4. Titles, description, tags
 - 3 titles ≤ 60 characters: clear payoff + curiosity, true to the video, no ALL CAPS, no emoji spam. They pair with the thumbnails.
@@ -90,7 +111,7 @@ Send them in the report's `images` (`{base64, note}`); the app saves them and of
 `python3 tools/drive_upload.py put "_ENGINE/02-review/Ready for YouTube/<video name>" full.mp4 intro.mp4`
 Names: `<name> - ready for YouTube.mp4` (full) and `<name> - intro.mp4`. Then report:
 `data {full {driveId, name}, output {driveId, name} (the intro alone), introType, seconds (intro length), titles [3], description,
-tags, thumbnails [what each shows], notes}` + `images`.
+tags, thumbConcepts [3, each with ref], thumbnails [{headline, ref, headshot, logo, layout, why}], notes}` + `images`.
 
 ## Kind `longform.opening` (opening only, no thumbnails/titles)
 Steps 0, 1, 2b, look, upload; report `data {output, full, seconds, beats [{t, text, graphic}], notes}`.
