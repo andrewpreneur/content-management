@@ -1,5 +1,7 @@
 # Status — read this second (after CLAUDE.md)
 
+> **Newer and complete:** what the platform can do now → `docs/platform-features.md`; what was added and when (incl. every outside repo) → `docs/platform-history.md`. This file below is the Nov 5 snapshot.
+
 _Last updated: Nov 5, 2026 early AM (CT), overnight run_
 
 ## Working

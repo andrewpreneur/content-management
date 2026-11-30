@@ -53,6 +53,7 @@ Never publish a 100% AI talking-head video. Allowed: extra angles for a visual h
 - Video components, GSAP, Kokonut UI, 21st.dev and the video rules live in **andrewpreneur/andrews-components**. Skill `components-library`. Search there before building any new animation.
 
 ## Repo map
+- `docs/platform-history.md` — dated record of every feature, tool, style and outside repo added (add an entry when you ship). `docs/platform-features.md` — what the platform can do now. `vendor/README.md` — outside repos + licenses.
 - `content-engine/` — Cristian's content hub, imported (scripts, formats, hookpoint specs). Re-import: `tools/import_content_hub.py`.
 - `docs/brand.md` — positioning, pillars, series, weekly rhythm, **But/Therefore storytelling rule** (read before writing any content).
 - `docs/` — how the engine works: pages, connections, infrastructure, multiplier, AI rules, expansion, roadmap.

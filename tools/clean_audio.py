@@ -13,6 +13,7 @@ Engines
   Setup once: python3 -m venv work/dfenv && work/dfenv/bin/pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
               && work/dfenv/bin/pip install deepfilternet safetensors soundfile ; weights from huggingface.co/fal/DeepFilterNet3
   (env DF_PY = venv python, DF_MODEL = model dir with config.ini + checkpoints/).
+  Tested setup (Nov 30, Linux CPU, ~40x real time): see vendor/deepfilternet/README.md (Python 3.11 venv, torch 2.0.1 CPU).
 Use the cleaned WAV as the "source" in a voice ranges file for tools/sound_mix.py.
 """
 import argparse, os, subprocess, sys, tempfile
