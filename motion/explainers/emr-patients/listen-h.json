@@ -1,0 +1,112 @@
+{
+ "file": "emr-patients-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.023,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the Patience feature on the EMR. It's your patient list, so you can find anyone in seconds, add new patients, and see who's active or still unbooked. First, click Patience in the left menu. Then, search by name, email, or phone, or switch between groups, like All, Active, and Unbooked. Finally, click New Patient to add someone. They're saved here and in your CRM at the same time. And that's it! If you get stuck, open Support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Patients feature on the EMR.",
+    "start": 0.35,
+    "end": 4.11,
+    "rise": -0.296,
+    "land": -0.348,
+    "ok": true
+   },
+   {
+    "text": "It's your patient list, so you can find anyone in seconds, add new patients, and see who's active or still unbooked.",
+    "start": 4.5,
+    "end": 12.66,
+    "rise": -0.406,
+    "land": -0.406,
+    "ok": true
+   },
+   {
+    "text": "First, click Patients in the left menu.",
+    "start": 12.98,
+    "end": 16.18,
+    "rise": -0.135,
+    "land": -0.135,
+    "ok": true
+   },
+   {
+    "text": "Then search by name, email or phone, or switch between groups like All, Active and Unbooked.",
+    "start": 16.54,
+    "end": 24.46,
+    "rise": -0.315,
+    "land": -0.315,
+    "ok": true
+   },
+   {
+    "text": "Finally, click New patient to add someone.",
+    "start": 24.82,
+    "end": 28.1,
+    "rise": -0.393,
+    "land": -0.393,
+    "ok": true
+   },
+   {
+    "text": "They're saved here and in your CRM at the same time.",
+    "start": 28.14,
+    "end": 31.86,
+    "rise": -0.391,
+    "land": -0.379,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 32.29,
+    "end": 36.69,
+    "rise": -0.225,
+    "land": -0.411,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 38.36,
+  "last_word": "menu.",
+  "last_word_end": 36.3,
+  "gap_after_voice": 2.06,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 4.5,
+  "last3s_rms": [
+   -21.0,
+   -17.8,
+   -13.1,
+   -15.5,
+   -27.4,
+   -19.5,
+   -17.6,
+   -18.2,
+   -27.7,
+   -33.0,
+   -34.6,
+   -37.0,
+   -32.4,
+   -39.5,
+   -43.8,
+   -42.6,
+   -41.2,
+   -37.9,
+   -42.4,
+   -45.1,
+   -48.0,
+   -47.2,
+   -50.6,
+   -54.9,
+   -53.6,
+   -61.2,
+   -74.7,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

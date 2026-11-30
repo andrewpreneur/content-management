@@ -1,0 +1,112 @@
+{
+ "file": "emr-patients-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.021,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the Patience feature on the EMR. It's your patient list, so you can find anyone in seconds, add new patients, and see who's active or still unbooked. First, open the menu and tap Patience. Then, use the search box to find anyone by name, email, or phone, or tap a group like All, Active, or Unbooked. Finally, tap New Patient to add someone. They're saved here and in your CRM at the same time. And that's it! If you get stuck, open Support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Patients feature on the EMR.",
+    "start": 0.35,
+    "end": 4.11,
+    "rise": -0.296,
+    "land": -0.348,
+    "ok": true
+   },
+   {
+    "text": "It's your patient list, so you can find anyone in seconds, add new patients, and see who's active or still unbooked.",
+    "start": 4.5,
+    "end": 12.66,
+    "rise": -0.402,
+    "land": -0.402,
+    "ok": true
+   },
+   {
+    "text": "First, open the menu and tap Patients.",
+    "start": 13.02,
+    "end": 16.46,
+    "rise": -0.112,
+    "land": -0.11,
+    "ok": true
+   },
+   {
+    "text": "Then use the search box to find anyone by name, email or phone, or tap a group like All, Active or Unbooked.",
+    "start": 16.78,
+    "end": 26.78,
+    "rise": 0.139,
+    "land": 0.439,
+    "ok": true
+   },
+   {
+    "text": "Finally, tap New patient to add someone.",
+    "start": 27.16,
+    "end": 30.28,
+    "rise": -0.037,
+    "land": -0.037,
+    "ok": true
+   },
+   {
+    "text": "They're saved here and in your CRM at the same time.",
+    "start": 30.32,
+    "end": 33.96,
+    "rise": -0.249,
+    "land": -0.102,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 34.39,
+    "end": 38.79,
+    "rise": -0.162,
+    "land": -0.358,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 40.45,
+  "last_word": "menu.",
+  "last_word_end": 38.4,
+  "gap_after_voice": 2.05,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 3.5,
+  "last3s_rms": [
+   -20.8,
+   -18.3,
+   -14.0,
+   -14.3,
+   -33.2,
+   -19.5,
+   -17.8,
+   -18.4,
+   -26.6,
+   -32.9,
+   -33.6,
+   -31.8,
+   -37.8,
+   -42.5,
+   -42.2,
+   -40.8,
+   -37.2,
+   -40.7,
+   -44.1,
+   -46.0,
+   -46.1,
+   -48.0,
+   -53.2,
+   -49.0,
+   -53.6,
+   -62.6,
+   -73.8,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

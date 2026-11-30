@@ -4,7 +4,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "duration": 29.73
+  "duration": 40.44
  },
  "tolerance": 6,
  "pad": 8,
@@ -20,7 +20,7 @@
    "rule": "hold",
    "step": "s1",
    "ok": true,
-   "detail": "holds 2.00 s after the click (style minimum 2 s)"
+   "detail": "holds 2.85 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -38,13 +38,13 @@
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Patients.” stays off the app (11.18s)"
+   "detail": "caption “First, open the menu and tap Patients.” stays off the app (13.13s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Patients.” at 190,1468 700×72 (11.18s)"
+   "detail": "caption “First, open the menu and tap Patients.” at 190,1468 700×72 (13.13s)"
   },
   {
    "rule": "lines",
@@ -56,37 +56,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 345,238 158×41 (11.18s)"
+   "detail": "“Step 1 of 3” at 345,238 158×41 (13.13s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (11.18s)"
+   "detail": "“Step 1 of 3” stays off the app (13.13s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Patients” at 516,236 219×45 (11.18s)"
+   "detail": "“Open Patients” at 516,236 219×45 (13.13s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Patients” stays off the app (11.18s)"
+   "detail": "“Open Patients” stays off the app (13.13s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Patients.” stays off the app (12.36s)"
+   "detail": "caption “First, open the menu and tap Patients.” stays off the app (14.73s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Patients.” at 190,1468 700×72 (12.36s)"
+   "detail": "caption “First, open the menu and tap Patients.” at 190,1468 700×72 (14.73s)"
   },
   {
    "rule": "lines",
@@ -98,37 +98,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 345,238 158×41 (12.36s)"
+   "detail": "“Step 1 of 3” at 345,238 158×41 (14.73s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (12.36s)"
+   "detail": "“Step 1 of 3” stays off the app (14.73s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Patients” at 516,236 219×45 (12.36s)"
+   "detail": "“Open Patients” at 516,236 219×45 (14.73s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Patients” stays off the app (12.36s)"
+   "detail": "“Open Patients” stays off the app (14.73s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Patients.” stays off the app (13.53s)"
+   "detail": "caption “First, open the menu and tap Patients.” stays off the app (16.33s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Patients.” at 190,1468 700×72 (13.53s)"
+   "detail": "caption “First, open the menu and tap Patients.” at 190,1468 700×72 (16.33s)"
   },
   {
    "rule": "lines",
@@ -140,31 +140,31 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 345,238 158×41 (13.53s)"
+   "detail": "“Step 1 of 3” at 345,238 158×41 (16.33s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (13.53s)"
+   "detail": "“Step 1 of 3” stays off the app (16.33s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Patients” at 516,236 219×45 (13.53s)"
+   "detail": "“Open Patients” at 516,236 219×45 (16.33s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Patients” stays off the app (13.53s)"
+   "detail": "“Open Patients” stays off the app (16.33s)"
   },
   {
    "rule": "hold",
    "step": "s2",
    "ok": true,
-   "detail": "holds 5.54 s after the click (style minimum 2 s)"
+   "detail": "holds 9.37 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -182,13 +182,13 @@
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then use the search box to find anyone by” stays off the app (14.13s)"
+   "detail": "caption “Then use the search box to find anyone by” stays off the app (16.93s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then use the search box to find anyone by” at 152,1468 776×72 (14.13s)"
+   "detail": "caption “Then use the search box to find anyone by” at 152,1468 776×72 (16.93s)"
   },
   {
    "rule": "lines",
@@ -200,37 +200,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 307,238 163×41 (14.13s)"
+   "detail": "“Step 2 of 3” at 307,238 163×41 (16.93s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (14.13s)"
+   "detail": "“Step 2 of 3” stays off the app (16.93s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Search and groups” at 484,236 289×45 (14.13s)"
+   "detail": "“Search and groups” at 484,236 289×45 (16.93s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Search and groups” stays off the app (14.13s)"
+   "detail": "“Search and groups” stays off the app (16.93s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “name, email or phone,” stays off the app (17.07s)"
+   "detail": "caption “name, email or phone,” stays off the app (21.79s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “name, email or phone,” at 328,1468 425×72 (17.07s)"
+   "detail": "caption “name, email or phone,” at 328,1468 425×72 (21.79s)"
   },
   {
    "rule": "lines",
@@ -242,37 +242,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 307,238 163×41 (17.07s)"
+   "detail": "“Step 2 of 3” at 307,238 163×41 (21.79s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (17.07s)"
+   "detail": "“Step 2 of 3” stays off the app (21.79s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Search and groups” at 484,236 289×45 (17.07s)"
+   "detail": "“Search and groups” at 484,236 289×45 (21.79s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Search and groups” stays off the app (17.07s)"
+   "detail": "“Search and groups” stays off the app (21.79s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Active or Unbooked.” stays off the app (20.02s)"
+   "detail": "caption “Active or Unbooked.” stays off the app (26.65s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Active or Unbooked.” at 342,1468 395×72 (20.02s)"
+   "detail": "caption “Active or Unbooked.” at 342,1468 395×72 (26.65s)"
   },
   {
    "rule": "lines",
@@ -284,31 +284,31 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 307,238 163×41 (20.02s)"
+   "detail": "“Step 2 of 3” at 307,238 163×41 (26.65s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (20.02s)"
+   "detail": "“Step 2 of 3” stays off the app (26.65s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Search and groups” at 484,236 289×45 (20.02s)"
+   "detail": "“Search and groups” at 484,236 289×45 (26.65s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Search and groups” stays off the app (20.02s)"
+   "detail": "“Search and groups” stays off the app (26.65s)"
   },
   {
    "rule": "hold",
    "step": "s3",
    "ok": true,
-   "detail": "holds 4.10 s after the click (style minimum 2 s)"
+   "detail": "holds 6.23 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -326,13 +326,13 @@
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “Finally, tap New patient to add someone.” stays off the app (20.62s)"
+   "detail": "caption “Finally, tap New patient to add someone.” stays off the app (27.25s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “Finally, tap New patient to add someone.” at 166,1468 748×72 (20.62s)"
+   "detail": "caption “Finally, tap New patient to add someone.” at 166,1468 748×72 (27.25s)"
   },
   {
    "rule": "lines",
@@ -344,37 +344,37 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 358,238 163×41 (20.62s)"
+   "detail": "“Step 3 of 3” at 358,238 163×41 (27.25s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (20.62s)"
+   "detail": "“Step 3 of 3” stays off the app (27.25s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“New patient” at 535,236 187×45 (20.62s)"
+   "detail": "“New patient” at 535,236 187×45 (27.25s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“New patient” stays off the app (20.62s)"
+   "detail": "“New patient” stays off the app (27.25s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “They're saved here and in your CRM at the” stays off the app (22.84s)"
+   "detail": "caption “They're saved here and in your CRM at the” stays off the app (30.54s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “They're saved here and in your CRM at the” at 153,1468 774×72 (22.84s)"
+   "detail": "caption “They're saved here and in your CRM at the” at 153,1468 774×72 (30.54s)"
   },
   {
    "rule": "lines",
@@ -386,37 +386,37 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 358,238 163×41 (22.84s)"
+   "detail": "“Step 3 of 3” at 358,238 163×41 (30.54s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (22.84s)"
+   "detail": "“Step 3 of 3” stays off the app (30.54s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“New patient” at 535,236 187×45 (22.84s)"
+   "detail": "“New patient” at 535,236 187×45 (30.54s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“New patient” stays off the app (22.84s)"
+   "detail": "“New patient” stays off the app (30.54s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “same time.” stays off the app (25.07s)"
+   "detail": "caption “same time.” stays off the app (33.83s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “same time.” at 423,1468 234×72 (25.07s)"
+   "detail": "caption “same time.” at 423,1468 234×72 (33.83s)"
   },
   {
    "rule": "lines",
@@ -428,25 +428,25 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 358,238 163×41 (25.07s)"
+   "detail": "“Step 3 of 3” at 358,238 163×41 (33.83s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (25.07s)"
+   "detail": "“Step 3 of 3” stays off the app (33.83s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“New patient” at 535,236 187×45 (25.07s)"
+   "detail": "“New patient” at 535,236 187×45 (33.83s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“New patient” stays off the app (25.07s)"
+   "detail": "“New patient” stays off the app (33.83s)"
   },
   {
    "rule": "safe",
@@ -476,31 +476,25 @@
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "caption “open Support and chat from the menu.” at 180,1468 719×72 (29.23s)"
+   "detail": "“” at 499,798 83×83 (39.94s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“” at 499,798 83×83 (29.23s)"
+   "detail": "“You’re all set.” at 352,910 375×84 (39.94s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“You’re all set.” at 352,910 375×84 (29.23s)"
+   "detail": "“Menu → Patients” at 411,1010 258×45 (39.94s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“Menu → Patients” at 411,1010 258×45 (29.23s)"
-  },
-  {
-   "rule": "safe",
-   "step": null,
-   "ok": true,
-   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (29.23s)"
+   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (39.94s)"
   }
  ]
 }

@@ -1,0 +1,52 @@
+{
+ "file": "emr-patients-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.023,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 38.36,
+  "last_word": "menu.",
+  "last_word_end": 36.3,
+  "gap_after_voice": 2.06,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 4.5,
+  "last3s_rms": [
+   -21.0,
+   -17.8,
+   -13.1,
+   -15.5,
+   -27.4,
+   -19.5,
+   -17.6,
+   -18.2,
+   -27.7,
+   -33.0,
+   -34.6,
+   -37.0,
+   -32.4,
+   -39.5,
+   -43.8,
+   -42.6,
+   -41.2,
+   -37.9,
+   -42.4,
+   -45.1,
+   -48.0,
+   -47.2,
+   -50.6,
+   -54.9,
+   -53.6,
+   -61.2,
+   -74.7,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

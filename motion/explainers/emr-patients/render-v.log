@@ -1,5 +1,5 @@
-30/892 frames  2s60/892 frames  4s90/892 frames  7s120/892 frames  9s150/892 frames  12s180/892 frames  14s210/892 frames  16s240/892 frames  19s270/892 frames  21s300/892 frames  23s330/892 frames  25s360/892 frames  28s390/892 frames  30s420/892 frames  33s450/892 frames  35s480/892 frames  37s510/892 frames  40s540/892 frames  42s570/892 frames  44s600/892 frames  46s630/892 frames  48s660/892 frames  50s690/892 frames  52s720/892 frames  54s750/892 frames  57s780/892 frames  59s810/892 frames  61s840/892 frames  63s870/892 frames  65s
-video -> out/v_silent.mp4  (68s)
+30/1213 frames  2s60/1213 frames  3s90/1213 frames  5s120/1213 frames  7s150/1213 frames  9s180/1213 frames  11s210/1213 frames  13s240/1213 frames  14s270/1213 frames  16s300/1213 frames  18s330/1213 frames  20s360/1213 frames  21s390/1213 frames  23s420/1213 frames  25s450/1213 frames  27s480/1213 frames  29s510/1213 frames  30s540/1213 frames  32s570/1213 frames  34s600/1213 frames  36s630/1213 frames  37s660/1213 frames  39s690/1213 frames  41s720/1213 frames  42s750/1213 frames  44s780/1213 frames  46s810/1213 frames  47s840/1213 frames  49s870/1213 frames  50s900/1213 frames  52s930/1213 frames  54s960/1213 frames  55s990/1213 frames  57s1020/1213 frames  59s1050/1213 frames  60s1080/1213 frames  62s1110/1213 frames  63s1140/1213 frames  65s1170/1213 frames  67s1200/1213 frames  69s
+video -> out/v_silent.mp4  (71s)
 with audio -> out/v.mp4
-loudness -16.4 LUFS, true peak -1.3 dBFS
-mixed -> out/emr-patients-mobile.mp4 (29.73s)
+loudness -15.7 LUFS, true peak -1.2 dBFS
+mixed -> out/emr-patients-mobile.mp4 (40.44s)

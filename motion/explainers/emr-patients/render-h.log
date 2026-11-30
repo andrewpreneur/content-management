@@ -1,5 +1,5 @@
-30/892 frames  3s60/892 frames  5s90/892 frames  7s120/892 frames  10s150/892 frames  13s180/892 frames  15s210/892 frames  17s240/892 frames  20s270/892 frames  22s300/892 frames  24s330/892 frames  26s360/892 frames  29s390/892 frames  32s420/892 frames  34s450/892 frames  37s480/892 frames  39s510/892 frames  42s540/892 frames  44s570/892 frames  46s600/892 frames  48s630/892 frames  50s660/892 frames  53s690/892 frames  55s720/892 frames  57s750/892 frames  59s780/892 frames  61s810/892 frames  64s840/892 frames  66s870/892 frames  69s
+30/1150 frames  2s60/1150 frames  4s90/1150 frames  7s120/1150 frames  9s150/1150 frames  11s180/1150 frames  13s210/1150 frames  15s240/1150 frames  17s270/1150 frames  19s300/1150 frames  21s330/1150 frames  23s360/1150 frames  25s390/1150 frames  27s420/1150 frames  29s450/1150 frames  31s480/1150 frames  33s510/1150 frames  34s540/1150 frames  36s570/1150 frames  38s600/1150 frames  40s630/1150 frames  42s660/1150 frames  43s690/1150 frames  45s720/1150 frames  47s750/1150 frames  48s780/1150 frames  50s810/1150 frames  52s840/1150 frames  54s870/1150 frames  55s900/1150 frames  57s930/1150 frames  59s960/1150 frames  60s990/1150 frames  62s1020/1150 frames  63s1050/1150 frames  65s1080/1150 frames  67s1110/1150 frames  69s1140/1150 frames  71s
 video -> out/h_silent.mp4  (73s)
 with audio -> out/h.mp4
-loudness -16.3 LUFS, true peak -1.4 dBFS
-mixed -> out/emr-patients-desktop.mp4 (29.72s)
+loudness -15.8 LUFS, true peak -1.2 dBFS
+mixed -> out/emr-patients-desktop.mp4 (38.34s)

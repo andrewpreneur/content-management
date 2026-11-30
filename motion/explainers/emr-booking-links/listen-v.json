@@ -1,0 +1,112 @@
+{
+ "file": "emr-booking-links-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.0,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the booking links feature on the EMR. It gives you a shareable online booking link for each calendar and service, so patients can book themselves straight into the right calendar. First, open the menu and tap Calendar. Booking links live right here, in the row with your availability and block time. Then tap Booking links. Copy the link for any service and share it, and patients book straight into your calendar. And that's it! If you get stuck, open Support and Chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Booking links feature on the EMR.",
+    "start": 0.35,
+    "end": 4.11,
+    "rise": -0.116,
+    "land": -0.243,
+    "ok": true
+   },
+   {
+    "text": "It gives you a shareable online booking link for each calendar and service, so patients can book themselves, straight into the right calendar.",
+    "start": 4.52,
+    "end": 12.68,
+    "rise": -0.306,
+    "land": -0.399,
+    "ok": true
+   },
+   {
+    "text": "First, open the menu and tap Calendar.",
+    "start": 13.06,
+    "end": 15.94,
+    "rise": -0.314,
+    "land": -0.313,
+    "ok": true
+   },
+   {
+    "text": "Booking links live right here, in the row with your availability and block time.",
+    "start": 16.5,
+    "end": 20.9,
+    "rise": -0.271,
+    "land": -0.381,
+    "ok": true
+   },
+   {
+    "text": "Then tap Booking links.",
+    "start": 21.22,
+    "end": 23.7,
+    "rise": -0.18,
+    "land": -0.179,
+    "ok": true
+   },
+   {
+    "text": "Copy the link for any service and share it, and patients book straight into your calendar.",
+    "start": 23.78,
+    "end": 29.78,
+    "rise": -0.39,
+    "land": -0.402,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 30.21,
+    "end": 34.77,
+    "rise": -0.316,
+    "land": -0.403,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 36.44,
+  "last_word": "menu.",
+  "last_word_end": 34.36,
+  "gap_after_voice": 2.08,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 4.0,
+  "last3s_rms": [
+   -18.9,
+   -14.2,
+   -11.9,
+   -25.9,
+   -27.4,
+   -18.0,
+   -17.6,
+   -15.9,
+   -22.4,
+   -31.4,
+   -33.5,
+   -32.3,
+   -37.8,
+   -46.8,
+   -43.4,
+   -41.4,
+   -37.3,
+   -41.3,
+   -45.9,
+   -46.3,
+   -46.0,
+   -46.9,
+   -54.8,
+   -51.6,
+   -55.2,
+   -63.3,
+   -76.7,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
