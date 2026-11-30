@@ -1,0 +1,58 @@
+{
+ "name": "LeadGetter top reels",
+ "references": [
+  "top1_DgAu0W3zUnm.mp4",
+  "top2_DgKprYRJGEb.mp4",
+  "top3_DfkEoqACPJC.mp4",
+  "top4_DgNoOOFhZN1.mp4",
+  "top5_DgLXh8cTIi8.mp4",
+  "top6_DgQnjAtprDc.mp4"
+ ],
+ "format": "9x16",
+ "pace": {
+  "avg_shot_s": 2.17,
+  "visual_changes_per_10s": 14.4
+ },
+ "captions": {
+  "size_pct_of_height": 2.34,
+  "headline_size_pct": 2.89,
+  "where": "middle",
+  "y_pct": 49.4,
+  "align": "center",
+  "words_per_card": 2.0,
+  "case": "lower",
+  "colours": [
+   "#D8DEDE",
+   "#C0D2E2",
+   "#221715",
+   "#F3E7D7"
+  ],
+  "boxed": 0.0,
+  "card_seconds": 0.5
+ },
+ "layout": "face full frame",
+ "punch_ins": true,
+ "colours": [
+  "#2D2527",
+  "#706D69",
+  "#896D50",
+  "#AD8862",
+  "#392D30",
+  "#7A7774"
+ ],
+ "sound": {
+  "music": true,
+  "bpm": 124.0,
+  "sfx_per_min": 0.0,
+  "cuts_on_beat_pct": 48.0,
+  "loudness_lufs": -14.1
+ },
+ "sheets": [
+  "top1_DgAu0W3zUnm/sheet.jpg",
+  "top2_DgKprYRJGEb/sheet.jpg",
+  "top3_DfkEoqACPJC/sheet.jpg",
+  "top4_DgNoOOFhZN1/sheet.jpg",
+  "top5_DgLXh8cTIi8/sheet.jpg",
+  "top6_DgQnjAtprDc/sheet.jpg"
+ ]
+}
