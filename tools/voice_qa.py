@@ -9,7 +9,8 @@
 
 Rules (Andrew, Nov 30: "the voice ends phrases like a question", "the end sounds bad"):
 - pitch: for each sentence, median F0 of the last 300 ms of voiced speech vs the rest of the sentence. FLAG when it is over 15 %
-  higher AND the voice lands high (last 80 ms also > 15 % up). A rise that falls back down (emphasis) passes.
+  higher AND the voice lands high (last 80 ms > 15 % up) AND it hasn't fallen >= 12 % from the tail's peak. A stressed last word
+  that peaks then falls (a statement) passes.
 - ending: the last spoken word must end at least 0.8 s before the file ends; the final 0.25 s must be near silent (< -50 dBFS RMS);
   after the last word the music must fade, not stop (no step down bigger than 18 dB between 100 ms windows while above -40 dBFS).
 - words: word error rate after normalising (numbers, punctuation, case) must be <= 8 %, and the last 3 words must match.
@@ -102,9 +103,9 @@ def pitch_check(path, sents, tail=0.30, limit=0.15):
         endp = float(np.median(fv[tv >= tv[-1] - 0.08]))          # where the voice lands (last 80 ms)
         rise = float(np.median(last) / np.median(body) - 1)       # tail vs the rest of the sentence
         land = endp / float(np.median(body)) - 1                  # final pitch vs the rest
-        # A question-like ending finishes HIGH: the tail is up AND the voice lands up.
-        # A rise-fall that drops back down lands low and passes.
-        bad = rise > limit and land > limit
+        # A question-like ending finishes HIGH and stays there: the tail is up, the voice lands up, and it has not fallen at least
+        # 12 % from the tail's peak. A stressed last word that peaks and then falls ("...and UnBOOKED.") is a statement and passes.
+        bad = rise > limit and land > limit and endp > 0.88 * float(np.max(last))
         rows.append({'text': text, 'start': round(s, 2), 'end': round(e, 2), 'rise': round(rise, 3), 'land': round(land, 3), 'ok': not bad})
     return {'ok': all(r['ok'] for r in rows), 'sentences': rows}
 

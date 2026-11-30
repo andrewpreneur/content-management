@@ -16,7 +16,7 @@ neighbours, so statements fall at the end. Then:
   3. Listen check per line (tools/voice_qa.py pitch rule: last 300 ms vs the sentence, a rise > 15 % = flag). Up to 6 takes with
      different seeds; the take with the fewest flagged lines is the base and each flagged line is swapped for the same line from
      a take where it falls. A line still flagged is re-voiced alone with previous_text /
-     next_text request stitching (up to 3 tries) and kept only if it passes. Remaining flags are printed and saved in voice.json.
+     next_text request stitching (up to 6 tries) and kept only if it passes. Remaining flags are printed and saved in voice.json.
 Key: ELEVENLABS_API_KEY (env, or a network secret the proxy injects; a dummy works then).
 Defaults (Med Spa EMR explainers, Nov 30): voice "Claire - Ultra Real & Natural" (7A85ufQZSEaTbZ5eQ4f4, female, American), model
 eleven_v4 (Claire speaks ≈ 2.5 words a second, the pack's pace). NOTE: eleven_v4 ignores voice_settings (speed, stability: tested
@@ -131,7 +131,7 @@ def voice_take(keys, texts, wanted, out, o, tag):
 
 def fix_line(k, i, keys, texts, out, o):
     prev = ' '.join(texts[max(0, i - 2):i]) or None; nxt = ' '.join(texts[i + 1:i + 2]) or None
-    for seed in (101, 202, 303):
+    for seed in (101, 202, 303, 404, 505, 606):
         audio, al = tts(texts[i], o, seed=seed, prev=prev, nxt=nxt)
         tmp = Path(tempfile.mkdtemp()) / 'l.mp3'; tmp.write_bytes(audio)
         e = split_take(tmp, al, [k], [texts[i]], out, {k})[k]
