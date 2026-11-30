@@ -5,7 +5,9 @@ and never by an image model (Andrew, Nov 30).
   python3 tools/thumb_compose.py setup  --work W                      # fonts (Anton, Permanent Marker, Caveat, Montserrat)
   python3 tools/thumb_compose.py kit    --work W --input input.json   # download thumbKit: references/, hs/ (cutouts), logos/
   python3 tools/thumb_compose.py render --work W concepts.py          # concepts.py calls add(...) per thumbnail → W/jpg/*.jpg
+  python3 tools/thumb_compose.py rim    --work W 5db5ce5c ...          # rim-light the cutouts you use (every reference has one)
   python3 tools/thumb_compose.py sheet  --work W                      # W/contact_sheet.jpg: each option next to its reference
+  python3 tools/thumb_compose.py compare --work W                     # REQUIRED: W/compare/<key>.jpg ref|ours at full + 320x180; write W/qa.json
   python3 tools/thumb_compose.py report --work W                      # W/report.json = data.thumbnails + images for the app
 
 concepts.py is plain Python run with these helpers in scope: page(bg, body), host(short_id, face_x, head_top, head_h, flip),
@@ -54,7 +56,7 @@ body{{position:relative;font-family:'Inter',sans-serif}}
 .pill{{font-family:Mont;font-weight:900;text-transform:uppercase;border-radius:12px;padding:6px 16px;display:inline-block;white-space:nowrap}}
 .red{{background:#e5192b;color:#fff}}
 .yel{{background:#FFE600;color:#000}}
-.host{{position:absolute;filter:contrast(1.06) saturate(1.08) drop-shadow(0 0 2px rgba(255,255,255,.85)) drop-shadow(0 18px 40px rgba(0,0,0,.45))}}
+.host{{position:absolute;filter:contrast(1.06) saturate(1.08) drop-shadow(0 18px 40px rgba(0,0,0,.45))}}
 .icon{{position:absolute;border-radius:22%;box-shadow:0 34px 60px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.18);overflow:hidden}}
 .icon img{{width:100%;height:100%;display:block}}
 .icon:after{{content:'';position:absolute;inset:0;border-radius:22%;background:linear-gradient(155deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.08) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.25) 100%)}}
@@ -170,10 +172,9 @@ def render(concepts_py):
         open(h, "w").write(c.pop("html"))
         jobs.append({"html": h, "out": os.path.abspath(f"{D}/out/{c['key']}.png")})
     json.dump(jobs, open(f"{D}/jobs.json", "w")); json.dump(C, open(f"{D}/concepts.json", "w"), indent=1)
-    js = f"""const {{ chromium }} = require(process.env.PW || '/opt/node-tools/node_modules/playwright-core'); const fs = require('fs');
+    js = f"""let pw; try {{ pw = require(process.env.PW || 'playwright'); }} catch (e) {{ pw = require('/opt/node-tools/node_modules/playwright-core'); }} const {{ chromium }} = pw; const fs = require('fs');
 (async () => {{ const jobs = JSON.parse(fs.readFileSync('{os.path.abspath(D)}/jobs.json', 'utf8'));
-  const dir = (process.env.HOME || '/root') + '/.cache/ms-playwright'; const exe = fs.readdirSync(dir).find((d) => d.startsWith('chromium-'));
-  const b = await chromium.launch({{ executablePath: `${{dir}}/${{exe}}/chrome-linux64/chrome`, args: ['--allow-file-access-from-files'] }});
+  const b = await chromium.launch({{ args: ['--allow-file-access-from-files'] }});
   const p = await b.newPage({{ viewport: {{ width: 1280, height: 720 }} }});
   for (const j of jobs) {{ await p.goto('file://' + j.html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150); await p.screenshot({{ path: j.out }}); }}
   await b.close(); }})().catch((e) => {{ console.error(e); process.exit(1); }});"""
@@ -202,8 +203,57 @@ def sheet():
     S.save(f"{D}/contact_sheet.jpg", quality=85); print(f"{D}/contact_sheet.jpg")
 
 
+def rim(ids):
+    """Rim light (Nov 30 lesson): every reference has a bright edge light separating Andrew from the background.
+    rim --work W 5db5ce5c[:#8fc4ff] ... rewrites W/hs/<id>.png with a coloured edge glow + a little contrast (original kept as .orig.png)."""
+    from PIL import Image, ImageChops, ImageEnhance, ImageFilter
+    for a in ids:
+        hid, _, col = a.partition(":"); col = col or "#9cc8ff"
+        src = f"{D}/hs/{hid}.orig.png"
+        if not os.path.exists(src): os.rename(f"{D}/hs/{hid}.png", src)
+        im = Image.open(src).convert("RGBA"); al = im.split()[3]
+        rgb = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.08)).enhance(1.10)
+        k = max(5, im.width // 170) | 1  # thin edge light, not a halo
+        edge = ImageChops.subtract(al, al.filter(ImageFilter.MinFilter(k))).filter(ImageFilter.GaussianBlur(k / 2))
+        edge = ImageChops.multiply(edge, al)
+        light = Image.new("RGB", im.size, col)
+        out = Image.composite(light, rgb, edge.point(lambda v: int(v * 0.85)))
+        out.putalpha(al); out.save(f"{D}/hs/{hid}.png"); print("rim-lit", hid, col)
+
+
+def _stats(im):
+    from PIL import ImageStat
+    s = ImageStat.Stat(im.convert("L").resize((320, 180))); hsv = ImageStat.Stat(im.convert("HSV").resize((320, 180)))
+    r, g, b = ImageStat.Stat(im.convert("RGB").resize((320, 180))).mean
+    return {"bright": round(s.mean[0]), "contrast": round(s.stddev[0]), "sat": round(hsv.mean[1]), "blue": round(b - (r + g) / 2)}
+
+
+def compare():
+    """Side-by-side check (REQUIRED, Andrew Nov 30: "not anywhere close to the references").
+    W/compare/<key>.jpg = reference | ours at 640x360, and both again at 320x180 (phone size). Prints brightness/contrast/
+    saturation/blue for both. LOOK at every sheet, then write W/qa.json {key: {layout, scale, lighting, contrast, small: 1-5,
+    pass: true/false, note}}. Pass = every score >= 4. `report` refuses any thumbnail without a passing qa.json entry."""
+    from PIL import Image, ImageDraw
+    os.makedirs(f"{D}/compare", exist_ok=True)
+    for c in json.load(open(f"{D}/concepts.json")):
+        ref = (glob.glob(f"{D}/references/{c['ref'][:8]}.*") or [None])[0]
+        if not ref: print("NO REFERENCE FILE", c["key"]); continue
+        R = Image.open(ref).convert("RGB").resize((1280, 720)); O = Image.open(f"{D}/jpg/{c['key']}.jpg").convert("RGB")
+        S = Image.new("RGB", (1300, 600), "white"); d = ImageDraw.Draw(S)
+        S.paste(R.resize((640, 360)), (6, 30)); S.paste(O.resize((640, 360)), (654, 30))
+        S.paste(R.resize((320, 180)), (6, 410)); S.paste(O.resize((320, 180)), (654, 410))
+        d.text((6, 8), f"REFERENCE: {c['refTitle']}", fill="black"); d.text((654, 8), f"OURS: {c['headline']}", fill="black")
+        rs, os_ = _stats(R), _stats(O)
+        d.text((340, 420), "ref  " + json.dumps(rs), fill="black"); d.text((340, 440), "ours " + json.dumps(os_), fill="black")
+        d.text((988, 420), "320x180 = phone size", fill="black")
+        S.save(f"{D}/compare/{c['key']}.jpg", quality=88); print(c["key"], "ref", rs, "ours", os_, "→", f"{D}/compare/{c['key']}.jpg")
+
+
 def report():
     C2 = json.load(open(f"{D}/concepts.json"))
+    qa = json.load(open(f"{D}/qa.json")) if os.path.exists(f"{D}/qa.json") else {}
+    bad = [c["key"] for c in C2 if not qa.get(c["key"], {}).get("pass")]
+    if bad: sys.exit(f"side-by-side check missing or failed for {bad}: run `compare`, look, write qa.json (see compare.__doc__)")
     refs = json.load(open(f"{D}/kit.json"))["references"] if os.path.exists(f"{D}/kit.json") else []
     full = lambda r: next((x["id"] for x in refs if x["id"].startswith(r)), r)  # concepts may use the short id
     out = {"data": {"thumbnails": [{"headline": c["headline"], "ref": full(c["ref"]), "headshot": c["headshot"], "logo": c.get("logo"), "layout": c["why"], "why": c["why"]} for c in C2]},
@@ -222,4 +272,6 @@ if __name__ == "__main__":
     elif cmd == "render": render([x for x in a[1:] if x.endswith(".py")][0])
     elif cmd == "sheet": sheet()
     elif cmd == "report": report()
+    elif cmd == "rim": rim([x for x in a[1:] if x != "--work" and x != D and not x.startswith("/")])
+    elif cmd == "compare": compare()
     else: sys.exit(__doc__)

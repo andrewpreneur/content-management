@@ -87,16 +87,31 @@ first), `logos` (approved only). Use exactly these.
    python3 tools/thumb_compose.py setup --work th && python3 tools/thumb_compose.py kit --work th --input input.json
    # crop the logo icon you need from th/logos/* into th/<name>.png (approved logos only)
    # write th/concepts.py with add(...) per thumbnail (copy the closest one from tools/thumb_examples/*.py)
+   python3 tools/thumb_compose.py rim --work th <cutout ids you use>      # thin blue edge light, like every reference
    python3 tools/thumb_compose.py render --work th th/concepts.py
-   python3 tools/thumb_compose.py sheet --work th && python3 tools/thumb_compose.py report --work th
+   python3 tools/thumb_compose.py compare --work th                      # REQUIRED side-by-side, see step 3
+   python3 tools/thumb_compose.py sheet --work th && python3 tools/thumb_compose.py report --work th   # report refuses without qa.json passes
    ```
-   For each concept, copy the reference's layout: where the host stands and how big (head ≈ 45% of the frame height),
-   text size/placement/colour (Anton, white on dark / black on light, yellow box), background (navy-to-black grid or
-   light grid / whiteboard), the hero object type (glossy app icon, phone with bubbles, notification cards, whiteboard,
+   For each concept, copy the reference's layout: where the host stands and how big (head 50-63% of the frame height,
+   top of head near the top edge), text size/placement/colour (white Montserrat Black or Anton, cap height 130-190 px, i.e.
+   one line spans 40-90% of the width; one word yellow or yellow-boxed or struck with a red X), background (LIT: bright blue
+   radial glow, navy with blue/green glow, or light grid / whiteboard; never flat dark navy), the hero object type (glossy app icon, phone with bubbles, notification cards, whiteboard,
    chart), and the host's expression from the reference (shocked / pointing / skeptical / smiling): pick the headshot cutout
    with that expression (docs/thumbnail-hosts.json lists the measured cutouts and their poses).
-3. LOOK at `th/contact_sheet.jpg` (each option beside its reference): text fully inside the frame, face not covered,
-   readable at 160 px wide, bottom-right corner clear, 3 options clearly different. Fix and re-render.
+3. **Side-by-side check (Andrew, Nov 30: "not anywhere close to the references").** "Passes the rules" is not enough; it
+   must look like the reference family. `compare` writes `th/compare/<key>.jpg`: reference | ours at 640x360 and again at
+   320x180 (phone size), plus brightness/contrast/saturation numbers for both. LOOK at every sheet and score 1-5:
+   layout (same positions), scale (head + headline as big), lighting (lit bg, glow, rim light), contrast, small (reads at
+   320x180). Any score under 4 → fix and re-render. Also: text fully inside the frame, nothing crossing the face,
+   bottom-right corner clear, 3 options clearly different. Write `th/qa.json` {key: {layout, scale, lighting, contrast,
+   small, pass, note}}; `report` refuses any thumbnail without a pass. When saving to the app, put
+   `meta.qa = {ref, refTitle, pass: true, by: "side-by-side check", scores}`. Worked example: tools/thumb_examples/fail_vs_2026-11-30.py.
+
+   **What the reference family shares (18 refs, measured Nov 30):** huge face (half the frame or more) with a strong
+   expression (shocked, open-mouth smile, skeptical smirk) and a hand pointing at / presenting the hero; 2-4 word headline,
+   white, very heavy, often half behind his head; ONE glossy 3D hero object (app tile with gloss + glow, phone with bubbles,
+   Stripe-style notification stack, whiteboard, chart line ending in a circle); lit backgrounds (blue glow, blurred studio)
+   with high contrast; small white pills or labels for brand names; red X / strike for "no more X".
 4. Report `data.thumbnails` [{headline, ref, headshot, logo, layout, why}] + `images` in the same order (`th/report.json`
    has both). The app rejects any image that doesn't name a reference + a real headshot (`kitThumbCheck`).
 
