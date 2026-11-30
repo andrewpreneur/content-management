@@ -1,5 +1,5 @@
-30/873 frames  2s60/873 frames  4s90/873 frames  6s120/873 frames  8s150/873 frames  11s180/873 frames  13s210/873 frames  15s240/873 frames  17s270/873 frames  19s300/873 frames  21s330/873 frames  23s360/873 frames  25s390/873 frames  28s420/873 frames  30s450/873 frames  32s480/873 frames  34s510/873 frames  37s540/873 frames  39s570/873 frames  41s600/873 frames  43s630/873 frames  45s660/873 frames  47s690/873 frames  49s720/873 frames  51s750/873 frames  52s780/873 frames  54s810/873 frames  56s840/873 frames  58s870/873 frames  61s
-video -> out/v_silent.mp4  (61s)
+30/1075 frames  2s60/1075 frames  4s90/1075 frames  6s120/1075 frames  8s150/1075 frames  10s180/1075 frames  12s210/1075 frames  14s240/1075 frames  16s270/1075 frames  18s300/1075 frames  20s330/1075 frames  22s360/1075 frames  24s390/1075 frames  26s420/1075 frames  28s450/1075 frames  30s480/1075 frames  32s510/1075 frames  34s540/1075 frames  36s570/1075 frames  38s600/1075 frames  40s630/1075 frames  42s660/1075 frames  44s690/1075 frames  46s720/1075 frames  47s750/1075 frames  49s780/1075 frames  51s810/1075 frames  53s840/1075 frames  55s870/1075 frames  57s900/1075 frames  59s930/1075 frames  61s960/1075 frames  62s990/1075 frames  64s1020/1075 frames  66s1050/1075 frames  68s
+video -> out/v_silent.mp4  (71s)
 with audio -> out/v.mp4
-loudness -17.1 LUFS, true peak -3.6 dBFS
-mixed -> out/emr-availability-mobile.mp4 (29.1s)
+loudness -15.7 LUFS, true peak -1.2 dBFS
+mixed -> out/emr-availability-mobile.mp4 (35.84s)

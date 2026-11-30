@@ -1,0 +1,52 @@
+{
+ "file": "emr-dashboard-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.02,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 44.35,
+  "last_word": "menu.",
+  "last_word_end": 42.26,
+  "gap_after_voice": 2.09,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 8.1,
+  "last3s_rms": [
+   -17.9,
+   -14.3,
+   -13.5,
+   -33.6,
+   -21.7,
+   -19.8,
+   -18.0,
+   -15.2,
+   -24.6,
+   -30.9,
+   -35.1,
+   -36.6,
+   -32.6,
+   -39.4,
+   -47.5,
+   -43.0,
+   -40.7,
+   -37.5,
+   -42.4,
+   -46.4,
+   -48.5,
+   -47.6,
+   -49.5,
+   -55.5,
+   -53.1,
+   -60.2,
+   -72.1,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

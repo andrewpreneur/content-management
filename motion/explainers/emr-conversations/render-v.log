@@ -1,5 +1,5 @@
-30/878 frames  2s60/878 frames  4s90/878 frames  6s120/878 frames  8s150/878 frames  10s180/878 frames  12s210/878 frames  14s240/878 frames  15s270/878 frames  17s300/878 frames  19s330/878 frames  21s360/878 frames  23s390/878 frames  25s420/878 frames  27s450/878 frames  29s480/878 frames  31s510/878 frames  33s540/878 frames  35s570/878 frames  37s600/878 frames  39s630/878 frames  40s660/878 frames  42s690/878 frames  44s720/878 frames  46s750/878 frames  48s780/878 frames  49s810/878 frames  51s840/878 frames  53s870/878 frames  55s
-video -> out/v_silent.mp4  (56s)
+30/1141 frames  2s60/1141 frames  4s90/1141 frames  6s120/1141 frames  8s150/1141 frames  10s180/1141 frames  12s210/1141 frames  14s240/1141 frames  16s270/1141 frames  18s300/1141 frames  20s330/1141 frames  22s360/1141 frames  24s390/1141 frames  26s420/1141 frames  28s450/1141 frames  30s480/1141 frames  32s510/1141 frames  33s540/1141 frames  35s570/1141 frames  38s600/1141 frames  39s630/1141 frames  41s660/1141 frames  43s690/1141 frames  44s720/1141 frames  46s750/1141 frames  47s780/1141 frames  49s810/1141 frames  50s840/1141 frames  52s870/1141 frames  54s900/1141 frames  55s930/1141 frames  57s960/1141 frames  59s990/1141 frames  60s1020/1141 frames  62s1050/1141 frames  64s1080/1141 frames  66s1110/1141 frames  67s1140/1141 frames  70s
+video -> out/v_silent.mp4  (71s)
 with audio -> out/v.mp4
-loudness -16.3 LUFS, true peak -1.3 dBFS
-mixed -> out/emr-conversations-mobile.mp4 (29.28s)
+loudness -15.8 LUFS, true peak -1.2 dBFS
+mixed -> out/emr-conversations-mobile.mp4 (38.04s)

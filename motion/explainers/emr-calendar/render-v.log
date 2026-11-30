@@ -1,5 +1,5 @@
-30/931 frames  4s60/931 frames  6s90/931 frames  9s120/931 frames  12s150/931 frames  16s180/931 frames  18s210/931 frames  20s240/931 frames  22s270/931 frames  24s300/931 frames  26s330/931 frames  29s360/931 frames  32s390/931 frames  35s420/931 frames  37s450/931 frames  40s480/931 frames  42s510/931 frames  45s540/931 frames  47s570/931 frames  50s600/931 frames  52s630/931 frames  54s660/931 frames  57s690/931 frames  59s720/931 frames  60s750/931 frames  63s780/931 frames  65s810/931 frames  67s840/931 frames  69s870/931 frames  71s900/931 frames  73s930/931 frames  76s
-video -> out/v_silent.mp4  (77s)
+30/1143 frames  2s60/1143 frames  4s90/1143 frames  6s120/1143 frames  8s150/1143 frames  10s180/1143 frames  12s210/1143 frames  14s240/1143 frames  17s270/1143 frames  19s300/1143 frames  21s330/1143 frames  23s360/1143 frames  25s390/1143 frames  27s420/1143 frames  29s450/1143 frames  31s480/1143 frames  33s510/1143 frames  35s540/1143 frames  37s570/1143 frames  39s600/1143 frames  41s630/1143 frames  43s660/1143 frames  45s690/1143 frames  47s720/1143 frames  49s750/1143 frames  51s780/1143 frames  52s810/1143 frames  54s840/1143 frames  56s870/1143 frames  58s900/1143 frames  60s930/1143 frames  62s960/1143 frames  64s990/1143 frames  65s1020/1143 frames  67s1050/1143 frames  69s1080/1143 frames  71s1110/1143 frames  73s1140/1143 frames  75s
+video -> out/v_silent.mp4  (76s)
 with audio -> out/v.mp4
-loudness -16.2 LUFS, true peak -1.3 dBFS
-mixed -> out/emr-calendar-mobile.mp4 (31.03s)
+loudness -15.8 LUFS, true peak -1.2 dBFS
+mixed -> out/emr-calendar-mobile.mp4 (38.1s)

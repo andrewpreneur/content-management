@@ -1,0 +1,12 @@
+  take desktop#1 (seed 11): 5 lines, rising endings in: none
+  take phone#1 (seed 11): 2 lines, rising endings in: none
+intro   3.97s  Today I'm going to show you the Availability feature on the EMR.
+why     8.83s  It's where each provider's hours live, so weekly hours and date-specific hours are read and saved straight to your CRM schedule.
+s1      5.83s  First, open Calendar from the left menu. Your hours are set right from this page.
+s1m     5.87s  First, open the menu and tap Calendar. Your hours are set right from this page.
+s2      9.39s  Then click My availability to see your regular week. A day can have more than one time range, and Team availability shows everyone's hours.
+s2m     9.39s  Then tap My availability to see your regular week. A day can have more than one time range, and Team availability shows everyone's hours.
+outro   4.67s  And that's it, if you get stuck, open Support and chat from the menu.
+wrote /home/user/content-management/motion/explainers/emr-availability/audio/lines.json (48.0 s of speech)
+wrote /home/user/content-management/motion/explainers/emr-availability/data.js (5 screenshots, 7 lines)
+ready: /home/user/content-management/motion/explainers/emr-availability

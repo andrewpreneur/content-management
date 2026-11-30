@@ -1,0 +1,104 @@
+{
+ "file": "emr-conversations-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.0,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the Conversations feature on the EMR. It brings patient texts and emails into one inbox, so your team can see who's waiting on a reply and answer from one place. First, open the menu and tap Conversations, right under Calendar. Here you'll see Needs Reply and All at the top, with a search for names, numbers, or messages. Then, work through the reply queue, one conversation at a time, until nobody is waiting. And that's it! If you get stuck, open Support and Chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Conversations feature on the EMR.",
+    "start": 0.35,
+    "end": 4.35,
+    "rise": -0.327,
+    "land": -0.329,
+    "ok": true
+   },
+   {
+    "text": "It brings patient texts and emails into one inbox, so your team can see who's waiting on a reply and answer from one place.",
+    "start": 4.76,
+    "end": 13.08,
+    "rise": -0.259,
+    "land": -0.155,
+    "ok": true
+   },
+   {
+    "text": "First, open the menu and tap Conversations, right under Calendar.",
+    "start": 13.46,
+    "end": 18.3,
+    "rise": -0.144,
+    "land": -0.213,
+    "ok": true
+   },
+   {
+    "text": "Here you'll see Needs reply and All at the top, with a search for names, numbers or messages.",
+    "start": 18.68,
+    "end": 25.76,
+    "rise": -0.267,
+    "land": -0.267,
+    "ok": true
+   },
+   {
+    "text": "Then work through the reply queue, one conversation at a time, until nobody is waiting.",
+    "start": 26.04,
+    "end": 31.4,
+    "rise": -0.052,
+    "land": -0.196,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 31.83,
+    "end": 36.39,
+    "rise": -0.16,
+    "land": -0.334,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 38.06,
+  "last_word": "menu.",
+  "last_word_end": 35.98,
+  "gap_after_voice": 2.08,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 7.3,
+  "last3s_rms": [
+   -17.3,
+   -14.2,
+   -12.4,
+   -26.1,
+   -22.1,
+   -18.0,
+   -16.8,
+   -15.5,
+   -22.7,
+   -30.0,
+   -35.0,
+   -41.3,
+   -42.3,
+   -41.9,
+   -39.4,
+   -34.7,
+   -42.0,
+   -46.5,
+   -45.6,
+   -44.3,
+   -41.4,
+   -46.5,
+   -50.0,
+   -53.7,
+   -56.1,
+   -63.0,
+   -76.3,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

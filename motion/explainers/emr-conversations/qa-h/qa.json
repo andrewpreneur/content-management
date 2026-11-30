@@ -4,7 +4,7 @@
   "w": 1920,
   "h": 1080,
   "fps": 30,
-  "duration": 29.43
+  "duration": 37.72
  },
  "tolerance": 6,
  "pad": 8,
@@ -20,7 +20,7 @@
    "rule": "hold",
    "step": "s1",
    "ok": true,
-   "detail": "holds 3.26 s after the click (style minimum 2 s)"
+   "detail": "holds 3.95 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -38,13 +38,13 @@
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Conversations in the left” stays off the app (11.41s)"
+   "detail": "caption “First, click Conversations in the left” stays off the app (13.55s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Conversations in the left” at 636,944 649×72 (11.41s)"
+   "detail": "caption “First, click Conversations in the left” at 636,944 649×72 (13.55s)"
   },
   {
    "rule": "lines",
@@ -56,37 +56,79 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 320,64 157×41 (11.41s)"
+   "detail": "“Step 1 of 2” at 320,64 157×41 (13.55s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (11.41s)"
+   "detail": "“Step 1 of 2” stays off the app (13.55s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Conversations” at 493,62 317×45 (11.41s)"
+   "detail": "“Open Conversations” at 493,62 317×45 (13.55s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Conversations” stays off the app (11.41s)"
+   "detail": "“Open Conversations” stays off the app (13.55s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “menu, right under Calendar.” stays off the app (13.21s)"
+   "detail": "caption “First, click Conversations in the left” stays off the app (15.70s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “menu, right under Calendar.” at 696,944 527×72 (13.21s)"
+   "detail": "caption “First, click Conversations in the left” at 636,944 649×72 (15.70s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, click Conversations in the left” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” at 320,64 157×41 (15.70s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” stays off the app (15.70s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Conversations” at 493,62 317×45 (15.70s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Conversations” stays off the app (15.70s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “menu, right under Calendar.” stays off the app (17.85s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “menu, right under Calendar.” at 696,944 527×72 (17.85s)"
   },
   {
    "rule": "lines",
@@ -98,73 +140,31 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 320,64 157×41 (13.21s)"
+   "detail": "“Step 1 of 2” at 320,64 157×41 (17.85s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (13.21s)"
+   "detail": "“Step 1 of 2” stays off the app (17.85s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Conversations” at 493,62 317×45 (13.21s)"
+   "detail": "“Open Conversations” at 493,62 317×45 (17.85s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Conversations” stays off the app (13.21s)"
-  },
-  {
-   "rule": "clear",
-   "step": "s1",
-   "ok": true,
-   "detail": "caption “menu, right under Calendar.” stays off the app (15.02s)"
-  },
-  {
-   "rule": "safe",
-   "step": "s1",
-   "ok": true,
-   "detail": "caption “menu, right under Calendar.” at 696,944 527×72 (15.02s)"
-  },
-  {
-   "rule": "lines",
-   "step": "s1",
-   "ok": true,
-   "detail": "caption “menu, right under Calendar.” has 1 lines"
-  },
-  {
-   "rule": "safe",
-   "step": "s1",
-   "ok": true,
-   "detail": "“Step 1 of 2” at 320,64 157×41 (15.02s)"
-  },
-  {
-   "rule": "clear",
-   "step": "s1",
-   "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (15.02s)"
-  },
-  {
-   "rule": "safe",
-   "step": "s1",
-   "ok": true,
-   "detail": "“Open Conversations” at 493,62 317×45 (15.02s)"
-  },
-  {
-   "rule": "clear",
-   "step": "s1",
-   "ok": true,
-   "detail": "“Open Conversations” stays off the app (15.02s)"
+   "detail": "“Open Conversations” stays off the app (17.85s)"
   },
   {
    "rule": "hold",
    "step": "s2",
    "ok": true,
-   "detail": "holds 8.75 s after the click (style minimum 2 s)"
+   "detail": "holds 12.15 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -182,13 +182,13 @@
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Here you'll see Needs reply and All at the” stays off the app (15.62s)"
+   "detail": "caption “Here you'll see Needs reply and All at the” stays off the app (18.45s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Here you'll see Needs reply and All at the” at 587,944 746×72 (15.62s)"
+   "detail": "caption “Here you'll see Needs reply and All at the” at 587,944 746×72 (18.45s)"
   },
   {
    "rule": "lines",
@@ -200,37 +200,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 320,64 162×41 (15.62s)"
+   "detail": "“Step 2 of 2” at 320,64 162×41 (18.45s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (15.62s)"
+   "detail": "“Step 2 of 2” stays off the app (18.45s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Your inbox” at 498,62 162×45 (15.62s)"
+   "detail": "“Your inbox” at 498,62 162×45 (18.45s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Your inbox” stays off the app (15.62s)"
+   "detail": "“Your inbox” stays off the app (18.45s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “numbers or messages.” stays off the app (20.17s)"
+   "detail": "caption “numbers or messages.” stays off the app (24.70s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “numbers or messages.” at 741,944 437×72 (20.17s)"
+   "detail": "caption “numbers or messages.” at 741,944 437×72 (24.70s)"
   },
   {
    "rule": "lines",
@@ -242,37 +242,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 320,64 162×41 (20.17s)"
+   "detail": "“Step 2 of 2” at 320,64 162×41 (24.70s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (20.17s)"
+   "detail": "“Step 2 of 2” stays off the app (24.70s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Your inbox” at 498,62 162×45 (20.17s)"
+   "detail": "“Your inbox” at 498,62 162×45 (24.70s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Your inbox” stays off the app (20.17s)"
+   "detail": "“Your inbox” stays off the app (24.70s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “until nobody is waiting.” stays off the app (24.72s)"
+   "detail": "caption “until nobody is waiting.” stays off the app (30.95s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “until nobody is waiting.” at 739,944 442×72 (24.72s)"
+   "detail": "caption “until nobody is waiting.” at 739,944 442×72 (30.95s)"
   },
   {
    "rule": "lines",
@@ -284,25 +284,25 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 320,64 162×41 (24.72s)"
+   "detail": "“Step 2 of 2” at 320,64 162×41 (30.95s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (24.72s)"
+   "detail": "“Step 2 of 2” stays off the app (30.95s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Your inbox” at 498,62 162×45 (24.72s)"
+   "detail": "“Your inbox” at 498,62 162×45 (30.95s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Your inbox” stays off the app (24.72s)"
+   "detail": "“Your inbox” stays off the app (30.95s)"
   },
   {
    "rule": "safe",
@@ -332,31 +332,25 @@
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "caption “open Support and chat from the menu.” at 600,944 719×72 (28.93s)"
+   "detail": "“” at 924,394 72×72 (37.22s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“” at 924,394 72×72 (28.93s)"
+   "detail": "“You’re all set.” at 797,496 326×73 (37.22s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“You’re all set.” at 797,496 326×73 (28.93s)"
+   "detail": "“Menu → Conversations” at 802,585 316×39 (37.22s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“Menu → Conversations” at 802,585 316×39 (28.93s)"
-  },
-  {
-   "rule": "safe",
-   "step": null,
-   "ok": true,
-   "detail": "“Questions? Support & chat in the menu.” at 719,652 482×34 (28.93s)"
+   "detail": "“Questions? Support & chat in the menu.” at 719,652 482×34 (37.22s)"
   }
  ]
 }

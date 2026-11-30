@@ -1,0 +1,120 @@
+{
+ "file": "emr-calendar-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.011,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the calendar feature on the EMR. It's where your day gets booked, so you can book appointments, check patience in, and jump into charting in day, week, or month views. First, open the menu and tap Calendar. Then, tap Day, Week, or Month at the top. Day shows a column for each provider. Finally, tap Book Appointment. It opens the same booking window everywhere, so availability and rooms always agree. And that's it! If you get stuck, open Support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Calendar feature on the EMR.",
+    "start": 0.35,
+    "end": 4.03,
+    "rise": -0.205,
+    "land": -0.306,
+    "ok": true
+   },
+   {
+    "text": "It's where your day gets booked, so you can book appointments, check patients in and jump into charting, in day, week or month views.",
+    "start": 4.44,
+    "end": 13.24,
+    "rise": 0.231,
+    "land": -0.359,
+    "ok": true
+   },
+   {
+    "text": "First, open the menu and tap Calendar.",
+    "start": 13.62,
+    "end": 16.7,
+    "rise": -0.297,
+    "land": -0.356,
+    "ok": true
+   },
+   {
+    "text": "Then tap Day, Week or Month at the top.",
+    "start": 17.08,
+    "end": 20.28,
+    "rise": -0.296,
+    "land": -0.294,
+    "ok": true
+   },
+   {
+    "text": "Day shows a column for each provider.",
+    "start": 20.76,
+    "end": 23.0,
+    "rise": -0.337,
+    "land": -0.342,
+    "ok": true
+   },
+   {
+    "text": "Finally, tap Book appointment.",
+    "start": 23.38,
+    "end": 25.54,
+    "rise": -0.369,
+    "land": -0.38,
+    "ok": true
+   },
+   {
+    "text": "It opens the same booking window everywhere, so availability and rooms always agree.",
+    "start": 25.94,
+    "end": 31.62,
+    "rise": -0.336,
+    "land": -0.327,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 32.05,
+    "end": 36.45,
+    "rise": 0.069,
+    "land": -0.241,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 38.1,
+  "last_word": "menu.",
+  "last_word_end": 36.12,
+  "gap_after_voice": 1.98,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 8.9,
+  "last3s_rms": [
+   -22.2,
+   -16.4,
+   -18.4,
+   -14.3,
+   -15.7,
+   -23.5,
+   -18.5,
+   -16.2,
+   -12.5,
+   -16.1,
+   -22.8,
+   -32.8,
+   -40.8,
+   -42.2,
+   -34.8,
+   -36.1,
+   -45.0,
+   -44.5,
+   -45.6,
+   -41.3,
+   -41.5,
+   -47.8,
+   -49.2,
+   -55.6,
+   -52.5,
+   -62.5,
+   -73.5,
+   -113.1,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

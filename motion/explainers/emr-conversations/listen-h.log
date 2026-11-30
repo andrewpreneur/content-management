@@ -1,0 +1,52 @@
+{
+ "file": "emr-conversations-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.0,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 37.74,
+  "last_word": "menu.",
+  "last_word_end": 35.64,
+  "gap_after_voice": 2.1,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 5.1,
+  "last3s_rms": [
+   -17.7,
+   -14.2,
+   -12.4,
+   -25.0,
+   -22.1,
+   -18.2,
+   -16.9,
+   -15.8,
+   -23.2,
+   -30.6,
+   -34.2,
+   -38.2,
+   -40.8,
+   -42.8,
+   -43.8,
+   -44.4,
+   -44.2,
+   -42.4,
+   -37.8,
+   -42.8,
+   -49.7,
+   -49.7,
+   -49.9,
+   -47.4,
+   -52.9,
+   -62.0,
+   -73.5,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

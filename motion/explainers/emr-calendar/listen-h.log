@@ -1,0 +1,52 @@
+{
+ "file": "emr-calendar-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.011,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 38.68,
+  "last_word": "menu.",
+  "last_word_end": 36.72,
+  "gap_after_voice": 1.96,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 6.1,
+  "last3s_rms": [
+   -20.2,
+   -16.8,
+   -18.0,
+   -13.0,
+   -18.3,
+   -19.9,
+   -18.8,
+   -15.7,
+   -12.4,
+   -15.8,
+   -24.0,
+   -33.0,
+   -39.9,
+   -37.5,
+   -35.2,
+   -41.4,
+   -42.3,
+   -45.5,
+   -42.5,
+   -46.4,
+   -47.6,
+   -45.9,
+   -50.2,
+   -49.9,
+   -50.3,
+   -61.7,
+   -75.9,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

@@ -1,0 +1,112 @@
+{
+ "file": "emr-availability-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.0,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the availability feature on the EMR. It's where each provider's hours live. So weekly hours and date -specific hours are read and saved straight to your CRM schedule. First, open the menu and tap Calendar. Your hours are set right from this page. Then, tap My Availability to see your regular week. A day can have more than one time range, and team availability shows everyone's hours. And that's it! If you get stuck, open Support and Chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Availability feature on the EMR.",
+    "start": 0.35,
+    "end": 4.27,
+    "rise": -0.059,
+    "land": 0.207,
+    "ok": true
+   },
+   {
+    "text": "It's where each provider's hours live, so weekly hours and date-specific hours are read and saved straight to your CRM schedule.",
+    "start": 4.68,
+    "end": 13.4,
+    "rise": -0.209,
+    "land": -0.204,
+    "ok": true
+   },
+   {
+    "text": "First, open the menu and tap Calendar.",
+    "start": 13.78,
+    "end": 16.66,
+    "rise": 0.214,
+    "land": -0.212,
+    "ok": true
+   },
+   {
+    "text": "Your hours are set right from this page.",
+    "start": 17.06,
+    "end": 19.54,
+    "rise": -0.211,
+    "land": -0.204,
+    "ok": true
+   },
+   {
+    "text": "Then tap My availability to see your regular week.",
+    "start": 19.92,
+    "end": 23.44,
+    "rise": -0.264,
+    "land": -0.259,
+    "ok": true
+   },
+   {
+    "text": "A day can have more than one time range, and Team availability shows everyone's hours.",
+    "start": 23.84,
+    "end": 29.2,
+    "rise": -0.322,
+    "land": -0.368,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 29.63,
+    "end": 34.19,
+    "rise": -0.331,
+    "land": -0.306,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 35.84,
+  "last_word": "menu.",
+  "last_word_end": 33.72,
+  "gap_after_voice": 2.12,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 7.2,
+  "last3s_rms": [
+   -18.0,
+   -11.1,
+   -16.6,
+   -33.1,
+   -19.1,
+   -18.0,
+   -18.0,
+   -16.9,
+   -29.3,
+   -32.0,
+   -33.5,
+   -37.9,
+   -34.2,
+   -38.1,
+   -45.3,
+   -43.0,
+   -41.1,
+   -36.5,
+   -42.3,
+   -51.9,
+   -48.8,
+   -47.5,
+   -44.5,
+   -49.4,
+   -56.7,
+   -61.7,
+   -73.4,
+   -105.6,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

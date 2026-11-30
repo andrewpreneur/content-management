@@ -4,7 +4,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "duration": 29.1
+  "duration": 35.84
  },
  "tolerance": 6,
  "pad": 8,
@@ -20,7 +20,7 @@
    "rule": "hold",
    "step": "s1",
    "ok": true,
-   "detail": "holds 3.81 s after the click (style minimum 2 s)"
+   "detail": "holds 5.19 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -38,13 +38,13 @@
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Calendar.” stays off the app (12.67s)"
+   "detail": "caption “First, open the menu and tap Calendar.” stays off the app (13.87s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Calendar.” at 181,1468 717×72 (12.67s)"
+   "detail": "caption “First, open the menu and tap Calendar.” at 181,1468 717×72 (13.87s)"
   },
   {
    "rule": "lines",
@@ -56,37 +56,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 310,238 157×41 (12.67s)"
+   "detail": "“Step 1 of 2” at 310,238 157×41 (13.87s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (12.67s)"
+   "detail": "“Step 1 of 2” stays off the app (13.87s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” at 482,236 288×45 (12.67s)"
+   "detail": "“Open the calendar” at 482,236 288×45 (13.87s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” stays off the app (12.67s)"
+   "detail": "“Open the calendar” stays off the app (13.87s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Calendar.” stays off the app (14.75s)"
+   "detail": "caption “First, open the menu and tap Calendar.” stays off the app (16.64s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Calendar.” at 181,1468 717×72 (14.75s)"
+   "detail": "caption “First, open the menu and tap Calendar.” at 181,1468 717×72 (16.64s)"
   },
   {
    "rule": "lines",
@@ -98,37 +98,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 310,238 157×41 (14.75s)"
+   "detail": "“Step 1 of 2” at 310,238 157×41 (16.64s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (14.75s)"
+   "detail": "“Step 1 of 2” stays off the app (16.64s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” at 482,236 288×45 (14.75s)"
+   "detail": "“Open the calendar” at 482,236 288×45 (16.64s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” stays off the app (14.75s)"
+   "detail": "“Open the calendar” stays off the app (16.64s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “Your hours are set right from this page.” stays off the app (16.83s)"
+   "detail": "caption “Your hours are set right from this page.” stays off the app (19.41s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “Your hours are set right from this page.” at 184,1468 713×72 (16.83s)"
+   "detail": "caption “Your hours are set right from this page.” at 184,1468 713×72 (19.41s)"
   },
   {
    "rule": "lines",
@@ -140,31 +140,31 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 310,238 157×41 (16.83s)"
+   "detail": "“Step 1 of 2” at 310,238 157×41 (19.41s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (16.83s)"
+   "detail": "“Step 1 of 2” stays off the app (19.41s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” at 482,236 288×45 (16.83s)"
+   "detail": "“Open the calendar” at 482,236 288×45 (19.41s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” stays off the app (16.83s)"
+   "detail": "“Open the calendar” stays off the app (19.41s)"
   },
   {
    "rule": "hold",
    "step": "s2",
    "ok": true,
-   "detail": "holds 6.66 s after the click (style minimum 2 s)"
+   "detail": "holds 8.71 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -182,13 +182,13 @@
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then tap My availability to see your” stays off the app (17.43s)"
+   "detail": "caption “Then tap My availability to see your” stays off the app (20.01s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then tap My availability to see your” at 212,1468 657×72 (17.43s)"
+   "detail": "caption “Then tap My availability to see your” at 212,1468 657×72 (20.01s)"
   },
   {
    "rule": "lines",
@@ -200,37 +200,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 341,238 162×41 (17.43s)"
+   "detail": "“Step 2 of 2” at 341,238 162×41 (20.01s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (17.43s)"
+   "detail": "“Step 2 of 2” stays off the app (20.01s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“My availability” at 517,236 222×45 (17.43s)"
+   "detail": "“My availability” at 517,236 222×45 (20.01s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“My availability” stays off the app (17.43s)"
+   "detail": "“My availability” stays off the app (20.01s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “regular week. A day can have more than one” stays off the app (20.93s)"
+   "detail": "caption “regular week. A day can have more than one” stays off the app (24.54s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “regular week. A day can have more than one” at 134,1468 812×72 (20.93s)"
+   "detail": "caption “regular week. A day can have more than one” at 134,1468 812×72 (24.54s)"
   },
   {
    "rule": "lines",
@@ -242,37 +242,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 341,238 162×41 (20.93s)"
+   "detail": "“Step 2 of 2” at 341,238 162×41 (24.54s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (20.93s)"
+   "detail": "“Step 2 of 2” stays off the app (24.54s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“My availability” at 517,236 222×45 (20.93s)"
+   "detail": "“My availability” at 517,236 222×45 (24.54s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“My availability” stays off the app (20.93s)"
+   "detail": "“My availability” stays off the app (24.54s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “everyone's hours.” stays off the app (24.44s)"
+   "detail": "caption “everyone's hours.” stays off the app (29.07s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “everyone's hours.” at 368,1468 344×72 (24.44s)"
+   "detail": "caption “everyone's hours.” at 368,1468 344×72 (29.07s)"
   },
   {
    "rule": "lines",
@@ -284,25 +284,25 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 341,238 162×41 (24.44s)"
+   "detail": "“Step 2 of 2” at 341,238 162×41 (29.07s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (24.44s)"
+   "detail": "“Step 2 of 2” stays off the app (29.07s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“My availability” at 517,236 222×45 (24.44s)"
+   "detail": "“My availability” at 517,236 222×45 (29.07s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“My availability” stays off the app (24.44s)"
+   "detail": "“My availability” stays off the app (29.07s)"
   },
   {
    "rule": "safe",
@@ -332,31 +332,25 @@
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "caption “open Support and chat from the menu.” at 180,1468 719×72 (28.6s)"
+   "detail": "“” at 499,798 83×83 (35.34s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“” at 499,798 83×83 (28.6s)"
+   "detail": "“You’re all set.” at 352,910 375×84 (35.34s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“You’re all set.” at 352,910 375×84 (28.6s)"
+   "detail": "“Menu → Calendar → My availability” at 270,1010 540×45 (35.34s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“Menu → Calendar → My availability” at 270,1010 540×45 (28.6s)"
-  },
-  {
-   "rule": "safe",
-   "step": null,
-   "ok": true,
-   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (28.6s)"
+   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (35.34s)"
   }
  ]
 }

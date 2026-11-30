@@ -1,0 +1,120 @@
+{
+ "file": "emr-clinical-notes-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.032,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the Clinical Notes feature on the EMR. It's where treatments get charted. You can use the body map and dictation while you work, then sine and cosine every note. First, open the menu and tap Clinical Notes. It sits under Clinical, with protocols and photos. Here, you'll see how many notes are ready to sign. New notes start from a patient's record or an appointment, so tap Find a Patient to begin. And that's it! If you get stuck, open Support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Clinical notes feature on the EMR.",
+    "start": 0.35,
+    "end": 4.03,
+    "rise": -0.248,
+    "land": -0.34,
+    "ok": true
+   },
+   {
+    "text": "It's where treatments get charted.",
+    "start": 4.44,
+    "end": 6.12,
+    "rise": -0.129,
+    "land": -0.122,
+    "ok": true
+   },
+   {
+    "text": "You can use the body map and dictation while you work, then sign and co-sign every note.",
+    "start": 6.36,
+    "end": 12.12,
+    "rise": -0.214,
+    "land": -0.294,
+    "ok": true
+   },
+   {
+    "text": "First, open the menu and tap Clinical Notes.",
+    "start": 12.5,
+    "end": 15.7,
+    "rise": -0.208,
+    "land": -0.168,
+    "ok": true
+   },
+   {
+    "text": "It sits under Clinical, with Protocols and Photos.",
+    "start": 16.1,
+    "end": 19.5,
+    "rise": -0.337,
+    "land": -0.279,
+    "ok": true
+   },
+   {
+    "text": "Here you'll see how many notes are ready to sign.",
+    "start": 19.88,
+    "end": 22.76,
+    "rise": 0.013,
+    "land": -0.391,
+    "ok": true
+   },
+   {
+    "text": "New notes start from a patient's record or an appointment, so tap Find a patient to begin.",
+    "start": 23.0,
+    "end": 29.0,
+    "rise": 0.045,
+    "land": 0.043,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 29.43,
+    "end": 34.15,
+    "rise": -0.265,
+    "land": -0.425,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 35.82,
+  "last_word": "menu.",
+  "last_word_end": 33.76,
+  "gap_after_voice": 2.06,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 8.3,
+  "last3s_rms": [
+   -19.9,
+   -13.4,
+   -11.8,
+   -19.9,
+   -21.6,
+   -18.5,
+   -16.5,
+   -15.9,
+   -22.1,
+   -29.6,
+   -33.5,
+   -38.0,
+   -35.2,
+   -36.4,
+   -44.8,
+   -44.3,
+   -42.8,
+   -36.8,
+   -41.4,
+   -51.4,
+   -50.3,
+   -49.1,
+   -45.5,
+   -48.5,
+   -57.8,
+   -63.4,
+   -76.8,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

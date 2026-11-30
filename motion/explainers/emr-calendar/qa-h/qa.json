@@ -4,7 +4,7 @@
   "w": 1920,
   "h": 1080,
   "fps": 30,
-  "duration": 31.68
+  "duration": 38.66
  },
  "tolerance": 6,
  "pad": 8,
@@ -20,7 +20,7 @@
    "rule": "hold",
    "step": "s1",
    "ok": true,
-   "detail": "holds 2.00 s after the click (style minimum 2 s)"
+   "detail": "holds 2.31 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -38,13 +38,13 @@
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Calendar in the left menu.” stays off the app (12.12s)"
+   "detail": "caption “First, click Calendar in the left menu.” stays off the app (13.71s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Calendar in the left menu.” at 623,944 673×72 (12.12s)"
+   "detail": "caption “First, click Calendar in the left menu.” at 623,944 673×72 (13.71s)"
   },
   {
    "rule": "lines",
@@ -56,37 +56,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 320,64 158×41 (12.12s)"
+   "detail": "“Step 1 of 3” at 320,64 158×41 (13.71s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (12.12s)"
+   "detail": "“Step 1 of 3” stays off the app (13.71s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” at 494,62 288×45 (12.12s)"
+   "detail": "“Open the calendar” at 494,62 288×45 (13.71s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” stays off the app (12.12s)"
+   "detail": "“Open the calendar” stays off the app (13.71s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Calendar in the left menu.” stays off the app (13.29s)"
+   "detail": "caption “First, click Calendar in the left menu.” stays off the app (15.04s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Calendar in the left menu.” at 623,944 673×72 (13.29s)"
+   "detail": "caption “First, click Calendar in the left menu.” at 623,944 673×72 (15.04s)"
   },
   {
    "rule": "lines",
@@ -98,37 +98,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 320,64 158×41 (13.29s)"
+   "detail": "“Step 1 of 3” at 320,64 158×41 (15.04s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (13.29s)"
+   "detail": "“Step 1 of 3” stays off the app (15.04s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” at 494,62 288×45 (13.29s)"
+   "detail": "“Open the calendar” at 494,62 288×45 (15.04s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” stays off the app (13.29s)"
+   "detail": "“Open the calendar” stays off the app (15.04s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Calendar in the left menu.” stays off the app (14.47s)"
+   "detail": "caption “First, click Calendar in the left menu.” stays off the app (16.37s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, click Calendar in the left menu.” at 623,944 673×72 (14.47s)"
+   "detail": "caption “First, click Calendar in the left menu.” at 623,944 673×72 (16.37s)"
   },
   {
    "rule": "lines",
@@ -140,31 +140,31 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 320,64 158×41 (14.47s)"
+   "detail": "“Step 1 of 3” at 320,64 158×41 (16.37s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (14.47s)"
+   "detail": "“Step 1 of 3” stays off the app (16.37s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” at 494,62 288×45 (14.47s)"
+   "detail": "“Open the calendar” at 494,62 288×45 (16.37s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the calendar” stays off the app (14.47s)"
+   "detail": "“Open the calendar” stays off the app (16.37s)"
   },
   {
    "rule": "hold",
    "step": "s2",
    "ok": true,
-   "detail": "holds 4.75 s after the click (style minimum 2 s)"
+   "detail": "holds 6.11 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -182,13 +182,13 @@
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then switch between Day,” stays off the app (15.07s)"
+   "detail": "caption “Then switch between Day,” stays off the app (16.97s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then switch between Day,” at 711,944 498×72 (15.07s)"
+   "detail": "caption “Then switch between Day,” at 711,944 498×72 (16.97s)"
   },
   {
    "rule": "lines",
@@ -200,37 +200,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 320,64 163×41 (15.07s)"
+   "detail": "“Step 2 of 3” at 320,64 163×41 (16.97s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (15.07s)"
+   "detail": "“Step 2 of 3” stays off the app (16.97s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Day, week or month” at 499,62 304×45 (15.07s)"
+   "detail": "“Day, week or month” at 499,62 304×45 (16.97s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Day, week or month” stays off the app (15.07s)"
+   "detail": "“Day, week or month” stays off the app (16.97s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Week and Month at the top.” stays off the app (17.62s)"
+   "detail": "caption “Week and Month at the top.” stays off the app (20.20s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Week and Month at the top.” at 698,944 525×72 (17.62s)"
+   "detail": "caption “Week and Month at the top.” at 698,944 525×72 (20.20s)"
   },
   {
    "rule": "lines",
@@ -242,37 +242,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 320,64 163×41 (17.62s)"
+   "detail": "“Step 2 of 3” at 320,64 163×41 (20.20s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (17.62s)"
+   "detail": "“Step 2 of 3” stays off the app (20.20s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Day, week or month” at 499,62 304×45 (17.62s)"
+   "detail": "“Day, week or month” at 499,62 304×45 (20.20s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Day, week or month” stays off the app (17.62s)"
+   "detail": "“Day, week or month” stays off the app (20.20s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Day shows a column for each provider.” stays off the app (20.17s)"
+   "detail": "caption “Day shows a column for each provider.” stays off the app (23.43s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Day shows a column for each provider.” at 602,944 715×72 (20.17s)"
+   "detail": "caption “Day shows a column for each provider.” at 602,944 715×72 (23.43s)"
   },
   {
    "rule": "lines",
@@ -284,31 +284,31 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 320,64 163×41 (20.17s)"
+   "detail": "“Step 2 of 3” at 320,64 163×41 (23.43s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (20.17s)"
+   "detail": "“Step 2 of 3” stays off the app (23.43s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Day, week or month” at 499,62 304×45 (20.17s)"
+   "detail": "“Day, week or month” at 499,62 304×45 (23.43s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Day, week or month” stays off the app (20.17s)"
+   "detail": "“Day, week or month” stays off the app (23.43s)"
   },
   {
    "rule": "hold",
    "step": "s3",
    "ok": true,
-   "detail": "holds 5.62 s after the click (style minimum 2 s)"
+   "detail": "holds 7.67 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -326,13 +326,13 @@
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “Finally, click Book appointment.” stays off the app (20.77s)"
+   "detail": "caption “Finally, click Book appointment.” stays off the app (24.03s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “Finally, click Book appointment.” at 664,944 592×72 (20.77s)"
+   "detail": "caption “Finally, click Book appointment.” at 664,944 592×72 (24.03s)"
   },
   {
    "rule": "lines",
@@ -344,37 +344,37 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 320,64 163×41 (20.77s)"
+   "detail": "“Step 3 of 3” at 320,64 163×41 (24.03s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (20.77s)"
+   "detail": "“Step 3 of 3” stays off the app (24.03s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Book an appointment” at 499,62 333×45 (20.77s)"
+   "detail": "“Book an appointment” at 499,62 333×45 (24.03s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Book an appointment” stays off the app (20.77s)"
+   "detail": "“Book an appointment” stays off the app (24.03s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “It opens the same booking window” stays off the app (23.75s)"
+   "detail": "caption “It opens the same booking window” stays off the app (28.04s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “It opens the same booking window” at 636,944 648×72 (23.75s)"
+   "detail": "caption “It opens the same booking window” at 636,944 648×72 (28.04s)"
   },
   {
    "rule": "lines",
@@ -386,37 +386,37 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 320,64 163×41 (23.75s)"
+   "detail": "“Step 3 of 3” at 320,64 163×41 (28.04s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (23.75s)"
+   "detail": "“Step 3 of 3” stays off the app (28.04s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Book an appointment” at 499,62 333×45 (23.75s)"
+   "detail": "“Book an appointment” at 499,62 333×45 (28.04s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Book an appointment” stays off the app (23.75s)"
+   "detail": "“Book an appointment” stays off the app (28.04s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “always agree.” stays off the app (26.74s)"
+   "detail": "caption “always agree.” stays off the app (32.05s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “always agree.” at 821,944 277×72 (26.74s)"
+   "detail": "caption “always agree.” at 821,944 277×72 (32.05s)"
   },
   {
    "rule": "lines",
@@ -428,25 +428,25 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 320,64 163×41 (26.74s)"
+   "detail": "“Step 3 of 3” at 320,64 163×41 (32.05s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (26.74s)"
+   "detail": "“Step 3 of 3” stays off the app (32.05s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Book an appointment” at 499,62 333×45 (26.74s)"
+   "detail": "“Book an appointment” at 499,62 333×45 (32.05s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Book an appointment” stays off the app (26.74s)"
+   "detail": "“Book an appointment” stays off the app (32.05s)"
   },
   {
    "rule": "safe",
@@ -476,31 +476,25 @@
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "caption “open Support and chat from the menu.” at 600,944 719×72 (31.18s)"
+   "detail": "“” at 924,394 72×72 (38.16s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“” at 924,394 72×72 (31.18s)"
+   "detail": "“You’re all set.” at 797,496 326×73 (38.16s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“You’re all set.” at 797,496 326×73 (31.18s)"
+   "detail": "“Menu → Calendar” at 838,585 244×39 (38.16s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“Menu → Calendar” at 838,585 244×39 (31.18s)"
-  },
-  {
-   "rule": "safe",
-   "step": null,
-   "ok": true,
-   "detail": "“Questions? Support & chat in the menu.” at 719,652 482×34 (31.18s)"
+   "detail": "“Questions? Support & chat in the menu.” at 719,652 482×34 (38.16s)"
   }
  ]
 }

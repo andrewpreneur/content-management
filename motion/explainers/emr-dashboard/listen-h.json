@@ -1,0 +1,120 @@
+{
+ "file": "emr-dashboard-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.02,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the dashboard feature on the EMR. It's your home base for the day, so your appointments, your key numbers, and anything that needs attention all live on one screen. First, click dashboard in the left menu. Then, check your four numbers along the top, active patients, today's appointments, low stock items, and draft notes. Click anyone to open it. Here, you'll see needs attention. It lists anything waiting on you, like missing GFEs, unconfirmed visits, draft notes, or low stock. And that's it. If you get stuck, open support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Dashboard feature on the EMR.",
+    "start": 0.35,
+    "end": 4.35,
+    "rise": -0.242,
+    "land": -0.242,
+    "ok": true
+   },
+   {
+    "text": "It's your home base for the day, so your appointments, your key numbers and anything that needs attention all live on one screen.",
+    "start": 4.74,
+    "end": 13.22,
+    "rise": -0.289,
+    "land": -0.312,
+    "ok": true
+   },
+   {
+    "text": "First, click Dashboard in the left menu.",
+    "start": 13.6,
+    "end": 16.6,
+    "rise": -0.078,
+    "land": -0.258,
+    "ok": true
+   },
+   {
+    "text": "Then check your four numbers along the top: active patients, today's appointments, low stock items and draft notes.",
+    "start": 16.96,
+    "end": 25.36,
+    "rise": -0.115,
+    "land": -0.115,
+    "ok": true
+   },
+   {
+    "text": "Click any one to open it.",
+    "start": 25.52,
+    "end": 27.36,
+    "rise": -0.209,
+    "land": -0.207,
+    "ok": true
+   },
+   {
+    "text": "Here you'll see Needs attention.",
+    "start": 27.72,
+    "end": 30.36,
+    "rise": -0.12,
+    "land": -0.12,
+    "ok": true
+   },
+   {
+    "text": "It lists anything waiting on you, like missing GFEs, unconfirmed visits, draft notes or low stock.",
+    "start": 30.44,
+    "end": 37.8,
+    "rise": 0.027,
+    "land": 0.027,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 38.21,
+    "end": 42.69,
+    "rise": -0.166,
+    "land": -0.322,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 44.35,
+  "last_word": "menu.",
+  "last_word_end": 42.26,
+  "gap_after_voice": 2.09,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 8.1,
+  "last3s_rms": [
+   -17.9,
+   -14.3,
+   -13.5,
+   -33.6,
+   -21.7,
+   -19.8,
+   -18.0,
+   -15.2,
+   -24.6,
+   -30.9,
+   -35.1,
+   -36.6,
+   -32.6,
+   -39.4,
+   -47.5,
+   -43.0,
+   -40.7,
+   -37.5,
+   -42.4,
+   -46.4,
+   -48.5,
+   -47.6,
+   -49.5,
+   -55.5,
+   -53.1,
+   -60.2,
+   -72.1,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

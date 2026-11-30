@@ -1,0 +1,120 @@
+{
+ "file": "emr-clinical-notes-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.032,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the Clinical Notes feature on the EMR. It's where treatments get charted. You can use the body map and dictation while you work, then sine and cosine every note. First, click Clinical Notes in the left menu. It sits under Clinical, with protocols and photos. Here you'll see how many notes are ready to sign. New notes start from a patient's record or an appointment, so click Find a Patient to begin. And that's it! If you get stuck, open Support and Chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Clinical notes feature on the EMR.",
+    "start": 0.35,
+    "end": 4.03,
+    "rise": -0.247,
+    "land": -0.338,
+    "ok": true
+   },
+   {
+    "text": "It's where treatments get charted.",
+    "start": 4.44,
+    "end": 6.12,
+    "rise": -0.12,
+    "land": -0.112,
+    "ok": true
+   },
+   {
+    "text": "You can use the body map and dictation while you work, then sign and co-sign every note.",
+    "start": 6.36,
+    "end": 12.12,
+    "rise": -0.213,
+    "land": -0.302,
+    "ok": true
+   },
+   {
+    "text": "First, click Clinical Notes in the left menu.",
+    "start": 12.5,
+    "end": 15.54,
+    "rise": -0.05,
+    "land": -0.05,
+    "ok": true
+   },
+   {
+    "text": "It sits under Clinical, with Protocols and Photos.",
+    "start": 15.78,
+    "end": 19.06,
+    "rise": -0.284,
+    "land": -0.366,
+    "ok": true
+   },
+   {
+    "text": "Here you'll see how many notes are ready to sign.",
+    "start": 19.44,
+    "end": 22.24,
+    "rise": -0.386,
+    "land": -0.41,
+    "ok": true
+   },
+   {
+    "text": "New notes start from a patient's record or an appointment, so click Find a patient to begin.",
+    "start": 22.48,
+    "end": 28.16,
+    "rise": -0.24,
+    "land": -0.224,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 28.59,
+    "end": 33.31,
+    "rise": -0.232,
+    "land": -0.399,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 34.97,
+  "last_word": "menu.",
+  "last_word_end": 32.92,
+  "gap_after_voice": 2.05,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 3.3,
+  "last3s_rms": [
+   -19.9,
+   -14.6,
+   -11.1,
+   -17.2,
+   -34.1,
+   -16.9,
+   -16.1,
+   -16.0,
+   -20.5,
+   -30.1,
+   -32.7,
+   -33.3,
+   -39.9,
+   -42.2,
+   -42.3,
+   -39.4,
+   -42.7,
+   -46.4,
+   -43.1,
+   -44.1,
+   -44.7,
+   -42.6,
+   -50.3,
+   -57.5,
+   -56.4,
+   -60.4,
+   -63.8,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

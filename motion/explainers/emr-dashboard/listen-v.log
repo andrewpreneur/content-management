@@ -1,0 +1,52 @@
+{
+ "file": "emr-dashboard-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.02,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 43.29,
+  "last_word": "menu.",
+  "last_word_end": 41.22,
+  "gap_after_voice": 2.07,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 7.2,
+  "last3s_rms": [
+   -18.5,
+   -14.6,
+   -13.1,
+   -27.4,
+   -22.3,
+   -20.1,
+   -18.0,
+   -15.4,
+   -23.7,
+   -30.5,
+   -35.7,
+   -39.4,
+   -36.1,
+   -41.0,
+   -41.9,
+   -39.6,
+   -40.8,
+   -38.7,
+   -38.7,
+   -45.9,
+   -50.9,
+   -47.1,
+   -44.8,
+   -45.3,
+   -58.0,
+   -67.7,
+   -72.4,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": false
+}
+rising sentences: ["And that's it."]
+LISTEN CHECK FAILED

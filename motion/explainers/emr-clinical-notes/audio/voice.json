@@ -1,0 +1,9 @@
+{
+ "voice": {
+  "voice": "7A85ufQZSEaTbZ5eQ4f4",
+  "model": "eleven_v4",
+  "speed": 1.0,
+  "stability": 0.85
+ },
+ "still_rising": []
+}

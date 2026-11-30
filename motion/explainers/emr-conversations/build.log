@@ -1,0 +1,13 @@
+  take desktop#1 (seed 11): 5 lines, rising endings in: ['why', 's2']
+  take desktop#2 (seed 23): 5 lines, rising endings in: ['why']
+  take desktop#3 (seed 37): 5 lines, rising endings in: none
+  take phone#1 (seed 11): 1 lines, rising endings in: none
+intro   4.05s  Today I'm going to show you the Conversations feature on the EMR.
+why     8.43s  It brings patient texts and emails into one inbox, so your team can see who's waiting on a reply and answer from one place.
+s1      4.63s  First, click Conversations in the left menu, right under Calendar.
+s1m     4.95s  First, open the menu and tap Conversations, right under Calendar.
+s2     12.83s  Here you'll see Needs reply and All at the top, with a search for names, numbers or messages. Then work through the reply queue, one conversation at a time, until nobody is waiting.
+outro   4.67s  And that's it, if you get stuck, open Support and chat from the menu.
+wrote /home/user/content-management/motion/explainers/emr-conversations/audio/lines.json (39.6 s of speech)
+wrote /home/user/content-management/motion/explainers/emr-conversations/data.js (5 screenshots, 6 lines)
+ready: /home/user/content-management/motion/explainers/emr-conversations

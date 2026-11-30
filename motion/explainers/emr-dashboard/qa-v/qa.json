@@ -4,7 +4,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "duration": 32.74
+  "duration": 43.28
  },
  "tolerance": 6,
  "pad": 8,
@@ -20,7 +20,7 @@
    "rule": "hold",
    "step": "s1",
    "ok": true,
-   "detail": "holds 2.09 s after the click (style minimum 2 s)"
+   "detail": "holds 2.39 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -38,13 +38,13 @@
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (11.55s)"
+   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (13.69s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (11.55s)"
+   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (13.69s)"
   },
   {
    "rule": "lines",
@@ -56,37 +56,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 293,238 158×41 (11.55s)"
+   "detail": "“Step 1 of 3” at 293,238 158×41 (13.69s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (11.55s)"
+   "detail": "“Step 1 of 3” stays off the app (13.69s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the Dashboard” at 465,236 322×45 (11.55s)"
+   "detail": "“Open the Dashboard” at 465,236 322×45 (13.69s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the Dashboard” stays off the app (11.55s)"
+   "detail": "“Open the Dashboard” stays off the app (13.69s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (12.77s)"
+   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (15.06s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (12.77s)"
+   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (15.06s)"
   },
   {
    "rule": "lines",
@@ -98,37 +98,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 293,238 158×41 (12.77s)"
+   "detail": "“Step 1 of 3” at 293,238 158×41 (15.06s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (12.77s)"
+   "detail": "“Step 1 of 3” stays off the app (15.06s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the Dashboard” at 465,236 322×45 (12.77s)"
+   "detail": "“Open the Dashboard” at 465,236 322×45 (15.06s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the Dashboard” stays off the app (12.77s)"
+   "detail": "“Open the Dashboard” stays off the app (15.06s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (13.99s)"
+   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (16.43s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (13.99s)"
+   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (16.43s)"
   },
   {
    "rule": "lines",
@@ -140,31 +140,31 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” at 293,238 158×41 (13.99s)"
+   "detail": "“Step 1 of 3” at 293,238 158×41 (16.43s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 3” stays off the app (13.99s)"
+   "detail": "“Step 1 of 3” stays off the app (16.43s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the Dashboard” at 465,236 322×45 (13.99s)"
+   "detail": "“Open the Dashboard” at 465,236 322×45 (16.43s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open the Dashboard” stays off the app (13.99s)"
+   "detail": "“Open the Dashboard” stays off the app (16.43s)"
   },
   {
    "rule": "hold",
    "step": "s2",
    "ok": true,
-   "detail": "holds 6.14 s after the click (style minimum 2 s)"
+   "detail": "holds 8.79 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -182,13 +182,13 @@
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then check your four numbers:” stays off the app (14.59s)"
+   "detail": "caption “Then check your four numbers:” stays off the app (17.03s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Then check your four numbers:” at 247,1468 585×72 (14.59s)"
+   "detail": "caption “Then check your four numbers:” at 247,1468 585×72 (17.03s)"
   },
   {
    "rule": "lines",
@@ -200,79 +200,79 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 259,238 163×41 (14.59s)"
+   "detail": "“Step 2 of 3” at 259,238 163×41 (17.03s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (14.59s)"
+   "detail": "“Step 2 of 3” stays off the app (17.03s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Your day in four numbers” at 436,236 385×45 (14.59s)"
+   "detail": "“Your day in four numbers” at 436,236 385×45 (17.03s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Your day in four numbers” stays off the app (14.59s)"
+   "detail": "“Your day in four numbers” stays off the app (17.03s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “low stock items and draft notes.” stays off the app (17.84s)"
+   "detail": "caption “active patients, today's appointments,” stays off the app (21.60s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “low stock items and draft notes.” at 242,1468 596×72 (17.84s)"
+   "detail": "caption “active patients, today's appointments,” at 185,1468 711×72 (21.60s)"
   },
   {
    "rule": "lines",
    "step": "s2",
    "ok": true,
-   "detail": "caption “low stock items and draft notes.” has 1 lines"
+   "detail": "caption “active patients, today's appointments,” has 1 lines"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 259,238 163×41 (17.84s)"
+   "detail": "“Step 2 of 3” at 259,238 163×41 (21.60s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (17.84s)"
+   "detail": "“Step 2 of 3” stays off the app (21.60s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Your day in four numbers” at 436,236 385×45 (17.84s)"
+   "detail": "“Your day in four numbers” at 436,236 385×45 (21.60s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Your day in four numbers” stays off the app (17.84s)"
+   "detail": "“Your day in four numbers” stays off the app (21.60s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Tap any one to open it.” stays off the app (21.08s)"
+   "detail": "caption “Tap any one to open it.” stays off the app (26.17s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Tap any one to open it.” at 324,1468 433×72 (21.08s)"
+   "detail": "caption “Tap any one to open it.” at 324,1468 433×72 (26.17s)"
   },
   {
    "rule": "lines",
@@ -284,31 +284,31 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” at 259,238 163×41 (21.08s)"
+   "detail": "“Step 2 of 3” at 259,238 163×41 (26.17s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 3” stays off the app (21.08s)"
+   "detail": "“Step 2 of 3” stays off the app (26.17s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Your day in four numbers” at 436,236 385×45 (21.08s)"
+   "detail": "“Your day in four numbers” at 436,236 385×45 (26.17s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Your day in four numbers” stays off the app (21.08s)"
+   "detail": "“Your day in four numbers” stays off the app (26.17s)"
   },
   {
    "rule": "hold",
    "step": "s3",
    "ok": true,
-   "detail": "holds 6.24 s after the click (style minimum 2 s)"
+   "detail": "holds 9.49 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -326,13 +326,13 @@
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “Here you'll see Needs attention.” stays off the app (21.68s)"
+   "detail": "caption “Here you'll see Needs attention.” stays off the app (26.77s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “Here you'll see Needs attention.” at 246,1468 589×72 (21.68s)"
+   "detail": "caption “Here you'll see Needs attention.” at 246,1468 589×72 (26.77s)"
   },
   {
    "rule": "lines",
@@ -344,37 +344,37 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 326,238 163×41 (21.68s)"
+   "detail": "“Step 3 of 3” at 326,238 163×41 (26.77s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (21.68s)"
+   "detail": "“Step 3 of 3” stays off the app (26.77s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“What needs you” at 503,236 251×45 (21.68s)"
+   "detail": "“What needs you” at 503,236 251×45 (26.77s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“What needs you” stays off the app (21.68s)"
+   "detail": "“What needs you” stays off the app (26.77s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “like missing GFEs, unconfirmed visits,” stays off the app (24.98s)"
+   "detail": "caption “like missing GFEs, unconfirmed visits,” stays off the app (31.69s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “like missing GFEs, unconfirmed visits,” at 195,1468 691×72 (24.98s)"
+   "detail": "caption “like missing GFEs, unconfirmed visits,” at 195,1468 691×72 (31.69s)"
   },
   {
    "rule": "lines",
@@ -386,37 +386,37 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 326,238 163×41 (24.98s)"
+   "detail": "“Step 3 of 3” at 326,238 163×41 (31.69s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (24.98s)"
+   "detail": "“Step 3 of 3” stays off the app (31.69s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“What needs you” at 503,236 251×45 (24.98s)"
+   "detail": "“What needs you” at 503,236 251×45 (31.69s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“What needs you” stays off the app (24.98s)"
+   "detail": "“What needs you” stays off the app (31.69s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "caption “draft notes or low stock.” stays off the app (28.27s)"
+   "detail": "caption “draft notes or low stock.” stays off the app (36.61s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "caption “draft notes or low stock.” at 311,1468 458×72 (28.27s)"
+   "detail": "caption “draft notes or low stock.” at 311,1468 458×72 (36.61s)"
   },
   {
    "rule": "lines",
@@ -428,25 +428,25 @@
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” at 326,238 163×41 (28.27s)"
+   "detail": "“Step 3 of 3” at 326,238 163×41 (36.61s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“Step 3 of 3” stays off the app (28.27s)"
+   "detail": "“Step 3 of 3” stays off the app (36.61s)"
   },
   {
    "rule": "safe",
    "step": "s3",
    "ok": true,
-   "detail": "“What needs you” at 503,236 251×45 (28.27s)"
+   "detail": "“What needs you” at 503,236 251×45 (36.61s)"
   },
   {
    "rule": "clear",
    "step": "s3",
    "ok": true,
-   "detail": "“What needs you” stays off the app (28.27s)"
+   "detail": "“What needs you” stays off the app (36.61s)"
   },
   {
    "rule": "safe",
@@ -476,31 +476,25 @@
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "caption “open Support and chat from the menu.” at 180,1468 719×72 (32.24s)"
+   "detail": "“” at 499,798 83×83 (42.78s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“” at 499,798 83×83 (32.24s)"
+   "detail": "“You’re all set.” at 352,910 375×84 (42.78s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“You’re all set.” at 352,910 375×84 (32.24s)"
+   "detail": "“Menu → Dashboard” at 389,1010 303×45 (42.78s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“Menu → Dashboard” at 389,1010 303×45 (32.24s)"
-  },
-  {
-   "rule": "safe",
-   "step": null,
-   "ok": true,
-   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (32.24s)"
+   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (42.78s)"
   }
  ]
 }

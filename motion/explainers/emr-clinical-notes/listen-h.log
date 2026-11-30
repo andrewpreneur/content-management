@@ -1,0 +1,52 @@
+{
+ "file": "emr-clinical-notes-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.032,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 34.97,
+  "last_word": "menu.",
+  "last_word_end": 32.92,
+  "gap_after_voice": 2.05,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 3.3,
+  "last3s_rms": [
+   -19.9,
+   -14.6,
+   -11.1,
+   -17.2,
+   -34.1,
+   -16.9,
+   -16.1,
+   -16.0,
+   -20.5,
+   -30.1,
+   -32.7,
+   -33.3,
+   -39.9,
+   -42.2,
+   -42.3,
+   -39.4,
+   -42.7,
+   -46.4,
+   -43.1,
+   -44.1,
+   -44.7,
+   -42.6,
+   -50.3,
+   -57.5,
+   -56.4,
+   -60.4,
+   -63.8,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED
