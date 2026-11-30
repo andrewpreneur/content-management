@@ -100,6 +100,12 @@ first), `logos` (approved only). Use exactly these.
 4. Report `data.thumbnails` [{headline, ref, headshot, logo, layout, why}] + `images` in the same order (`th/report.json`
    has both). The app rejects any image that doesn't name a reference + a real headshot (`kitThumbCheck`).
 
+**Podcasts are different (Andrew, Nov 30):** no headshots. Pull sharp 4K frames of the people IN that episode
+(`ffmpeg -ss T -i http://127.0.0.1:8765/<driveId> -frames:v 1` through tools/drive_range_proxy.py), crop 2-4 face tiles with
+expressions, add the guest name/company and a 2-4 word hook from the episode, in a reference layout (Day 3 Clients cards,
+Sales 101 big words behind a row of faces, Stop Green Texts split, LevelUp light grid). Only people who are in it. Report
+`headshot: "episode"`. Worked example: 15 podcast thumbnails in Drive "2026-11-30 thumbnails (references)".
+
 The app never swaps a thumbnail that's already live on YouTube: Andrew presses "Use on YouTube" on the option he likes.
 
 ## 4. Titles, description, tags
