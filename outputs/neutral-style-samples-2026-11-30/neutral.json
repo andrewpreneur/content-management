@@ -1,0 +1,27 @@
+{
+ "source": "/home/user/work/neutral/src.mp4",
+ "work": "/home/user/work/neutral/bank",
+ "source_note": "Mixkit #2948 'People recording a podcast in a studio' (https://mixkit.co/free-stock-video/people-recording-a-podcast-in-a-studio-2948/), Mixkit Stock Video Free License (https://mixkit.co/license/#videoFree): free commercial use, no attribution. Stabilised on the right speaker, played forward-back-forward to 21.68 s. Stock clip has no audio: the voice is ElevenLabs premade voice 'Sarah' (EXAVITQu4vr4xnSDxMaL) reading the neutral line below.",
+ "clips": [
+  {
+   "id": "neutral-01",
+   "title": "Nobody feels ready.\nYou get ready by doing it.",
+   "hook_q": "Should you wait until you feel ready to post?",
+   "hook_plain": "Nobody ever feels ready",
+   "speaker": "",
+   "brand": "YOUR BRAND",
+   "brand_sub": "Podcast",
+   "topic": "starting before you feel ready",
+   "t0": 0,
+   "t1": 21.68,
+   "dur": 21.68,
+   "text": "Most people wait until they feel ready to start posting. But nobody ever feels ready. You get ready by doing it. Post your first ten videos, even if they're rough, and watch what people actually respond to. Then do more of that. The people who show up every single week are the ones who get remembered. Not the most talented ones.",
+   "emph": [
+    "you get ready by|DOING IT",
+    "post your first|TEN VIDEOS",
+    "show up every single|WEEK",
+    "the ones who get|REMEMBERED"
+   ]
+  }
+ ]
+}

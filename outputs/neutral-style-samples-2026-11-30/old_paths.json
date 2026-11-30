@@ -1,0 +1,47 @@
+{
+ "note": "editing_styles sample/poster paths before the Nov 30 neutral swap (bucket library). Restore with: update editing_styles set sample_path=..., poster_path=... where key=...",
+ "table": "editing_styles",
+ "bucket": "library",
+ "rows": [
+  {
+   "key": "v1",
+   "sample_path": "style/editing/v1.mp4",
+   "poster_path": "style/editing/v1.jpg"
+  },
+  {
+   "key": "v2",
+   "sample_path": "style/editing/v2.mp4",
+   "poster_path": "style/editing/v2.jpg"
+  },
+  {
+   "key": "v3",
+   "sample_path": "style/editing/v3.mp4",
+   "poster_path": "style/editing/v3.jpg"
+  },
+  {
+   "key": "v4",
+   "sample_path": "style/editing/v4.mp4",
+   "poster_path": "style/editing/v4.jpg"
+  },
+  {
+   "key": "v5",
+   "sample_path": "style/editing/v5.mp4",
+   "poster_path": "style/editing/v5.jpg"
+  },
+  {
+   "key": "v6",
+   "sample_path": "style/editing/v6.mp4",
+   "poster_path": "style/editing/v6.jpg"
+  },
+  {
+   "key": "v7",
+   "sample_path": "style/editing/v7.mp4",
+   "poster_path": "style/editing/v7.jpg"
+  },
+  {
+   "key": "v8",
+   "sample_path": "style/editing/v8.mp4",
+   "poster_path": "style/editing/v8.jpg"
+  }
+ ]
+}

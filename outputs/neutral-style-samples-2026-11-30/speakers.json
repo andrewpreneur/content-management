@@ -1,0 +1,1 @@
+{"W": 1920, "H": 1080, "people": [{"x": 290, "y": 325, "face": 215, "box": [0, 140, 1000, 1080], "id": 0}, {"x": 1712, "y": 365, "face": 205, "box": [1500, 140, 1920, 1080], "id": 1}], "segments": [[0.0, 21.45, 1]], "main": 1, "share": {"1": 1.0}, "note": "hand-placed: stabilised Mixkit #2948 (camera locked to the right speaker's face)"}
