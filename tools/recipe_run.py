@@ -96,9 +96,12 @@ def ai_plan(url, words, sents, recipe, name):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(req, timeout=120) as r:
         p = json.loads(r.read().decode())
-    keep = []
-    for i in p.get("keep_sentences") or []:
-        if isinstance(i, int) and 0 <= i < len(sents): keep.append([sents[i]["s"], sents[i]["e"]])
+    # The first sentence may be moved up front as the hook; the rest play in the order they were said (Nov 30: an
+    # out-of-order plan collapsed a 2-minute video to 1.8 s).
+    idx = [i for i in (p.get("keep_sentences") or []) if isinstance(i, int) and 0 <= i < len(sents)]
+    idx = list(dict.fromkeys(idx))
+    idx = idx[:1] + sorted(idx[1:])
+    keep = [[sents[i]["s"], sents[i]["e"]] for i in idx]
     if not keep: raise ValueError("plan kept nothing")
     return {"keep": keep, "hook_text": str(p.get("hook_text") or "")[:90], "highlight": [str(w).lower() for w in (p.get("highlight") or [])][:40],
             "title": str(p.get("title") or "")[:120], "caption": str(p.get("caption") or "")[:2200]}
@@ -117,9 +120,9 @@ def tighten(keep, words, pause, pad, dur):
             else:
                 cur[1] = w["e"]
         out.append([cur[0], min(dur, cur[1] + pad)])
-    merged = []
+    merged = []   # join only pieces that follow each other in time; a moved piece (hook first) stays its own piece
     for r in out:
-        if merged and r[0] <= merged[-1][1] + 0.02: merged[-1][1] = max(merged[-1][1], r[1])
+        if merged and merged[-1][0] <= r[0] <= merged[-1][1] + 0.02: merged[-1][1] = max(merged[-1][1], r[1])
         else: merged.append(list(r))
     return merged
 
@@ -221,6 +224,8 @@ def main():
     T["plan_s"] = round(time.time() - t1, 1)
     ranges = tighten(plan["keep"], words, R["cut"]["pause"], R["cut"]["pad"], dur)
     new_words, total = remap(words, ranges)
+    planned = sum(b - a for a, b in plan["keep"])
+    if total < min(10.0, 0.5 * planned): raise SystemExit(f"cut check failed: plan kept {planned:.1f}s of speech but the edit is {total:.1f}s")
     ass = "/tmp/rr_caps.ass"; build_ass(ass, new_words, total, plan, R)
     out = os.path.join(a.out, f"{name} - edit 9x16.mp4")
     t2 = time.time(); log("rendering", len(ranges), "pieces,", round(total, 1), "s"); render(a.video, ranges, ass, out, R, sw, sh); T["render_s"] = round(time.time() - t2, 1)
