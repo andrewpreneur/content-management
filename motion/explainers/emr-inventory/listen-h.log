@@ -1,0 +1,52 @@
+{
+ "file": "emr-inventory-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.011,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 36.97,
+  "last_word": "menu.",
+  "last_word_end": 34.98,
+  "gap_after_voice": 1.99,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 3.7,
+  "last3s_rms": [
+   -20.6,
+   -22.7,
+   -19.4,
+   -12.1,
+   -28.0,
+   -18.8,
+   -18.3,
+   -19.2,
+   -17.2,
+   -30.9,
+   -31.6,
+   -31.7,
+   -39.4,
+   -40.6,
+   -41.7,
+   -38.4,
+   -42.1,
+   -45.5,
+   -42.4,
+   -44.1,
+   -47.8,
+   -49.7,
+   -51.7,
+   -53.7,
+   -55.7,
+   -58.5,
+   -62.1,
+   -107.3,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

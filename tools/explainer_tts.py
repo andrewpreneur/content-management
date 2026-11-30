@@ -16,7 +16,7 @@ neighbours, so statements fall at the end. Then:
   3. Listen check per line (tools/voice_qa.py pitch rule: last 300 ms vs the sentence, a rise > 15 % = flag). Up to 6 takes with
      different seeds; the take with the fewest flagged lines is the base and each flagged line is swapped for the same line from
      a take where it falls. A line still flagged is re-voiced alone with previous_text /
-     next_text request stitching (up to 6 tries) and kept only if it passes. Remaining flags are printed and saved in voice.json.
+     next_text request stitching (up to 10 tries) and kept only if it passes. Remaining flags are printed and saved in voice.json.
 Key: ELEVENLABS_API_KEY (env, or a network secret the proxy injects; a dummy works then).
 Defaults (Med Spa EMR explainers, Nov 30): voice "Claire - Ultra Real & Natural" (7A85ufQZSEaTbZ5eQ4f4, female, American), model
 eleven_v4 (Claire speaks ≈ 2.5 words a second, the pack's pace). NOTE: eleven_v4 ignores voice_settings (speed, stability: tested
@@ -104,7 +104,9 @@ def split_take(mp3, al, keys, texts, out, wanted):
 def line_flags(out, entry, key):
     import voice_qa as q
     r = q.pitch_check(out / f'{key}.mp3', q.sentences_from_words(entry['words']))
-    return [s for s in r['sentences'] if not s['ok']]
+    # Stricter than the final video check: music under the voice shifts the reading a little, so a line that is only just
+    # passing here (tail up > 10 % or the last word landing > 25 % up) can fail the listen check later. Treat it as rising.
+    return [s for s in r['sentences'] if not s['ok'] or (s['rise'] or 0) > 0.10 or (s.get('land') or 0) > 0.25]
 
 
 def voice_take(keys, texts, wanted, out, o, tag):
@@ -131,7 +133,7 @@ def voice_take(keys, texts, wanted, out, o, tag):
 
 def fix_line(k, i, keys, texts, out, o):
     prev = ' '.join(texts[max(0, i - 2):i]) or None; nxt = ' '.join(texts[i + 1:i + 2]) or None
-    for seed in (101, 202, 303, 404, 505, 606):
+    for seed in (101, 202, 303, 404, 505, 606, 707, 808, 909, 1001):
         audio, al = tts(texts[i], o, seed=seed, prev=prev, nxt=nxt)
         tmp = Path(tempfile.mkdtemp()) / 'l.mp3'; tmp.write_bytes(audio)
         e = split_take(tmp, al, [k], [texts[i]], out, {k})[k]

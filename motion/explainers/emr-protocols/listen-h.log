@@ -1,0 +1,52 @@
+{
+ "file": "emr-protocols-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.011,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 37.1,
+  "last_word": "menu.",
+  "last_word_end": 35.08,
+  "gap_after_voice": 2.02,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 5.8,
+  "last3s_rms": [
+   -17.3,
+   -18.1,
+   -16.4,
+   -12.6,
+   -29.4,
+   -19.8,
+   -18.1,
+   -17.5,
+   -20.4,
+   -28.8,
+   -31.1,
+   -36.8,
+   -39.9,
+   -42.0,
+   -37.4,
+   -43.2,
+   -43.1,
+   -41.6,
+   -44.2,
+   -47.3,
+   -48.4,
+   -50.3,
+   -51.1,
+   -54.1,
+   -50.7,
+   -55.6,
+   -75.8,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

@@ -4,7 +4,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "duration": 29.77
+  "duration": 37.41
  },
  "tolerance": 6,
  "pad": 8,
@@ -20,7 +20,7 @@
    "rule": "hold",
    "step": "s1",
    "ok": true,
-   "detail": "holds 4.47 s after the click (style minimum 2 s)"
+   "detail": "holds 6.23 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -38,13 +38,13 @@
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Inventory.” stays off the app (11.88s)"
+   "detail": "caption “First, open the menu and tap Inventory.” stays off the app (13.53s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Inventory.” at 179,1468 722×72 (11.88s)"
+   "detail": "caption “First, open the menu and tap Inventory.” at 179,1468 722×72 (13.53s)"
   },
   {
    "rule": "lines",
@@ -56,37 +56,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 334,238 157×41 (11.88s)"
+   "detail": "“Step 1 of 2” at 334,238 157×41 (13.53s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (11.88s)"
+   "detail": "“Step 1 of 2” stays off the app (13.53s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Inventory” at 506,236 240×45 (11.88s)"
+   "detail": "“Open Inventory” at 506,236 240×45 (13.53s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Inventory” stays off the app (11.88s)"
+   "detail": "“Open Inventory” stays off the app (13.53s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “It sits under Business,” stays off the app (14.29s)"
+   "detail": "caption “It sits under Business,” stays off the app (16.82s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “It sits under Business,” at 333,1468 414×72 (14.29s)"
+   "detail": "caption “It sits under Business,” at 333,1468 414×72 (16.82s)"
   },
   {
    "rule": "lines",
@@ -98,37 +98,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 334,238 157×41 (14.29s)"
+   "detail": "“Step 1 of 2” at 334,238 157×41 (16.82s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (14.29s)"
+   "detail": "“Step 1 of 2” stays off the app (16.82s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Inventory” at 506,236 240×45 (14.29s)"
+   "detail": "“Open Inventory” at 506,236 240×45 (16.82s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Inventory” stays off the app (14.29s)"
+   "detail": "“Open Inventory” stays off the app (16.82s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “with Reports and Payments.” stays off the app (16.70s)"
+   "detail": "caption “with Reports and Payments.” stays off the app (20.11s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “with Reports and Payments.” at 275,1468 530×72 (16.70s)"
+   "detail": "caption “with Reports and Payments.” at 275,1468 530×72 (20.11s)"
   },
   {
    "rule": "lines",
@@ -140,31 +140,31 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 334,238 157×41 (16.70s)"
+   "detail": "“Step 1 of 2” at 334,238 157×41 (20.11s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (16.70s)"
+   "detail": "“Step 1 of 2” stays off the app (20.11s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Inventory” at 506,236 240×45 (16.70s)"
+   "detail": "“Open Inventory” at 506,236 240×45 (20.11s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Inventory” stays off the app (16.70s)"
+   "detail": "“Open Inventory” stays off the app (20.11s)"
   },
   {
    "rule": "hold",
    "step": "s2",
    "ok": true,
-   "detail": "holds 7.70 s after the click (style minimum 2 s)"
+   "detail": "holds 9.96 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -182,13 +182,13 @@
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Here you'll see your value on hand,” stays off the app (17.30s)"
+   "detail": "caption “Here you'll see your value on hand,” stays off the app (20.71s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Here you'll see your value on hand,” at 221,1468 638×72 (17.30s)"
+   "detail": "caption “Here you'll see your value on hand,” at 221,1468 638×72 (20.71s)"
   },
   {
    "rule": "lines",
@@ -200,37 +200,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 288,238 162×41 (17.30s)"
+   "detail": "“Step 2 of 2” at 288,238 162×41 (20.71s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (17.30s)"
+   "detail": "“Step 2 of 2” stays off the app (20.71s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Inventory & products” at 464,236 328×45 (17.30s)"
+   "detail": "“Inventory & products” at 464,236 328×45 (20.71s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Inventory & products” stays off the app (17.30s)"
+   "detail": "“Inventory & products” stays off the app (20.71s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “and what expires in the next ninety days.” stays off the app (21.32s)"
+   "detail": "caption “and what expires in the next ninety days.” stays off the app (25.87s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “and what expires in the next ninety days.” at 163,1468 753×72 (21.32s)"
+   "detail": "caption “and what expires in the next ninety days.” at 163,1468 753×72 (25.87s)"
   },
   {
    "rule": "lines",
@@ -242,37 +242,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 288,238 162×41 (21.32s)"
+   "detail": "“Step 2 of 2” at 288,238 162×41 (25.87s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (21.32s)"
+   "detail": "“Step 2 of 2” stays off the app (25.87s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Inventory & products” at 464,236 328×45 (21.32s)"
+   "detail": "“Inventory & products” at 464,236 328×45 (25.87s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Inventory & products” stays off the app (21.32s)"
+   "detail": "“Inventory & products” stays off the app (25.87s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “then receive a shipment against it.” stays off the app (25.35s)"
+   "detail": "caption “then receive a shipment against it.” stays off the app (31.02s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “then receive a shipment against it.” at 220,1468 640×72 (25.35s)"
+   "detail": "caption “then receive a shipment against it.” at 220,1468 640×72 (31.02s)"
   },
   {
    "rule": "lines",
@@ -284,25 +284,25 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 288,238 162×41 (25.35s)"
+   "detail": "“Step 2 of 2” at 288,238 162×41 (31.02s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (25.35s)"
+   "detail": "“Step 2 of 2” stays off the app (31.02s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Inventory & products” at 464,236 328×45 (25.35s)"
+   "detail": "“Inventory & products” at 464,236 328×45 (31.02s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Inventory & products” stays off the app (25.35s)"
+   "detail": "“Inventory & products” stays off the app (31.02s)"
   },
   {
    "rule": "safe",
@@ -332,31 +332,25 @@
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "caption “open Support and chat from the menu.” at 180,1468 719×72 (29.27s)"
+   "detail": "“” at 499,798 83×83 (36.91s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“” at 499,798 83×83 (29.27s)"
+   "detail": "“You’re all set.” at 352,910 375×84 (36.91s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“You’re all set.” at 352,910 375×84 (29.27s)"
+   "detail": "“Menu → Inventory” at 401,1010 279×45 (36.91s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“Menu → Inventory” at 401,1010 279×45 (29.27s)"
-  },
-  {
-   "rule": "safe",
-   "step": null,
-   "ok": true,
-   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (29.27s)"
+   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (36.91s)"
   }
  ]
 }

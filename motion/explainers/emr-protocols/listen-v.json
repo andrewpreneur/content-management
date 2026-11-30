@@ -1,0 +1,104 @@
+{
+ "file": "emr-protocols-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.0,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the protocols feature on the EMR. It keeps the standard treatment steps for every service in one place, so each provider follows the same protocol, and any of them can be printed. First, open the menu and tap protocols under clinical. Here you'll see every treatment protocol sorted by type, like CO2 laser, diode, and IPL. You can search, open one and print it, or add your own. And that's it! If you get stuck, open support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Protocols feature on the EMR.",
+    "start": 0.35,
+    "end": 4.35,
+    "rise": -0.204,
+    "land": -0.204,
+    "ok": true
+   },
+   {
+    "text": "It keeps the standard treatment steps for every service in one place, so each provider follows the same protocol, and any of them can be printed.",
+    "start": 4.74,
+    "end": 14.1,
+    "rise": -0.239,
+    "land": -0.252,
+    "ok": true
+   },
+   {
+    "text": "First, open the menu and tap Protocols, under Clinical.",
+    "start": 14.48,
+    "end": 18.76,
+    "rise": 0.001,
+    "land": -0.3,
+    "ok": true
+   },
+   {
+    "text": "Here you'll see every treatment protocol, sorted by type, like CO2 laser, diode and IPL.",
+    "start": 19.08,
+    "end": 26.96,
+    "rise": -0.396,
+    "land": -0.396,
+    "ok": true
+   },
+   {
+    "text": "You can search, open one and print it, or add your own.",
+    "start": 27.0,
+    "end": 31.16,
+    "rise": -0.46,
+    "land": -0.46,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 31.55,
+    "end": 35.75,
+    "rise": -0.229,
+    "land": -0.388,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 37.42,
+  "last_word": "menu.",
+  "last_word_end": 35.38,
+  "gap_after_voice": 2.04,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 2.2,
+  "last3s_rms": [
+   -17.6,
+   -17.7,
+   -15.9,
+   -12.8,
+   -37.4,
+   -20.2,
+   -18.0,
+   -17.4,
+   -20.4,
+   -30.0,
+   -33.6,
+   -33.2,
+   -42.6,
+   -40.0,
+   -39.5,
+   -41.7,
+   -45.3,
+   -45.1,
+   -46.5,
+   -46.7,
+   -47.0,
+   -41.3,
+   -46.0,
+   -54.7,
+   -57.4,
+   -63.6,
+   -69.8,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

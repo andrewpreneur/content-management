@@ -1,0 +1,52 @@
+{
+ "file": "emr-inventory-mobile.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.011,
+  "tail_match": true
+ },
+ "ending": {
+  "ok": true,
+  "duration": 37.42,
+  "last_word": "menu.",
+  "last_word_end": 35.4,
+  "gap_after_voice": 2.02,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 2.2,
+  "last3s_rms": [
+   -20.6,
+   -22.3,
+   -18.5,
+   -12.2,
+   -32.7,
+   -18.5,
+   -18.2,
+   -18.8,
+   -17.8,
+   -30.9,
+   -32.5,
+   -34.4,
+   -42.3,
+   -39.8,
+   -39.2,
+   -41.4,
+   -45.1,
+   -44.8,
+   -46.2,
+   -46.4,
+   -46.7,
+   -41.0,
+   -45.7,
+   -54.2,
+   -56.7,
+   -62.6,
+   -68.0,
+   -180.0,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}
+rising sentences: none
+LISTEN CHECK PASSED

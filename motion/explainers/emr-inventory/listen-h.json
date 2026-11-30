@@ -1,0 +1,112 @@
+{
+ "file": "emr-inventory-desktop.mp4",
+ "words": {
+  "ok": true,
+  "wer": 0.011,
+  "tail_match": true,
+  "heard": "Today, I'm going to show you the inventory feature on the EMR. It tracks your products, their lot numbers, and expiry dates so you always know your stock levels and exactly what to reorder next. First, click inventory in the left menu. It sits under business with reports and payments. Here, you'll see your value on hand, what needs ordering, and what expires in the next 90 days. To start, add a product, then receive a shipment against it. And that's it. If you get stuck, open support and chat from the menu."
+ },
+ "pitch": {
+  "ok": true,
+  "sentences": [
+   {
+    "text": "Today I'm going to show you the Inventory feature on the EMR.",
+    "start": 0.35,
+    "end": 4.43,
+    "rise": -0.268,
+    "land": -0.268,
+    "ok": true
+   },
+   {
+    "text": "It tracks your products, their lot numbers and expiry dates, so you always know your stock levels and exactly what to reorder next.",
+    "start": 4.82,
+    "end": 13.06,
+    "rise": -0.315,
+    "land": -0.325,
+    "ok": true
+   },
+   {
+    "text": "First, click Inventory in the left menu.",
+    "start": 13.44,
+    "end": 16.4,
+    "rise": -0.111,
+    "land": -0.03,
+    "ok": true
+   },
+   {
+    "text": "It sits under Business, with Reports and Payments.",
+    "start": 16.44,
+    "end": 19.8,
+    "rise": -0.152,
+    "land": -0.323,
+    "ok": true
+   },
+   {
+    "text": "Here you'll see your value on hand, what needs ordering, and what expires in the next ninety days.",
+    "start": 20.18,
+    "end": 26.47,
+    "rise": -0.301,
+    "land": -0.301,
+    "ok": true
+   },
+   {
+    "text": "To start, add a product, then receive a shipment against it.",
+    "start": 26.53,
+    "end": 30.71,
+    "rise": -0.105,
+    "land": -0.399,
+    "ok": true
+   },
+   {
+    "text": "And that's it, if you get stuck, open Support and chat from the menu.",
+    "start": 31.11,
+    "end": 35.32,
+    "rise": -0.34,
+    "land": -0.335,
+    "ok": true
+   }
+  ]
+ },
+ "ending": {
+  "ok": true,
+  "duration": 36.97,
+  "last_word": "menu.",
+  "last_word_end": 34.98,
+  "gap_after_voice": 1.99,
+  "final_250ms_dbfs": -180.0,
+  "biggest_drop_db": 3.7,
+  "last3s_rms": [
+   -20.6,
+   -22.7,
+   -19.4,
+   -12.1,
+   -28.0,
+   -18.8,
+   -18.3,
+   -19.2,
+   -17.2,
+   -30.9,
+   -31.6,
+   -31.7,
+   -39.4,
+   -40.6,
+   -41.7,
+   -38.4,
+   -42.1,
+   -45.5,
+   -42.4,
+   -44.1,
+   -47.8,
+   -49.7,
+   -51.7,
+   -53.7,
+   -55.7,
+   -58.5,
+   -62.1,
+   -107.3,
+   -180.0,
+   -180.0
+  ]
+ },
+ "ok": true
+}

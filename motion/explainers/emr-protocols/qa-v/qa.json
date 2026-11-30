@@ -4,7 +4,7 @@
   "w": 1080,
   "h": 1920,
   "fps": 30,
-  "duration": 30.04
+  "duration": 37.4
  },
  "tolerance": 6,
  "pad": 8,
@@ -20,7 +20,7 @@
    "rule": "hold",
    "step": "s1",
    "ok": true,
-   "detail": "holds 2.51 s after the click (style minimum 2 s)"
+   "detail": "holds 3.71 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -38,13 +38,13 @@
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Protocols,” stays off the app (13.03s)"
+   "detail": "caption “First, open the menu and tap Protocols,” stays off the app (14.57s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Protocols,” at 179,1468 722×72 (13.03s)"
+   "detail": "caption “First, open the menu and tap Protocols,” at 179,1468 722×72 (14.57s)"
   },
   {
    "rule": "lines",
@@ -56,37 +56,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 335,238 157×41 (13.03s)"
+   "detail": "“Step 1 of 2” at 335,238 157×41 (14.57s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (13.03s)"
+   "detail": "“Step 1 of 2” stays off the app (14.57s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Protocols” at 506,236 239×45 (13.03s)"
+   "detail": "“Open Protocols” at 506,236 239×45 (14.57s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Protocols” stays off the app (13.03s)"
+   "detail": "“Open Protocols” stays off the app (14.57s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Protocols,” stays off the app (14.46s)"
+   "detail": "caption “First, open the menu and tap Protocols,” stays off the app (16.60s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “First, open the menu and tap Protocols,” at 179,1468 722×72 (14.46s)"
+   "detail": "caption “First, open the menu and tap Protocols,” at 179,1468 722×72 (16.60s)"
   },
   {
    "rule": "lines",
@@ -98,37 +98,37 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 335,238 157×41 (14.46s)"
+   "detail": "“Step 1 of 2” at 335,238 157×41 (16.60s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (14.46s)"
+   "detail": "“Step 1 of 2” stays off the app (16.60s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Protocols” at 506,236 239×45 (14.46s)"
+   "detail": "“Open Protocols” at 506,236 239×45 (16.60s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Protocols” stays off the app (14.46s)"
+   "detail": "“Open Protocols” stays off the app (16.60s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "caption “under Clinical.” stays off the app (15.89s)"
+   "detail": "caption “under Clinical.” stays off the app (18.63s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "caption “under Clinical.” at 395,1468 290×72 (15.89s)"
+   "detail": "caption “under Clinical.” at 395,1468 290×72 (18.63s)"
   },
   {
    "rule": "lines",
@@ -140,31 +140,31 @@
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” at 335,238 157×41 (15.89s)"
+   "detail": "“Step 1 of 2” at 335,238 157×41 (18.63s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Step 1 of 2” stays off the app (15.89s)"
+   "detail": "“Step 1 of 2” stays off the app (18.63s)"
   },
   {
    "rule": "safe",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Protocols” at 506,236 239×45 (15.89s)"
+   "detail": "“Open Protocols” at 506,236 239×45 (18.63s)"
   },
   {
    "rule": "clear",
    "step": "s1",
    "ok": true,
-   "detail": "“Open Protocols” stays off the app (15.89s)"
+   "detail": "“Open Protocols” stays off the app (18.63s)"
   },
   {
    "rule": "hold",
    "step": "s2",
    "ok": true,
-   "detail": "holds 8.59 s after the click (style minimum 2 s)"
+   "detail": "holds 11.45 s after the click (style minimum 2 s)"
   },
   {
    "rule": "target-on-screen",
@@ -182,13 +182,13 @@
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Here you'll see every treatment protocol,” stays off the app (16.49s)"
+   "detail": "caption “Here you'll see every treatment protocol,” stays off the app (19.23s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “Here you'll see every treatment protocol,” at 166,1468 747×72 (16.49s)"
+   "detail": "caption “Here you'll see every treatment protocol,” at 166,1468 747×72 (19.23s)"
   },
   {
    "rule": "lines",
@@ -200,37 +200,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 294,238 162×41 (16.49s)"
+   "detail": "“Step 2 of 2” at 294,238 162×41 (19.23s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (16.49s)"
+   "detail": "“Step 2 of 2” stays off the app (19.23s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Treatment protocols” at 471,236 315×45 (16.49s)"
+   "detail": "“Treatment protocols” at 471,236 315×45 (19.23s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Treatment protocols” stays off the app (16.49s)"
+   "detail": "“Treatment protocols” stays off the app (19.23s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “diode and IPL. You can search,” stays off the app (20.96s)"
+   "detail": "caption “diode and IPL. You can search,” stays off the app (25.13s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “diode and IPL. You can search,” at 257,1468 565×72 (20.96s)"
+   "detail": "caption “diode and IPL. You can search,” at 257,1468 565×72 (25.13s)"
   },
   {
    "rule": "lines",
@@ -242,37 +242,37 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 294,238 162×41 (20.96s)"
+   "detail": "“Step 2 of 2” at 294,238 162×41 (25.13s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (20.96s)"
+   "detail": "“Step 2 of 2” stays off the app (25.13s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Treatment protocols” at 471,236 315×45 (20.96s)"
+   "detail": "“Treatment protocols” at 471,236 315×45 (25.13s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Treatment protocols” stays off the app (20.96s)"
+   "detail": "“Treatment protocols” stays off the app (25.13s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "caption “or add your own.” stays off the app (25.43s)"
+   "detail": "caption “or add your own.” stays off the app (31.03s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "caption “or add your own.” at 374,1468 331×72 (25.43s)"
+   "detail": "caption “or add your own.” at 374,1468 331×72 (31.03s)"
   },
   {
    "rule": "lines",
@@ -284,25 +284,25 @@
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” at 294,238 162×41 (25.43s)"
+   "detail": "“Step 2 of 2” at 294,238 162×41 (31.03s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Step 2 of 2” stays off the app (25.43s)"
+   "detail": "“Step 2 of 2” stays off the app (31.03s)"
   },
   {
    "rule": "safe",
    "step": "s2",
    "ok": true,
-   "detail": "“Treatment protocols” at 471,236 315×45 (25.43s)"
+   "detail": "“Treatment protocols” at 471,236 315×45 (31.03s)"
   },
   {
    "rule": "clear",
    "step": "s2",
    "ok": true,
-   "detail": "“Treatment protocols” stays off the app (25.43s)"
+   "detail": "“Treatment protocols” stays off the app (31.03s)"
   },
   {
    "rule": "safe",
@@ -332,31 +332,25 @@
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "caption “open Support and chat from the menu.” at 180,1468 719×72 (29.54s)"
+   "detail": "“” at 499,798 83×83 (36.9s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“” at 499,798 83×83 (29.54s)"
+   "detail": "“You’re all set.” at 352,910 375×84 (36.9s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“You’re all set.” at 352,910 375×84 (29.54s)"
+   "detail": "“Menu → Protocols” at 401,1010 278×45 (36.9s)"
   },
   {
    "rule": "safe",
    "step": null,
    "ok": true,
-   "detail": "“Menu → Protocols” at 401,1010 278×45 (29.54s)"
-  },
-  {
-   "rule": "safe",
-   "step": null,
-   "ok": true,
-   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (29.54s)"
+   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (36.9s)"
   }
  ]
 }
