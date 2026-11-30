@@ -1,0 +1,5 @@
+30/950 frames  2s60/950 frames  4s90/950 frames  7s120/950 frames  10s150/950 frames  14s180/950 frames  17s210/950 frames  20s240/950 frames  23s270/950 frames  26s300/950 frames  30s330/950 frames  33s360/950 frames  37s390/950 frames  40s420/950 frames  44s450/950 frames  47s480/950 frames  51s510/950 frames  55s540/950 frames  58s570/950 frames  62s600/950 frames  65s630/950 frames  67s660/950 frames  70s690/950 frames  73s720/950 frames  76s750/950 frames  79s780/950 frames  82s810/950 frames  85s840/950 frames  88s870/950 frames  91s900/950 frames  94s930/950 frames  98s
+video -> out/h_silent.mp4  (102s)
+with audio -> out/h.mp4
+loudness -16.3 LUFS, true peak -1.3 dBFS
+mixed -> out/emr-calendar-desktop.mp4 (31.68s)

@@ -1,0 +1,5 @@
+30/911 frames  2s60/911 frames  4s90/911 frames  6s120/911 frames  8s150/911 frames  10s180/911 frames  12s210/911 frames  14s240/911 frames  16s270/911 frames  18s300/911 frames  20s330/911 frames  21s360/911 frames  23s390/911 frames  25s420/911 frames  27s450/911 frames  29s480/911 frames  31s510/911 frames  33s540/911 frames  35s570/911 frames  37s600/911 frames  38s630/911 frames  40s660/911 frames  42s690/911 frames  44s720/911 frames  46s750/911 frames  47s780/911 frames  49s810/911 frames  51s840/911 frames  52s870/911 frames  54s900/911 frames  56s
+video -> out/v_silent.mp4  (58s)
+with audio -> out/v.mp4
+loudness -16.5 LUFS, true peak -1.2 dBFS
+mixed -> out/emr-clinical-notes-mobile.mp4 (30.36s)

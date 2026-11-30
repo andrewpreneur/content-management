@@ -1,0 +1,34 @@
+{
+ "feature": {
+  "name": "Dashboard",
+  "promise": "Your whole day on one screen.",
+  "path": "Menu → Dashboard"
+ },
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Open the Dashboard",
+   "shot": "01-open.png"
+  },
+  {
+   "id": "s2",
+   "title": "Your day in four numbers",
+   "shot": "02-stats.png"
+  },
+  {
+   "id": "s3",
+   "title": "What needs you",
+   "shot": "03-attention.png"
+  }
+ ],
+ "lines": {
+  "intro": "Today I'm going to show you the Dashboard feature on the EMR.",
+  "why": "It's your home base for the day, so your appointments, your key numbers and anything that needs attention all live on one screen.",
+  "s1": "First, click Dashboard in the left menu.",
+  "s1m": "First, open the menu and tap Dashboard.",
+  "s2": "Then check your four numbers along the top: active patients, today's appointments, low stock items and draft notes. Click any one to open it.",
+  "s2m": "Then check your four numbers: active patients, today's appointments, low stock items and draft notes. Tap any one to open it.",
+  "s3": "Here you'll see Needs attention. It lists anything waiting on you, like missing GFEs, unconfirmed visits, draft notes or low stock.",
+  "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+ }
+}

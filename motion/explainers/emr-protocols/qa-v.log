@@ -1,0 +1,60 @@
+ok   fonts             all loaded
+ok   hold             s1 holds 2.51 s after the click (style minimum 2 s)
+ok   target-on-screen s1 target in frame 298,819 457×86
+ok   cursor           s1 cursor 529,865 vs target 298,819 457×86
+ok   clear            s1 caption “First, open the menu and tap Protocols,” stays off the app (13.03s)
+ok   safe             s1 caption “First, open the menu and tap Protocols,” at 179,1468 722×72 (13.03s)
+ok   lines            s1 caption “First, open the menu and tap Protocols,” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 335,238 157×41 (13.03s)
+ok   clear            s1 “Step 1 of 2” stays off the app (13.03s)
+ok   safe             s1 “Open Protocols” at 506,236 239×45 (13.03s)
+ok   clear            s1 “Open Protocols” stays off the app (13.03s)
+ok   clear            s1 caption “First, open the menu and tap Protocols,” stays off the app (14.46s)
+ok   safe             s1 caption “First, open the menu and tap Protocols,” at 179,1468 722×72 (14.46s)
+ok   lines            s1 caption “First, open the menu and tap Protocols,” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 335,238 157×41 (14.46s)
+ok   clear            s1 “Step 1 of 2” stays off the app (14.46s)
+ok   safe             s1 “Open Protocols” at 506,236 239×45 (14.46s)
+ok   clear            s1 “Open Protocols” stays off the app (14.46s)
+ok   clear            s1 caption “under Clinical.” stays off the app (15.89s)
+ok   safe             s1 caption “under Clinical.” at 395,1468 290×72 (15.89s)
+ok   lines            s1 caption “under Clinical.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 335,238 157×41 (15.89s)
+ok   clear            s1 “Step 1 of 2” stays off the app (15.89s)
+ok   safe             s1 “Open Protocols” at 506,236 239×45 (15.89s)
+ok   clear            s1 “Open Protocols” stays off the app (15.89s)
+ok   hold             s2 holds 8.59 s after the click (style minimum 2 s)
+ok   target-on-screen s2 target in frame 301,400 478×54
+ok   cursor           s2 cursor 466,430 vs target 301,400 478×54
+ok   clear            s2 caption “Here you'll see every treatment protocol,” stays off the app (16.49s)
+ok   safe             s2 caption “Here you'll see every treatment protocol,” at 166,1468 747×72 (16.49s)
+ok   lines            s2 caption “Here you'll see every treatment protocol,” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 294,238 162×41 (16.49s)
+ok   clear            s2 “Step 2 of 2” stays off the app (16.49s)
+ok   safe             s2 “Treatment protocols” at 471,236 315×45 (16.49s)
+ok   clear            s2 “Treatment protocols” stays off the app (16.49s)
+ok   clear            s2 caption “diode and IPL. You can search,” stays off the app (20.96s)
+ok   safe             s2 caption “diode and IPL. You can search,” at 257,1468 565×72 (20.96s)
+ok   lines            s2 caption “diode and IPL. You can search,” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 294,238 162×41 (20.96s)
+ok   clear            s2 “Step 2 of 2” stays off the app (20.96s)
+ok   safe             s2 “Treatment protocols” at 471,236 315×45 (20.96s)
+ok   clear            s2 “Treatment protocols” stays off the app (20.96s)
+ok   clear            s2 caption “or add your own.” stays off the app (25.43s)
+ok   safe             s2 caption “or add your own.” at 374,1468 331×72 (25.43s)
+ok   lines            s2 caption “or add your own.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 294,238 162×41 (25.43s)
+ok   clear            s2 “Step 2 of 2” stays off the app (25.43s)
+ok   safe             s2 “Treatment protocols” at 471,236 315×45 (25.43s)
+ok   clear            s2 “Treatment protocols” stays off the app (25.43s)
+ok   safe              caption “Today I'm going to show you the Protocols” at 155,1468 771×72 (0.5s)
+ok   safe              “” at 485,816 110×110 (0.5s)
+ok   safe              “Protocols” at 405,960 270×84 (0.5s)
+ok   safe              “Standard treatment steps, ready to print” at 230,1059 620×47 (0.5s)
+ok   safe              caption “open Support and chat from the menu.” at 180,1468 719×72 (29.54s)
+ok   safe              “” at 499,798 83×83 (29.54s)
+ok   safe              “You’re all set.” at 352,910 375×84 (29.54s)
+ok   safe              “Menu → Protocols” at 401,1010 278×45 (29.54s)
+ok   safe              “Questions? Support & chat in the menu.” at 270,1083 540×39 (29.54s)
+
+QA PASSED (58 checks). Now LOOK at qa-v/contact.png before any estimate or render.

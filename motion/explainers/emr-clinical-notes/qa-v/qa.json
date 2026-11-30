@@ -1,0 +1,362 @@
+{
+ "pass": true,
+ "video": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 30.36
+ },
+ "tolerance": 6,
+ "pad": 8,
+ "failed": [],
+ "checks": [
+  {
+   "rule": "fonts",
+   "step": null,
+   "ok": true,
+   "detail": "all loaded"
+  },
+  {
+   "rule": "hold",
+   "step": "s1",
+   "ok": true,
+   "detail": "holds 5.12 s after the click (style minimum 2 s)"
+  },
+  {
+   "rule": "target-on-screen",
+   "step": "s1",
+   "ok": true,
+   "detail": "target in frame 298,819 457×86"
+  },
+  {
+   "rule": "cursor",
+   "step": "s1",
+   "ok": true,
+   "detail": "cursor 529,865 vs target 298,819 457×86"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Clinical” stays off the app (11.42s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Clinical” at 201,1468 678×72 (11.42s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Clinical” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” at 304,238 157×41 (11.42s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” stays off the app (11.42s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Clinical notes” at 475,236 301×45 (11.42s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Clinical notes” stays off the app (11.42s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “Notes. It sits under Clinical,” stays off the app (14.16s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “Notes. It sits under Clinical,” at 286,1468 507×72 (14.16s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “Notes. It sits under Clinical,” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” at 304,238 157×41 (14.16s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” stays off the app (14.16s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Clinical notes” at 475,236 301×45 (14.16s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Clinical notes” stays off the app (14.16s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “with Protocols and Photos.” stays off the app (16.89s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “with Protocols and Photos.” at 289,1468 502×72 (16.89s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “with Protocols and Photos.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” at 304,238 157×41 (16.89s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 2” stays off the app (16.89s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Clinical notes” at 475,236 301×45 (16.89s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open Clinical notes” stays off the app (16.89s)"
+  },
+  {
+   "rule": "hold",
+   "step": "s2",
+   "ok": true,
+   "detail": "holds 7.81 s after the click (style minimum 2 s)"
+  },
+  {
+   "rule": "target-on-screen",
+   "step": "s2",
+   "ok": true,
+   "detail": "target in frame 310,452 326×86"
+  },
+  {
+   "rule": "cursor",
+   "step": "s2",
+   "ok": true,
+   "detail": "cursor 476,499 vs target 310,452 326×86"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Here you'll see how many notes are ready” stays off the app (17.49s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Here you'll see how many notes are ready” at 159,1468 763×72 (17.49s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Here you'll see how many notes are ready” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 2” at 371,238 162×41 (17.49s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 2” stays off the app (17.49s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your notes” at 547,236 162×45 (17.49s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your notes” stays off the app (17.49s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “record or an appointment,” stays off the app (21.57s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “record or an appointment,” at 290,1468 499×72 (21.57s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “record or an appointment,” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 2” at 371,238 162×41 (21.57s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 2” stays off the app (21.57s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your notes” at 547,236 162×45 (21.57s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your notes” stays off the app (21.57s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “so tap Find a patient to begin.” stays off the app (25.65s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “so tap Find a patient to begin.” at 262,1468 555×72 (25.65s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “so tap Find a patient to begin.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 2” at 371,238 162×41 (25.65s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 2” stays off the app (25.65s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your notes” at 547,236 162×45 (25.65s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your notes” stays off the app (25.65s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "caption “Today I'm going to show you the Clinical” at 172,1468 735×72 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“” at 485,816 110×110 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Clinical notes” at 346,960 388×84 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Chart, sign and co-sign in one place.” at 262,1059 556×47 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "caption “open Support and chat from the menu.” at 180,1468 719×72 (29.86s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“” at 499,798 83×83 (29.86s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“You’re all set.” at 352,910 375×84 (29.86s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Menu → Clinical Notes” at 369,1010 342×45 (29.86s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (29.86s)"
+  }
+ ]
+}

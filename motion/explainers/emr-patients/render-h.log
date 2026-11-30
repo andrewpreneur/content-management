@@ -1,0 +1,5 @@
+30/892 frames  3s60/892 frames  5s90/892 frames  7s120/892 frames  10s150/892 frames  13s180/892 frames  15s210/892 frames  17s240/892 frames  20s270/892 frames  22s300/892 frames  24s330/892 frames  26s360/892 frames  29s390/892 frames  32s420/892 frames  34s450/892 frames  37s480/892 frames  39s510/892 frames  42s540/892 frames  44s570/892 frames  46s600/892 frames  48s630/892 frames  50s660/892 frames  53s690/892 frames  55s720/892 frames  57s750/892 frames  59s780/892 frames  61s810/892 frames  64s840/892 frames  66s870/892 frames  69s
+video -> out/h_silent.mp4  (73s)
+with audio -> out/h.mp4
+loudness -16.3 LUFS, true peak -1.4 dBFS
+mixed -> out/emr-patients-desktop.mp4 (29.72s)

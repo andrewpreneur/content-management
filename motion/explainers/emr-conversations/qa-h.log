@@ -1,0 +1,60 @@
+ok   fonts             all loaded
+ok   hold             s1 holds 3.26 s after the click (style minimum 2 s)
+ok   target-on-screen s1 target in frame 330,458 278×52
+ok   cursor           s1 cursor 471,487 vs target 330,458 278×52
+ok   clear            s1 caption “First, click Conversations in the left” stays off the app (11.41s)
+ok   safe             s1 caption “First, click Conversations in the left” at 636,944 649×72 (11.41s)
+ok   lines            s1 caption “First, click Conversations in the left” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 320,64 157×41 (11.41s)
+ok   clear            s1 “Step 1 of 2” stays off the app (11.41s)
+ok   safe             s1 “Open Conversations” at 493,62 317×45 (11.41s)
+ok   clear            s1 “Open Conversations” stays off the app (11.41s)
+ok   clear            s1 caption “menu, right under Calendar.” stays off the app (13.21s)
+ok   safe             s1 caption “menu, right under Calendar.” at 696,944 527×72 (13.21s)
+ok   lines            s1 caption “menu, right under Calendar.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 320,64 157×41 (13.21s)
+ok   clear            s1 “Step 1 of 2” stays off the app (13.21s)
+ok   safe             s1 “Open Conversations” at 493,62 317×45 (13.21s)
+ok   clear            s1 “Open Conversations” stays off the app (13.21s)
+ok   clear            s1 caption “menu, right under Calendar.” stays off the app (15.02s)
+ok   safe             s1 caption “menu, right under Calendar.” at 696,944 527×72 (15.02s)
+ok   lines            s1 caption “menu, right under Calendar.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 320,64 157×41 (15.02s)
+ok   clear            s1 “Step 1 of 2” stays off the app (15.02s)
+ok   safe             s1 “Open Conversations” at 493,62 317×45 (15.02s)
+ok   clear            s1 “Open Conversations” stays off the app (15.02s)
+ok   hold             s2 holds 8.75 s after the click (style minimum 2 s)
+ok   target-on-screen s2 target in frame 441,216 1038×45
+ok   cursor           s2 cursor 578,242 vs target 441,216 1038×45
+ok   clear            s2 caption “Here you'll see Needs reply and All at the” stays off the app (15.62s)
+ok   safe             s2 caption “Here you'll see Needs reply and All at the” at 587,944 746×72 (15.62s)
+ok   lines            s2 caption “Here you'll see Needs reply and All at the” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 320,64 162×41 (15.62s)
+ok   clear            s2 “Step 2 of 2” stays off the app (15.62s)
+ok   safe             s2 “Your inbox” at 498,62 162×45 (15.62s)
+ok   clear            s2 “Your inbox” stays off the app (15.62s)
+ok   clear            s2 caption “numbers or messages.” stays off the app (20.17s)
+ok   safe             s2 caption “numbers or messages.” at 741,944 437×72 (20.17s)
+ok   lines            s2 caption “numbers or messages.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 320,64 162×41 (20.17s)
+ok   clear            s2 “Step 2 of 2” stays off the app (20.17s)
+ok   safe             s2 “Your inbox” at 498,62 162×45 (20.17s)
+ok   clear            s2 “Your inbox” stays off the app (20.17s)
+ok   clear            s2 caption “until nobody is waiting.” stays off the app (24.72s)
+ok   safe             s2 caption “until nobody is waiting.” at 739,944 442×72 (24.72s)
+ok   lines            s2 caption “until nobody is waiting.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 320,64 162×41 (24.72s)
+ok   clear            s2 “Step 2 of 2” stays off the app (24.72s)
+ok   safe             s2 “Your inbox” at 498,62 162×45 (24.72s)
+ok   clear            s2 “Your inbox” stays off the app (24.72s)
+ok   safe              caption “Today I'm going to show you the” at 661,944 598×72 (0.5s)
+ok   safe              “” at 912,411 96×96 (0.5s)
+ok   safe              “Conversations” at 778,542 365×73 (0.5s)
+ok   safe              “Patient texts and emails in one inbox.” at 709,630 503×41 (0.5s)
+ok   safe              caption “open Support and chat from the menu.” at 600,944 719×72 (28.93s)
+ok   safe              “” at 924,394 72×72 (28.93s)
+ok   safe              “You’re all set.” at 797,496 326×73 (28.93s)
+ok   safe              “Menu → Conversations” at 802,585 316×39 (28.93s)
+ok   safe              “Questions? Support & chat in the menu.” at 719,652 482×34 (28.93s)
+
+QA PASSED (58 checks). Now LOOK at qa-h/contact.png before any estimate or render.

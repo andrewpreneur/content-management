@@ -1,0 +1,5 @@
+30/992 frames  3s60/992 frames  5s90/992 frames  7s120/992 frames  10s150/992 frames  12s180/992 frames  15s210/992 frames  17s240/992 frames  19s270/992 frames  22s300/992 frames  24s330/992 frames  26s360/992 frames  29s390/992 frames  31s420/992 frames  34s450/992 frames  36s480/992 frames  38s510/992 frames  40s540/992 frames  42s570/992 frames  45s600/992 frames  47s630/992 frames  50s660/992 frames  52s690/992 frames  54s720/992 frames  56s750/992 frames  58s780/992 frames  60s810/992 frames  62s840/992 frames  64s870/992 frames  66s900/992 frames  68s930/992 frames  70s960/992 frames  72s990/992 frames  76s
+video -> out/h_silent.mp4  (77s)
+with audio -> out/h.mp4
+loudness -16.3 LUFS, true peak -1.2 dBFS
+mixed -> out/emr-dashboard-desktop.mp4 (33.07s)

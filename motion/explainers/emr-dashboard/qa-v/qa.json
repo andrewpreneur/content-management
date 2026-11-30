@@ -1,0 +1,506 @@
+{
+ "pass": true,
+ "video": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "duration": 32.74
+ },
+ "tolerance": 6,
+ "pad": 8,
+ "failed": [],
+ "checks": [
+  {
+   "rule": "fonts",
+   "step": null,
+   "ok": true,
+   "detail": "all loaded"
+  },
+  {
+   "rule": "hold",
+   "step": "s1",
+   "ok": true,
+   "detail": "holds 2.09 s after the click (style minimum 2 s)"
+  },
+  {
+   "rule": "target-on-screen",
+   "step": "s1",
+   "ok": true,
+   "detail": "target in frame 298,510 457×86"
+  },
+  {
+   "rule": "cursor",
+   "step": "s1",
+   "ok": true,
+   "detail": "cursor 529,557 vs target 298,510 457×86"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (11.55s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (11.55s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 3” at 293,238 158×41 (11.55s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 3” stays off the app (11.55s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open the Dashboard” at 465,236 322×45 (11.55s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open the Dashboard” stays off the app (11.55s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (12.77s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (12.77s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 3” at 293,238 158×41 (12.77s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 3” stays off the app (12.77s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open the Dashboard” at 465,236 322×45 (12.77s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open the Dashboard” stays off the app (12.77s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” stays off the app (13.99s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” at 164,1468 752×72 (13.99s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s1",
+   "ok": true,
+   "detail": "caption “First, open the menu and tap Dashboard.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 3” at 293,238 158×41 (13.99s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Step 1 of 3” stays off the app (13.99s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open the Dashboard” at 465,236 322×45 (13.99s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s1",
+   "ok": true,
+   "detail": "“Open the Dashboard” stays off the app (13.99s)"
+  },
+  {
+   "rule": "hold",
+   "step": "s2",
+   "ok": true,
+   "detail": "holds 6.14 s after the click (style minimum 2 s)"
+  },
+  {
+   "rule": "target-on-screen",
+   "step": "s2",
+   "ok": true,
+   "detail": "target in frame 296,568 489×247"
+  },
+  {
+   "rule": "cursor",
+   "step": "s2",
+   "ok": true,
+   "detail": "cursor 543,694 vs target 296,568 489×247"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Then check your four numbers:” stays off the app (14.59s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Then check your four numbers:” at 247,1468 585×72 (14.59s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Then check your four numbers:” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 3” at 259,238 163×41 (14.59s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 3” stays off the app (14.59s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your day in four numbers” at 436,236 385×45 (14.59s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your day in four numbers” stays off the app (14.59s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “low stock items and draft notes.” stays off the app (17.84s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “low stock items and draft notes.” at 242,1468 596×72 (17.84s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “low stock items and draft notes.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 3” at 259,238 163×41 (17.84s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 3” stays off the app (17.84s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your day in four numbers” at 436,236 385×45 (17.84s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your day in four numbers” stays off the app (17.84s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Tap any one to open it.” stays off the app (21.08s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Tap any one to open it.” at 324,1468 433×72 (21.08s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s2",
+   "ok": true,
+   "detail": "caption “Tap any one to open it.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 3” at 259,238 163×41 (21.08s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Step 2 of 3” stays off the app (21.08s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your day in four numbers” at 436,236 385×45 (21.08s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s2",
+   "ok": true,
+   "detail": "“Your day in four numbers” stays off the app (21.08s)"
+  },
+  {
+   "rule": "hold",
+   "step": "s3",
+   "ok": true,
+   "detail": "holds 6.24 s after the click (style minimum 2 s)"
+  },
+  {
+   "rule": "target-on-screen",
+   "step": "s3",
+   "ok": true,
+   "detail": "target in frame 296,698 489×327"
+  },
+  {
+   "rule": "cursor",
+   "step": "s3",
+   "ok": true,
+   "detail": "cursor 543,865 vs target 296,698 489×327"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “Here you'll see Needs attention.” stays off the app (21.68s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “Here you'll see Needs attention.” at 246,1468 589×72 (21.68s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “Here you'll see Needs attention.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "“Step 3 of 3” at 326,238 163×41 (21.68s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "“Step 3 of 3” stays off the app (21.68s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "“What needs you” at 503,236 251×45 (21.68s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "“What needs you” stays off the app (21.68s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “like missing GFEs, unconfirmed visits,” stays off the app (24.98s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “like missing GFEs, unconfirmed visits,” at 195,1468 691×72 (24.98s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “like missing GFEs, unconfirmed visits,” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "“Step 3 of 3” at 326,238 163×41 (24.98s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "“Step 3 of 3” stays off the app (24.98s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "“What needs you” at 503,236 251×45 (24.98s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "“What needs you” stays off the app (24.98s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “draft notes or low stock.” stays off the app (28.27s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “draft notes or low stock.” at 311,1468 458×72 (28.27s)"
+  },
+  {
+   "rule": "lines",
+   "step": "s3",
+   "ok": true,
+   "detail": "caption “draft notes or low stock.” has 1 lines"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "“Step 3 of 3” at 326,238 163×41 (28.27s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "“Step 3 of 3” stays off the app (28.27s)"
+  },
+  {
+   "rule": "safe",
+   "step": "s3",
+   "ok": true,
+   "detail": "“What needs you” at 503,236 251×45 (28.27s)"
+  },
+  {
+   "rule": "clear",
+   "step": "s3",
+   "ok": true,
+   "detail": "“What needs you” stays off the app (28.27s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "caption “Today I'm going to show you the Dashboard” at 140,1468 800×72 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“” at 485,816 110×110 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Dashboard” at 381,960 319×84 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Your whole day on one screen.” at 310,1059 460×47 (0.5s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "caption “open Support and chat from the menu.” at 180,1468 719×72 (32.24s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“” at 499,798 83×83 (32.24s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“You’re all set.” at 352,910 375×84 (32.24s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Menu → Dashboard” at 389,1010 303×45 (32.24s)"
+  },
+  {
+   "rule": "safe",
+   "step": null,
+   "ok": true,
+   "detail": "“Questions? Support & chat in the menu.” at 270,1083 540×39 (32.24s)"
+  }
+ ]
+}

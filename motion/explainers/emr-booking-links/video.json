@@ -1,0 +1,28 @@
+{
+ "feature": {
+  "name": "Booking links",
+  "promise": "Let patients book themselves online.",
+  "path": "Menu → Calendar → Booking links"
+ },
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Open the calendar",
+   "shot": "01-open.png"
+  },
+  {
+   "id": "s2",
+   "title": "Booking links",
+   "shot": "02-links.png"
+  }
+ ],
+ "lines": {
+  "intro": "Today I'm going to show you the Booking links feature on the EMR.",
+  "why": "It gives you a shareable online booking link for each calendar and service, so patients can book themselves, straight into the right calendar.",
+  "s1": "First, open Calendar from the left menu. Booking links live right here, in the list with your availability and block time.",
+  "s1m": "First, open the menu and tap Calendar. Booking links live right here, in the row with your availability and block time.",
+  "s2": "Then click Booking links. Copy the link for any service and share it, and patients book straight into your calendar.",
+  "s2m": "Then tap Booking links. Copy the link for any service and share it, and patients book straight into your calendar.",
+  "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+ }
+}

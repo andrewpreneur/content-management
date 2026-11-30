@@ -1,0 +1,9 @@
+{
+ "intro": "Today I'm going to show you the Clinical notes feature on the EMR.",
+ "why": "It's where treatments get charted. You can use the body map and dictation while you work, then sign and co-sign every note.",
+ "s1": "First, click Clinical Notes in the left menu. It sits under Clinical, with Protocols and Photos.",
+ "s1m": "First, open the menu and tap Clinical Notes. It sits under Clinical, with Protocols and Photos.",
+ "s2": "Here you'll see how many notes are ready to sign. New notes start from a patient's record or an appointment, so click Find a patient to begin.",
+ "s2m": "Here you'll see how many notes are ready to sign. New notes start from a patient's record or an appointment, so tap Find a patient to begin.",
+ "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+}

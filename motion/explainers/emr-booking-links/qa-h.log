@@ -1,0 +1,60 @@
+ok   fonts             all loaded
+ok   hold             s1 holds 5.82 s after the click (style minimum 2 s)
+ok   target-on-screen s1 target in frame 619,199 682×51
+ok   cursor           s1 cursor 775,227 vs target 619,199 682×51
+ok   clear            s1 caption “First, open Calendar from the left menu.” stays off the app (12.43s)
+ok   safe             s1 caption “First, open Calendar from the left menu.” at 593,944 733×72 (12.43s)
+ok   lines            s1 caption “First, open Calendar from the left menu.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 320,64 157×41 (12.43s)
+ok   clear            s1 “Step 1 of 2” stays off the app (12.43s)
+ok   safe             s1 “Open the calendar” at 493,62 288×45 (12.43s)
+ok   clear            s1 “Open the calendar” stays off the app (12.43s)
+ok   clear            s1 caption “Booking links live right here,” stays off the app (15.52s)
+ok   safe             s1 caption “Booking links live right here,” at 699,944 522×72 (15.52s)
+ok   lines            s1 caption “Booking links live right here,” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 320,64 157×41 (15.52s)
+ok   clear            s1 “Step 1 of 2” stays off the app (15.52s)
+ok   safe             s1 “Open the calendar” at 493,62 288×45 (15.52s)
+ok   clear            s1 “Open the calendar” stays off the app (15.52s)
+ok   clear            s1 caption “block time.” stays off the app (18.60s)
+ok   safe             s1 caption “block time.” at 843,944 235×72 (18.60s)
+ok   lines            s1 caption “block time.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 320,64 157×41 (18.60s)
+ok   clear            s1 “Step 1 of 2” stays off the app (18.60s)
+ok   safe             s1 “Open the calendar” at 493,62 288×45 (18.60s)
+ok   clear            s1 “Open the calendar” stays off the app (18.60s)
+ok   hold             s2 holds 5.48 s after the click (style minimum 2 s)
+ok   target-on-screen s2 target in frame 650,712 296×51
+ok   cursor           s2 cursor 801,741 vs target 650,712 296×51
+ok   clear            s2 caption “Then click Booking links.” stays off the app (19.20s)
+ok   safe             s2 caption “Then click Booking links.” at 728,944 463×72 (19.20s)
+ok   lines            s2 caption “Then click Booking links.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 320,64 162×41 (19.20s)
+ok   clear            s2 “Step 2 of 2” stays off the app (19.20s)
+ok   safe             s2 “Booking links” at 498,62 201×45 (19.20s)
+ok   clear            s2 “Booking links” stays off the app (19.20s)
+ok   clear            s2 caption “Copy the link for any service and share” stays off the app (22.11s)
+ok   safe             s2 caption “Copy the link for any service and share” at 601,944 717×72 (22.11s)
+ok   lines            s2 caption “Copy the link for any service and share” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 320,64 162×41 (22.11s)
+ok   clear            s2 “Step 2 of 2” stays off the app (22.11s)
+ok   safe             s2 “Booking links” at 498,62 201×45 (22.11s)
+ok   clear            s2 “Booking links” stays off the app (22.11s)
+ok   clear            s2 caption “calendar.” stays off the app (25.03s)
+ok   safe             s2 caption “calendar.” at 859,944 202×72 (25.03s)
+ok   lines            s2 caption “calendar.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 320,64 162×41 (25.03s)
+ok   clear            s2 “Step 2 of 2” stays off the app (25.03s)
+ok   safe             s2 “Booking links” at 498,62 201×45 (25.03s)
+ok   clear            s2 “Booking links” stays off the app (25.03s)
+ok   safe              caption “Today I'm going to show you the Booking” at 586,944 749×72 (0.5s)
+ok   safe              “” at 912,411 96×96 (0.5s)
+ok   safe              “Booking links” at 795,542 329×73 (0.5s)
+ok   safe              “Let patients book themselves online.” at 712,630 497×41 (0.5s)
+ok   safe              caption “open Support and chat from the menu.” at 600,944 719×72 (29.29s)
+ok   safe              “” at 924,394 72×72 (29.29s)
+ok   safe              “You’re all set.” at 797,496 326×73 (29.29s)
+ok   safe              “Menu → Calendar → Booking links” at 728,585 463×39 (29.29s)
+ok   safe              “Questions? Support & chat in the menu.” at 719,652 482×34 (29.29s)
+
+QA PASSED (58 checks). Now LOOK at qa-h/contact.png before any estimate or render.

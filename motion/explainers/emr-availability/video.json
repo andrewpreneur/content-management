@@ -1,0 +1,28 @@
+{
+ "feature": {
+  "name": "Availability",
+  "promise": "Your hours, set once and kept in sync.",
+  "path": "Menu → Calendar → My availability"
+ },
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Open the calendar",
+   "shot": "01-open.png"
+  },
+  {
+   "id": "s2",
+   "title": "My availability",
+   "shot": "02-mine.png"
+  }
+ ],
+ "lines": {
+  "intro": "Today I'm going to show you the Availability feature on the EMR.",
+  "why": "It's where each provider's hours live, so weekly hours and date-specific hours are read and saved straight to your CRM schedule.",
+  "s1": "First, open Calendar from the left menu. Your hours are set right from this page.",
+  "s1m": "First, open the menu and tap Calendar. Your hours are set right from this page.",
+  "s2": "Then click My availability to see your regular week. A day can have more than one time range, and Team availability shows everyone's hours.",
+  "s2m": "Then tap My availability to see your regular week. A day can have more than one time range, and Team availability shows everyone's hours.",
+  "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+ }
+}

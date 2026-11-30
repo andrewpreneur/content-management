@@ -1,0 +1,60 @@
+ok   fonts             all loaded
+ok   hold             s1 holds 6.03 s after the click (style minimum 2 s)
+ok   target-on-screen s1 target in frame 301,400 478×49
+ok   cursor           s1 cursor 450,427 vs target 301,400 478×49
+ok   clear            s1 caption “First, open the menu and tap In-Room.” stays off the app (12.64s)
+ok   safe             s1 caption “First, open the menu and tap In-Room.” at 184,1468 713×72 (12.64s)
+ok   lines            s1 caption “First, open the menu and tap In-Room.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 340,238 157×41 (12.64s)
+ok   clear            s1 “Step 1 of 2” stays off the app (12.64s)
+ok   safe             s1 “Open In-Room” at 511,236 229×45 (12.64s)
+ok   clear            s1 “Open In-Room” stays off the app (12.64s)
+ok   clear            s1 caption “This is where you pick a patient,” stays off the app (15.83s)
+ok   safe             s1 caption “This is where you pick a patient,” at 242,1468 595×72 (15.83s)
+ok   lines            s1 caption “This is where you pick a patient,” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 340,238 157×41 (15.83s)
+ok   clear            s1 “Step 1 of 2” stays off the app (15.83s)
+ok   safe             s1 “Open In-Room” at 511,236 229×45 (15.83s)
+ok   clear            s1 “Open In-Room” stays off the app (15.83s)
+ok   clear            s1 caption “like check in, photos or forms.” stays off the app (19.02s)
+ok   safe             s1 caption “like check in, photos or forms.” at 261,1468 557×72 (19.02s)
+ok   lines            s1 caption “like check in, photos or forms.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 340,238 157×41 (19.02s)
+ok   clear            s1 “Step 1 of 2” stays off the app (19.02s)
+ok   safe             s1 “Open In-Room” at 511,236 229×45 (19.02s)
+ok   clear            s1 “Open In-Room” stays off the app (19.02s)
+ok   hold             s2 holds 4.75 s after the click (style minimum 2 s)
+ok   target-on-screen s2 target in frame 301,1226 478×93
+ok   cursor           s2 cursor 543,1275 vs target 301,1226 478×93
+ok   clear            s2 caption “Then pick the patient and tap the big” stays off the app (19.62s)
+ok   safe             s2 caption “Then pick the patient and tap the big” at 198,1468 685×72 (19.62s)
+ok   lines            s2 caption “Then pick the patient and tap the big” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 395,238 162×41 (19.62s)
+ok   clear            s2 “Step 2 of 2” stays off the app (19.62s)
+ok   safe             s2 “Charge” at 572,236 113×45 (19.62s)
+ok   clear            s2 “Charge” stays off the app (19.62s)
+ok   clear            s2 caption “Charge button. That takes payment for” stays off the app (22.17s)
+ok   safe             s2 caption “Charge button. That takes payment for” at 180,1468 719×72 (22.17s)
+ok   lines            s2 caption “Charge button. That takes payment for” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 395,238 162×41 (22.17s)
+ok   clear            s2 “Step 2 of 2” stays off the app (22.17s)
+ok   safe             s2 “Charge” at 572,236 113×45 (22.17s)
+ok   clear            s2 “Charge” stays off the app (22.17s)
+ok   clear            s2 caption “room.” stays off the app (24.72s)
+ok   safe             s2 caption “room.” at 469,1468 142×72 (24.72s)
+ok   lines            s2 caption “room.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 395,238 162×41 (24.72s)
+ok   clear            s2 “Step 2 of 2” stays off the app (24.72s)
+ok   safe             s2 “Charge” at 572,236 113×45 (24.72s)
+ok   clear            s2 “Charge” stays off the app (24.72s)
+ok   safe              caption “Today I'm going to show you the Charge” at 172,1468 736×72 (0.5s)
+ok   safe              “” at 485,816 110×110 (0.5s)
+ok   safe              “Charge” at 434,960 213×84 (0.5s)
+ok   safe              “Take payment right at the chair.” at 301,1059 478×47 (0.5s)
+ok   safe              caption “open Support and chat from the menu.” at 180,1468 719×72 (28.98s)
+ok   safe              “” at 499,798 83×83 (28.98s)
+ok   safe              “You’re all set.” at 352,910 375×84 (28.98s)
+ok   safe              “Menu → In-Room → Charge” at 325,1010 430×45 (28.98s)
+ok   safe              “Questions? Support & chat in the menu.” at 270,1083 540×39 (28.98s)
+
+QA PASSED (58 checks). Now LOOK at qa-v/contact.png before any estimate or render.

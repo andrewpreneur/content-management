@@ -1,0 +1,84 @@
+ok   fonts             all loaded
+ok   hold             s1 holds 2.00 s after the click (style minimum 2 s)
+ok   target-on-screen s1 target in frame 298,658 457×86
+ok   cursor           s1 cursor 529,704 vs target 298,658 457×86
+ok   clear            s1 caption “First, open the menu and tap Patients.” stays off the app (11.18s)
+ok   safe             s1 caption “First, open the menu and tap Patients.” at 190,1468 700×72 (11.18s)
+ok   lines            s1 caption “First, open the menu and tap Patients.” has 1 lines
+ok   safe             s1 “Step 1 of 3” at 345,238 158×41 (11.18s)
+ok   clear            s1 “Step 1 of 3” stays off the app (11.18s)
+ok   safe             s1 “Open Patients” at 516,236 219×45 (11.18s)
+ok   clear            s1 “Open Patients” stays off the app (11.18s)
+ok   clear            s1 caption “First, open the menu and tap Patients.” stays off the app (12.36s)
+ok   safe             s1 caption “First, open the menu and tap Patients.” at 190,1468 700×72 (12.36s)
+ok   lines            s1 caption “First, open the menu and tap Patients.” has 1 lines
+ok   safe             s1 “Step 1 of 3” at 345,238 158×41 (12.36s)
+ok   clear            s1 “Step 1 of 3” stays off the app (12.36s)
+ok   safe             s1 “Open Patients” at 516,236 219×45 (12.36s)
+ok   clear            s1 “Open Patients” stays off the app (12.36s)
+ok   clear            s1 caption “First, open the menu and tap Patients.” stays off the app (13.53s)
+ok   safe             s1 caption “First, open the menu and tap Patients.” at 190,1468 700×72 (13.53s)
+ok   lines            s1 caption “First, open the menu and tap Patients.” has 1 lines
+ok   safe             s1 “Step 1 of 3” at 345,238 158×41 (13.53s)
+ok   clear            s1 “Step 1 of 3” stays off the app (13.53s)
+ok   safe             s1 “Open Patients” at 516,236 219×45 (13.53s)
+ok   clear            s1 “Open Patients” stays off the app (13.53s)
+ok   hold             s2 holds 5.54 s after the click (style minimum 2 s)
+ok   target-on-screen s2 target in frame 311,736 457×67
+ok   cursor           s2 cursor 517,773 vs target 311,736 457×67
+ok   clear            s2 caption “Then use the search box to find anyone by” stays off the app (14.13s)
+ok   safe             s2 caption “Then use the search box to find anyone by” at 152,1468 776×72 (14.13s)
+ok   lines            s2 caption “Then use the search box to find anyone by” has 1 lines
+ok   safe             s2 “Step 2 of 3” at 307,238 163×41 (14.13s)
+ok   clear            s2 “Step 2 of 3” stays off the app (14.13s)
+ok   safe             s2 “Search and groups” at 484,236 289×45 (14.13s)
+ok   clear            s2 “Search and groups” stays off the app (14.13s)
+ok   clear            s2 caption “name, email or phone,” stays off the app (17.07s)
+ok   safe             s2 caption “name, email or phone,” at 328,1468 425×72 (17.07s)
+ok   lines            s2 caption “name, email or phone,” has 1 lines
+ok   safe             s2 “Step 2 of 3” at 307,238 163×41 (17.07s)
+ok   clear            s2 “Step 2 of 3” stays off the app (17.07s)
+ok   safe             s2 “Search and groups” at 484,236 289×45 (17.07s)
+ok   clear            s2 “Search and groups” stays off the app (17.07s)
+ok   clear            s2 caption “Active or Unbooked.” stays off the app (20.02s)
+ok   safe             s2 caption “Active or Unbooked.” at 342,1468 395×72 (20.02s)
+ok   lines            s2 caption “Active or Unbooked.” has 1 lines
+ok   safe             s2 “Step 2 of 3” at 307,238 163×41 (20.02s)
+ok   clear            s2 “Step 2 of 3” stays off the app (20.02s)
+ok   safe             s2 “Search and groups” at 484,236 289×45 (20.02s)
+ok   clear            s2 “Search and groups” stays off the app (20.02s)
+ok   hold             s3 holds 4.10 s after the click (style minimum 2 s)
+ok   target-on-screen s3 target in frame 307,540 466×52
+ok   cursor           s3 cursor 543,569 vs target 307,540 466×52
+ok   clear            s3 caption “Finally, tap New patient to add someone.” stays off the app (20.62s)
+ok   safe             s3 caption “Finally, tap New patient to add someone.” at 166,1468 748×72 (20.62s)
+ok   lines            s3 caption “Finally, tap New patient to add someone.” has 1 lines
+ok   safe             s3 “Step 3 of 3” at 358,238 163×41 (20.62s)
+ok   clear            s3 “Step 3 of 3” stays off the app (20.62s)
+ok   safe             s3 “New patient” at 535,236 187×45 (20.62s)
+ok   clear            s3 “New patient” stays off the app (20.62s)
+ok   clear            s3 caption “They're saved here and in your CRM at the” stays off the app (22.84s)
+ok   safe             s3 caption “They're saved here and in your CRM at the” at 153,1468 774×72 (22.84s)
+ok   lines            s3 caption “They're saved here and in your CRM at the” has 1 lines
+ok   safe             s3 “Step 3 of 3” at 358,238 163×41 (22.84s)
+ok   clear            s3 “Step 3 of 3” stays off the app (22.84s)
+ok   safe             s3 “New patient” at 535,236 187×45 (22.84s)
+ok   clear            s3 “New patient” stays off the app (22.84s)
+ok   clear            s3 caption “same time.” stays off the app (25.07s)
+ok   safe             s3 caption “same time.” at 423,1468 234×72 (25.07s)
+ok   lines            s3 caption “same time.” has 1 lines
+ok   safe             s3 “Step 3 of 3” at 358,238 163×41 (25.07s)
+ok   clear            s3 “Step 3 of 3” stays off the app (25.07s)
+ok   safe             s3 “New patient” at 535,236 187×45 (25.07s)
+ok   clear            s3 “New patient” stays off the app (25.07s)
+ok   safe              caption “Today I'm going to show you the Patients” at 166,1468 749×72 (0.5s)
+ok   safe              “” at 485,816 110×110 (0.5s)
+ok   safe              “Patients” at 422,960 235×84 (0.5s)
+ok   safe              “Find and add patients in seconds.” at 285,1059 511×47 (0.5s)
+ok   safe              caption “open Support and chat from the menu.” at 180,1468 719×72 (29.23s)
+ok   safe              “” at 499,798 83×83 (29.23s)
+ok   safe              “You’re all set.” at 352,910 375×84 (29.23s)
+ok   safe              “Menu → Patients” at 411,1010 258×45 (29.23s)
+ok   safe              “Questions? Support & chat in the menu.” at 270,1083 540×39 (29.23s)
+
+QA PASSED (82 checks). Now LOOK at qa-v/contact.png before any estimate or render.

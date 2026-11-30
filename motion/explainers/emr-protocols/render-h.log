@@ -1,0 +1,5 @@
+30/906 frames  2s60/906 frames  4s90/906 frames  6s120/906 frames  8s150/906 frames  11s180/906 frames  13s210/906 frames  15s240/906 frames  17s270/906 frames  19s300/906 frames  21s330/906 frames  23s360/906 frames  26s390/906 frames  28s420/906 frames  30s450/906 frames  32s480/906 frames  34s510/906 frames  36s540/906 frames  38s570/906 frames  41s600/906 frames  43s630/906 frames  45s660/906 frames  47s690/906 frames  49s720/906 frames  51s750/906 frames  53s780/906 frames  55s810/906 frames  57s840/906 frames  58s870/906 frames  60s900/906 frames  63s
+video -> out/h_silent.mp4  (64s)
+with audio -> out/h.mp4
+loudness -16.2 LUFS, true peak -1.4 dBFS
+mixed -> out/emr-protocols-desktop.mp4 (30.21s)

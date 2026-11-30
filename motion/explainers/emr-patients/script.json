@@ -1,0 +1,11 @@
+{
+ "intro": "Today I'm going to show you the Patients feature on the EMR.",
+ "why": "It's your patient list, so you can find anyone in seconds, add new patients, and see who's active or still unbooked.",
+ "s1": "First, click Patients in the left menu.",
+ "s1m": "First, open the menu and tap Patients.",
+ "s2": "Then search by name, email or phone, or switch between groups like All, Active and Unbooked.",
+ "s2m": "Then use the search box to find anyone by name, email or phone, or tap a group like All, Active or Unbooked.",
+ "s3": "Finally, click New patient to add someone. They're saved here and in your CRM at the same time.",
+ "s3m": "Finally, tap New patient to add someone. They're saved here and in your CRM at the same time.",
+ "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+}

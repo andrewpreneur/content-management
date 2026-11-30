@@ -1,0 +1,8 @@
+{
+ "intro": "Today I'm going to show you the Protocols feature on the EMR.",
+ "why": "It keeps the standard treatment steps for every service in one place, so each provider follows the same protocol, and any of them can be printed.",
+ "s1": "First, click Protocols in the left menu, under Clinical.",
+ "s1m": "First, open the menu and tap Protocols, under Clinical.",
+ "s2": "Here you'll see every treatment protocol, sorted by type, like CO2 laser, diode and IPL. You can search, open one and print it, or add your own.",
+ "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+}

@@ -1,0 +1,5 @@
+30/931 frames  4s60/931 frames  6s90/931 frames  9s120/931 frames  12s150/931 frames  16s180/931 frames  18s210/931 frames  20s240/931 frames  22s270/931 frames  24s300/931 frames  26s330/931 frames  29s360/931 frames  32s390/931 frames  35s420/931 frames  37s450/931 frames  40s480/931 frames  42s510/931 frames  45s540/931 frames  47s570/931 frames  50s600/931 frames  52s630/931 frames  54s660/931 frames  57s690/931 frames  59s720/931 frames  60s750/931 frames  63s780/931 frames  65s810/931 frames  67s840/931 frames  69s870/931 frames  71s900/931 frames  73s930/931 frames  76s
+video -> out/v_silent.mp4  (77s)
+with audio -> out/v.mp4
+loudness -16.2 LUFS, true peak -1.3 dBFS
+mixed -> out/emr-calendar-mobile.mp4 (31.03s)

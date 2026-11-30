@@ -1,0 +1,5 @@
+30/892 frames  2s60/892 frames  4s90/892 frames  7s120/892 frames  9s150/892 frames  12s180/892 frames  14s210/892 frames  16s240/892 frames  19s270/892 frames  21s300/892 frames  23s330/892 frames  25s360/892 frames  28s390/892 frames  30s420/892 frames  33s450/892 frames  35s480/892 frames  37s510/892 frames  40s540/892 frames  42s570/892 frames  44s600/892 frames  46s630/892 frames  48s660/892 frames  50s690/892 frames  52s720/892 frames  54s750/892 frames  57s780/892 frames  59s810/892 frames  61s840/892 frames  63s870/892 frames  65s
+video -> out/v_silent.mp4  (68s)
+with audio -> out/v.mp4
+loudness -16.4 LUFS, true peak -1.3 dBFS
+mixed -> out/emr-patients-mobile.mp4 (29.73s)

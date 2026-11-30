@@ -1,0 +1,28 @@
+{
+ "feature": {
+  "name": "Charge",
+  "promise": "Take payment right at the chair.",
+  "path": "Menu → In-Room → Charge"
+ },
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Open In-Room",
+   "shot": "01-open.png"
+  },
+  {
+   "id": "s2",
+   "title": "Charge",
+   "shot": "02-charge.png"
+  }
+ ],
+ "lines": {
+  "intro": "Today I'm going to show you the Charge feature on the EMR.",
+  "why": "It's built for check-out at the chair, so you can take payment with a card on file, a card reader or a payment link, without leaving the room.",
+  "s1": "First, open In-Room from the left menu. This is where you pick a patient, then choose an action, like check in, photos or forms.",
+  "s1m": "First, open the menu and tap In-Room. This is where you pick a patient, then choose an action, like check in, photos or forms.",
+  "s2": "Then pick the patient and click Charge at the bottom. That takes payment for today's treatment, right there in the room.",
+  "s2m": "Then pick the patient and tap the big Charge button. That takes payment for today's treatment, right there in the room.",
+  "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+ }
+}

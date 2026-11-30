@@ -1,0 +1,5 @@
+30/893 frames  2s60/893 frames  4s90/893 frames  7s120/893 frames  9s150/893 frames  12s180/893 frames  14s210/893 frames  16s240/893 frames  18s270/893 frames  20s300/893 frames  23s330/893 frames  25s360/893 frames  27s390/893 frames  29s420/893 frames  31s450/893 frames  34s480/893 frames  36s510/893 frames  39s540/893 frames  41s570/893 frames  43s600/893 frames  46s630/893 frames  48s660/893 frames  50s690/893 frames  52s720/893 frames  54s750/893 frames  56s780/893 frames  58s810/893 frames  60s840/893 frames  62s870/893 frames  64s
+video -> out/v_silent.mp4  (67s)
+with audio -> out/v.mp4
+loudness -16.2 LUFS, true peak -1.3 dBFS
+mixed -> out/emr-booking-links-mobile.mp4 (29.75s)

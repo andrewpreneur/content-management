@@ -1,0 +1,5 @@
+30/893 frames  2s60/893 frames  4s90/893 frames  6s120/893 frames  8s150/893 frames  10s180/893 frames  12s210/893 frames  14s240/893 frames  16s270/893 frames  19s300/893 frames  21s330/893 frames  23s360/893 frames  25s390/893 frames  27s420/893 frames  29s450/893 frames  31s480/893 frames  32s510/893 frames  35s540/893 frames  37s570/893 frames  39s600/893 frames  41s630/893 frames  42s660/893 frames  44s690/893 frames  46s720/893 frames  48s750/893 frames  50s780/893 frames  52s810/893 frames  53s840/893 frames  55s870/893 frames  57s
+video -> out/v_silent.mp4  (59s)
+with audio -> out/v.mp4
+loudness -16.4 LUFS, true peak -1.3 dBFS
+mixed -> out/emr-inventory-mobile.mp4 (29.77s)

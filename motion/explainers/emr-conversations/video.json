@@ -1,0 +1,27 @@
+{
+ "feature": {
+  "name": "Conversations",
+  "promise": "Patient texts and emails in one inbox.",
+  "path": "Menu → Conversations"
+ },
+ "steps": [
+  {
+   "id": "s1",
+   "title": "Open Conversations",
+   "shot": "01-open.png"
+  },
+  {
+   "id": "s2",
+   "title": "Your inbox",
+   "shot": "02-page.png"
+  }
+ ],
+ "lines": {
+  "intro": "Today I'm going to show you the Conversations feature on the EMR.",
+  "why": "It brings patient texts and emails into one inbox, so your team can see who's waiting on a reply and answer from one place.",
+  "s1": "First, click Conversations in the left menu, right under Calendar.",
+  "s1m": "First, open the menu and tap Conversations, right under Calendar.",
+  "s2": "Here you'll see Needs reply and All at the top, with a search for names, numbers or messages. Then work through the reply queue, one conversation at a time, until nobody is waiting.",
+  "outro": "And that's it. If you get stuck, open Support and chat from the menu."
+ }
+}

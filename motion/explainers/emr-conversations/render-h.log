@@ -1,0 +1,5 @@
+30/883 frames  3s60/883 frames  5s90/883 frames  7s120/883 frames  10s150/883 frames  12s180/883 frames  14s210/883 frames  16s240/883 frames  19s270/883 frames  22s300/883 frames  24s330/883 frames  27s360/883 frames  30s390/883 frames  34s420/883 frames  36s450/883 frames  38s480/883 frames  40s510/883 frames  42s540/883 frames  44s570/883 frames  46s600/883 frames  48s630/883 frames  50s660/883 frames  52s690/883 frames  54s720/883 frames  56s750/883 frames  57s780/883 frames  59s810/883 frames  61s840/883 frames  63s870/883 frames  65s
+video -> out/h_silent.mp4  (67s)
+with audio -> out/h.mp4
+loudness -16.3 LUFS, true peak -1.3 dBFS
+mixed -> out/emr-conversations-desktop.mp4 (29.43s)

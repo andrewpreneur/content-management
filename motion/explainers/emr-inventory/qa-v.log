@@ -1,0 +1,60 @@
+ok   fonts             all loaded
+ok   hold             s1 holds 4.47 s after the click (style minimum 2 s)
+ok   target-on-screen s1 target in frame 298,819 457×86
+ok   cursor           s1 cursor 529,865 vs target 298,819 457×86
+ok   clear            s1 caption “First, open the menu and tap Inventory.” stays off the app (11.88s)
+ok   safe             s1 caption “First, open the menu and tap Inventory.” at 179,1468 722×72 (11.88s)
+ok   lines            s1 caption “First, open the menu and tap Inventory.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 334,238 157×41 (11.88s)
+ok   clear            s1 “Step 1 of 2” stays off the app (11.88s)
+ok   safe             s1 “Open Inventory” at 506,236 240×45 (11.88s)
+ok   clear            s1 “Open Inventory” stays off the app (11.88s)
+ok   clear            s1 caption “It sits under Business,” stays off the app (14.29s)
+ok   safe             s1 caption “It sits under Business,” at 333,1468 414×72 (14.29s)
+ok   lines            s1 caption “It sits under Business,” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 334,238 157×41 (14.29s)
+ok   clear            s1 “Step 1 of 2” stays off the app (14.29s)
+ok   safe             s1 “Open Inventory” at 506,236 240×45 (14.29s)
+ok   clear            s1 “Open Inventory” stays off the app (14.29s)
+ok   clear            s1 caption “with Reports and Payments.” stays off the app (16.70s)
+ok   safe             s1 caption “with Reports and Payments.” at 275,1468 530×72 (16.70s)
+ok   lines            s1 caption “with Reports and Payments.” has 1 lines
+ok   safe             s1 “Step 1 of 2” at 334,238 157×41 (16.70s)
+ok   clear            s1 “Step 1 of 2” stays off the app (16.70s)
+ok   safe             s1 “Open Inventory” at 506,236 240×45 (16.70s)
+ok   clear            s1 “Open Inventory” stays off the app (16.70s)
+ok   hold             s2 holds 7.70 s after the click (style minimum 2 s)
+ok   target-on-screen s2 target in frame 310,452 409×86
+ok   cursor           s2 cursor 517,499 vs target 310,452 409×86
+ok   clear            s2 caption “Here you'll see your value on hand,” stays off the app (17.30s)
+ok   safe             s2 caption “Here you'll see your value on hand,” at 221,1468 638×72 (17.30s)
+ok   lines            s2 caption “Here you'll see your value on hand,” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 288,238 162×41 (17.30s)
+ok   clear            s2 “Step 2 of 2” stays off the app (17.30s)
+ok   safe             s2 “Inventory & products” at 464,236 328×45 (17.30s)
+ok   clear            s2 “Inventory & products” stays off the app (17.30s)
+ok   clear            s2 caption “and what expires in the next ninety days.” stays off the app (21.32s)
+ok   safe             s2 caption “and what expires in the next ninety days.” at 163,1468 753×72 (21.32s)
+ok   lines            s2 caption “and what expires in the next ninety days.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 288,238 162×41 (21.32s)
+ok   clear            s2 “Step 2 of 2” stays off the app (21.32s)
+ok   safe             s2 “Inventory & products” at 464,236 328×45 (21.32s)
+ok   clear            s2 “Inventory & products” stays off the app (21.32s)
+ok   clear            s2 caption “then receive a shipment against it.” stays off the app (25.35s)
+ok   safe             s2 caption “then receive a shipment against it.” at 220,1468 640×72 (25.35s)
+ok   lines            s2 caption “then receive a shipment against it.” has 1 lines
+ok   safe             s2 “Step 2 of 2” at 288,238 162×41 (25.35s)
+ok   clear            s2 “Step 2 of 2” stays off the app (25.35s)
+ok   safe             s2 “Inventory & products” at 464,236 328×45 (25.35s)
+ok   clear            s2 “Inventory & products” stays off the app (25.35s)
+ok   safe              caption “Today I'm going to show you the Inventory” at 154,1468 773×72 (0.5s)
+ok   safe              “” at 485,816 110×110 (0.5s)
+ok   safe              “Inventory” at 402,960 275×84 (0.5s)
+ok   safe              “Stock, expiry dates and reorders.” at 290,1059 499×47 (0.5s)
+ok   safe              caption “open Support and chat from the menu.” at 180,1468 719×72 (29.27s)
+ok   safe              “” at 499,798 83×83 (29.27s)
+ok   safe              “You’re all set.” at 352,910 375×84 (29.27s)
+ok   safe              “Menu → Inventory” at 401,1010 279×45 (29.27s)
+ok   safe              “Questions? Support & chat in the menu.” at 270,1083 540×39 (29.27s)
+
+QA PASSED (58 checks). Now LOOK at qa-v/contact.png before any estimate or render.
