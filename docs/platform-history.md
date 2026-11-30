@@ -1,0 +1,76 @@
+# Platform history
+
+The running record of what the platform (Your Content System app + this content engine) gained, and when. Newest first.
+One entry per change that adds a feature, a tool, a style or an outside repo. Details live in the linked logs, PRs and docs.
+**Agents: add an entry here (and in the app's Docs → Engine → "Platform history") whenever you ship something.**
+
+What the platform can do today: `docs/platform-features.md`. Every outside repo we use and its license: `vendor/README.md` and `docs/imported-tools.md`.
+
+---
+
+## Nov 30, 2026: open-source imports, batch 2 (short-form styles, editing, audio)
+PR https://github.com/andrewpreneur/content-management/pull/3 (branch `imports/short-form-styles`). Andrew reviewed and said it looks good.
+- **161 short-form styles and style pieces** cataloged in `docs/short-form-styles.md`:
+  - 9 on-camera talking-head styles.
+  - 43 effects, transitions and color grades.
+  - 3 card libraries with 406 motion cards between them.
+  - 99 animated film looks.
+  - 4 animated formats and 3 character presenters.
+- **New outside repos** (each in `vendor/` with its license and the exact commit; credit them in the app next to their styles):
+  | Repo | License | What it gives us |
+  |---|---|---|
+  | nateherkai/herk-edit-kit | MIT + kit permission | Measured short-form house style, Vox Explainer + Kallaway glass card libraries (406 cards), 2 scene templates, short-form-edit skill |
+  | alisadiq-ai/favstash-ai-video-editing-skills | Apache-2.0 | Base editor + 5 on-camera styles, 33 motion effects, 99 film looks, animated explainer, product ads, characters, stream clipper |
+  | browser-use/video-use | MIT | Filler/dead-air cutting, color grades, 30 ms fades, burned subtitles |
+  | digitalsamba/agent-video-toolkit (parts) | MIT (Remotion needs a company license above 3 people) | Remotion components, 7 transitions, concept-explainer-short template |
+  | anthropics/skills (18 skills) | Apache-2.0 | docx/pdf/pptx/xlsx, frontend-design, canvas-design, skill-creator, mcp-builder, and more |
+  | heygen-com/hyperframes | Apache-2.0 | Our existing copy refreshed to upstream |
+- **Listed only, no code copied:**
+  - remotion-dev/skills: no license file. Install at run time with `npx remotion skills add`.
+  - OpenMontage: AGPL.
+  - openfilm: ideas for the in-app editor.
+  - VideoLingo: translations, for later.
+- **Proven headless on Linux:** a HyperFrames render, 8 s of 1080p in 23 s on 4 CPUs.
+- **Audio cleanup (DeepFilterNet):**
+  - Tested on Andrew's real mic recording: about 40x faster than real time on a CPU, about 41 dB less noise between words, and the voice unchanged.
+  - **Andrew listened and approved the sound** (Nov 30).
+  - Free local engine: `tools/clean_audio.py --engine local`. Setup: `vendor/deepfilternet/README.md`.
+
+## Nov 30, 2026: open-source imports, batch 1 (analysis, clipping, retention)
+PR https://github.com/andrewpreneur/content-management/pull/2 (branch `imports/creator-tools`). Full table: `docs/imported-tools.md`.
+- **New tools:**
+  - `tools/clip_pick.py`: picks clips with a strict rubric and cuts them on whole sentences, inside real pauses.
+  - `tools/retention_join.py`: shows where viewers left and what was said at that moment.
+  - `tools/hook_place.py`: keeps the headline off the face.
+- **New skills:** clip-picker, retention-report, watch-video, creator-lens, competitor-breakdown.
+- **Outside repos vendored (MIT):** AutoClip, yalyze, OpenShorts (core only), claude-real-video, CreatorLens, TubeScout, Head of Content, AI-Youtube-Shorts-Generator.
+- **Notes only:** OpenMontage, OpenChatCut, Concat and Postiz (AGPL); two analysis repos with no license.
+- **Top 5 proposals not wired in yet:**
+  1. Clip picker in `recipe_run.py`.
+  2. A per-brand retention loop.
+  3. Face-tracked 9:16 crops.
+  4. Headline kept off the face.
+  5. "Why it worked" labels on winning posts.
+
+## Nov 30, 2026: other work (see `logs/2026-11-30.md`)
+- Recipe runner: `tools/recipe_run.py` runs a saved edit recipe as code.
+- Reel variants: `tools/reel_variants.py`.
+- 10 Med Spa EMR explainers in Andrew's voice.
+- One-click agent setup (YSA provisioning) in the app.
+- In the app: video notes pinned to moments, side-by-side compare, AI categories for long form, and feature requests with an hourly builder.
+
+## Nov 17–29, 2026: Your Content System app (see `logs/2026-11-17.md` … `2026-11-29.md`)
+- **Nov 17:** app built (Lovable, repo content-hq): queue, calendar, YouTube uploads, library. vidIQ MCP connected, with trial reels. Moved from Convex to Supabase. Google sign-in, Drive backups, white label, custom domains.
+- **Nov 18:** onboarding, Library folders, MCP for agents.
+- **Nov 19:** podcast audio and Share.
+- **Nov 20:** Thumbnail studio, client workspaces, Drive auto-check.
+- **Nov 23:** Image AI, YSA Supercomputers + Skills, the Med Spa Marketing brand, one-click YSA connect.
+- **Nov 24:** workspaces per business, Chat (v2), custom AI, explainer style packs and QA, video editor.
+- **Nov 25:** one-click YouTube, drop-folder edits, notifications bell.
+- **Nov 26–27:** Black Friday ad, `tools/proof_collage.py`, `tools/tighten_cuts.py`, content calendar as the approval hub, captions rewritten.
+- **Nov 29:** navigation rework, trial reels, onboarding rebuilt, welcome video, thumbnail fixes.
+
+## Nov 4–13, 2026: content engine first build (see `logs/2026-11-04.md` … `2026-11-13.md`)
+- **Nov 4:** 1 → 20 multiplier tested end to end; first tools (transcribe, reel, variants, carousel, story, review page).
+- **Nov 5–9:** clip mining, cloud render workers (280 reels), planner.
+- **Nov 9–13:** VSLs, Meta and GHL motion ads, testimonial ads, Skool onboarding assets, and the components library (andrewpreneur/andrews-components).
