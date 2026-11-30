@@ -52,10 +52,14 @@ def probe(src):
 def transcribe(src):
     from faster_whisper import WhisperModel
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-ac", "1", "-ar", "16000", "/tmp/rr_a.wav"], check=True)
-    model = WhisperModel(os.environ.get("WHISPER_MODEL", "small.en"), device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
+    # threads = CPUs this process may really use (os.cpu_count() reports the host's and oversubscribes on small VMs)
+    try: n = len(os.sched_getaffinity(0))
+    except AttributeError: n = os.cpu_count() or 2
+    model = WhisperModel(os.environ.get("WHISPER_MODEL", "small.en"), device="cpu", compute_type="int8", cpu_threads=max(1, min(n, 8)))
     import numpy as np, wave
     with wave.open("/tmp/rr_a.wav") as wf: audio = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768.0
-    segs, _ = model.transcribe(audio, language="en", word_timestamps=True, vad_filter=False)
+    segs, _ = model.transcribe(audio, language="en", word_timestamps=True, vad_filter=False, beam_size=1,
+                               condition_on_previous_text=False)   # greedy: ~3x faster, same words on clear speech
     words = []
     for s in segs:
         words += [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for w in (s.words or []) if w.word.strip()]
@@ -224,8 +228,10 @@ def main():
     T["plan_s"] = round(time.time() - t1, 1)
     ranges = tighten(plan["keep"], words, R["cut"]["pause"], R["cut"]["pad"], dur)
     new_words, total = remap(words, ranges)
-    planned = sum(b - a for a, b in plan["keep"])
-    if total < min(10.0, 0.5 * planned): raise SystemExit(f"cut check failed: plan kept {planned:.1f}s of speech but the edit is {total:.1f}s")
+    planned = sum(b - a for a, b in plan["keep"]); speech = sum(s["e"] - s["s"] for s in sents)
+    floor = max(8.0, 0.4 * min(R["target_seconds"], speech))
+    if total < floor: raise SystemExit(f"cut check failed: edit is {total:.1f}s, needs at least {floor:.1f}s "
+                                       f"(plan kept {len(plan['keep'])} sentences, {planned:.1f}s of {speech:.1f}s speech)")
     ass = "/tmp/rr_caps.ass"; build_ass(ass, new_words, total, plan, R)
     out = os.path.join(a.out, f"{name} - edit 9x16.mp4")
     t2 = time.time(); log("rendering", len(ranges), "pieces,", round(total, 1), "s"); render(a.video, ranges, ass, out, R, sw, sh); T["render_s"] = round(time.time() - t2, 1)
@@ -234,6 +240,7 @@ def main():
     T["total_s"] = round(time.time() - t0, 1)
     print(json.dumps({"files": [os.path.basename(out)], "title": plan.get("title") or name, "caption": plan.get("caption") or "",
                       "hook": plan.get("hook_text"), "seconds": round(total, 1), "pieces": len(ranges), "plan_by": plan_by, "timings": T,
+                      "plan": {"kept_sentences": len(plan["keep"]), "of_sentences": len(sents), "kept_s": round(planned, 1), "speech_s": round(speech, 1)},
                       "recipe": R["kind"]}))
 
 
