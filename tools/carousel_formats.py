@@ -111,6 +111,34 @@ def grab(src, t, out):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', src, '-frames:v', '1', '-q:v', '2', out], check=True); return out
 
 
+_LM = None
+def flat_grab(src, t, out, people, span=2.5, step=0.25):
+    """Flattery pass (Dec 1, Andrew): grab the frame near t where EVERY person in `people` passes tools/flattery.py's gates
+    (eyes open and even, mouth not mid-word, head not turned too far, no hand over the face, not blurred). Falls back to the
+    frame with the fewest problems. Writes the full-resolution frame to `out`."""
+    import cv2, flattery
+    global _LM
+    if _LM is None: _LM = flattery.landmarker(False)
+    face, hands = _LM; cap = cv2.VideoCapture(str(src)); best = None
+    ts = sorted({round(t + d * step, 2) for d in range(-int(span / step), int(span / step) + 1)}, key=lambda x: abs(x - t))
+    for tt in ts:
+        if tt < 0: continue
+        cap.set(cv2.CAP_PROP_POS_MSEC, tt * 1000); ok, f = cap.read()
+        if not ok: continue
+        IH, IW = f.shape[:2]; bad, sharp = 0, 0.0
+        for p in people:
+            cw = min(IW, 4.2 * p['face']); x0 = int(max(0, p['x'] - cw / 2)); y0 = int(max(0, p['y'] - cw * 0.6))
+            sc, _ = flattery.score(f[y0:int(min(IH, y0 + cw * 1.25)), x0:int(min(IW, x0 + cw))].copy(), face, hands)
+            bad += len(sc['why']); sharp += sc.get('sharp', 0)
+        key = (bad, -sharp)
+        if best is None or key < best[0]: best = (key, tt, f)
+        if bad == 0 and abs(tt - t) > 0: break
+        if bad == 0: break
+    cap.release()
+    if best is None: return grab(src, t, out)
+    cv2.imwrite(str(out), best[2], [cv2.IMWRITE_JPEG_QUALITY, 95]); return out
+
+
 def crop_person(img, p, w, h, mult=4.2, top=0.34):
     im = Image.open(img); IW, IH = im.size; r = h / w; cw = min(IW, mult * p['face']); ch = cw * r
     if ch > IH: ch = IH; cw = ch / r
@@ -181,7 +209,7 @@ def quote_text(X, s):
 def from_clip(bank, cid, out):
     X = context(bank, cid); c, src, sents = X['c'], X['src'], X['sents']; out = Path(out); fr = out / '_frames'; fr.mkdir(parents=True, exist_ok=True); made = {}
     t_of = lambda s: c['t0'] + (s['s'] + s['e']) / 2
-    raw = lambda t: grab(src, t, str(fr / f'raw_{t:.2f}.jpg'))
+    raw = lambda t: flat_grab(src, t, str(fr / f'raw_{t:.2f}.jpg'), [X['host'], X['guest']])
     hook = c.get('hook_q') or c['title'].replace('\n', ' '); r0 = raw(t_of(sents[0]))
     # 1) podcast stack: Andrew top / speaker bottom, hook in the middle → the speaker alone, line by line
     bot_label = '' if X['by_host'] else X['who'] + (f" · {X['org']}" if X['org'] and X['who'] == X['g'] else '')
@@ -236,7 +264,7 @@ def lessons(bank, out, n=5):
     g, org, gt = S.get('guest_name', 'my guest'), S.get('guest_org', ''), S.get('guest_title', 'founder')
     clips = [c for c in S['clips'] if 'parts' not in c and not c.get('speaker', '').startswith('Andrew')][:n]; slides = []
     for i, c in enumerate(clips):
-        X = context(bank, c['id']); r = grab(X['src'], c['t0'] + min(3, c['dur'] / 2), str(fr / f'l{i}.jpg'))
+        X = context(bank, c['id']); r = flat_grab(X['src'], c['t0'] + min(3, c['dur'] / 2), str(fr / f'l{i}.jpg'), [X['host'], X['guest']])
         if i == 0:
             slides.append(dict(format='hero', img=duo(r, X['host'], X['guest'], W, H, str(fr / 'hero.jpg')), tag='BREAKING', title=S.get('lessons_title', f"{len(clips)} lessons from a {gt}"),
                                sub=f"{g}{', ' + org if org else ''} · on my podcast", size=100))
