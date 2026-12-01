@@ -1,0 +1,7 @@
+kit/shots/
+audio/
+out/
+data.js
+music.mp3
+cues.json
+*.log

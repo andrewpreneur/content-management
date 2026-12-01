@@ -1,0 +1,1206 @@
+{
+ "meta": {
+  "title": "Your account, one step at a time",
+  "kicker": "Team training \u00b7 Susan Gladstein",
+  "lower": [
+   "Susan Gladstein",
+   "Team training: running the account"
+  ],
+  "outro": [
+   "That's it.",
+   "Start with the dashboard tomorrow, and you are on your way."
+  ]
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Welcome",
+   "keys": [
+    "c1a",
+    "c1b",
+    "c1c",
+    "c1d",
+    "c1e",
+    "c1f",
+    "c1g",
+    "c1h",
+    "c1i",
+    "c1j"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Contacts",
+   "keys": [
+    "c2a",
+    "c2b",
+    "c2c",
+    "c2d",
+    "c2e",
+    "c2f",
+    "c2g",
+    "c2h",
+    "c2i",
+    "c2j"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Conversations",
+   "keys": [
+    "c3a",
+    "c3b",
+    "c3c",
+    "c3d",
+    "c3e",
+    "c3f",
+    "c3g",
+    "c3h",
+    "c3i",
+    "c3j"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Calendars",
+   "keys": [
+    "c4a",
+    "c4b",
+    "c4c",
+    "c4d",
+    "c4e",
+    "c4f",
+    "c4g",
+    "c4h"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Opportunities",
+   "keys": [
+    "c5a",
+    "c5b",
+    "c5c",
+    "c5d",
+    "c5e",
+    "c5f",
+    "c5g",
+    "c5h",
+    "c5i"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Forms and the quiz",
+   "keys": [
+    "c6a",
+    "c6b",
+    "c6c",
+    "c6d",
+    "c6e",
+    "c6f",
+    "c6g",
+    "c6h",
+    "c6i"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Emails and the nurture drafts",
+   "keys": [
+    "c7a",
+    "c7b",
+    "c7c",
+    "c7d",
+    "c7e",
+    "c7f",
+    "c7g",
+    "c7h",
+    "c7i"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Workflows",
+   "keys": [
+    "c8a",
+    "c8b",
+    "c8c",
+    "c8d",
+    "c8e",
+    "c8f",
+    "c8g",
+    "c8h",
+    "c8i",
+    "c8j",
+    "c8k"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Community, AI Studio and the apps",
+   "keys": [
+    "c9a",
+    "c9b",
+    "c9c",
+    "c9d",
+    "c9e",
+    "c9f",
+    "c9g",
+    "c9h"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Payments and test purchases",
+   "keys": [
+    "c10a",
+    "c10b",
+    "c10c",
+    "c10d",
+    "c10e",
+    "c10f",
+    "c10g",
+    "c10h"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Settings, reporting and what's left",
+   "keys": [
+    "c11a",
+    "c11b",
+    "c11c",
+    "c11d",
+    "c11e",
+    "c11f",
+    "c11g",
+    "c11h",
+    "c11i",
+    "c11j"
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "key": "c1a",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg"
+  },
+  {
+   "key": "c1b",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg"
+  },
+  {
+   "key": "c1c",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg",
+   "target": [
+    18,
+    220,
+    163,
+    31
+   ]
+  },
+  {
+   "key": "c1d",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg",
+   "target": [
+    212,
+    120,
+    488,
+    330
+   ]
+  },
+  {
+   "key": "c1e",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg",
+   "target": [
+    718,
+    120,
+    390,
+    330
+   ]
+  },
+  {
+   "key": "c1f",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg",
+   "target": [
+    1123,
+    120,
+    288,
+    330
+   ]
+  },
+  {
+   "key": "c1g",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg",
+   "target": [
+    873,
+    48,
+    145,
+    28
+   ]
+  },
+  {
+   "key": "c1h",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg"
+  },
+  {
+   "key": "c1i",
+   "chapter": 1,
+   "shot": "14-dashboard.jpg",
+   "target": [
+    18,
+    220,
+    163,
+    31
+   ]
+  },
+  {
+   "key": "c1j",
+   "chapter": 1,
+   "keys": [
+    "Ctrl",
+    "\u2212"
+   ],
+   "shot": "14-dashboard.jpg"
+  },
+  {
+   "key": "c2a",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    18,
+    316,
+    163,
+    31
+   ]
+  },
+  {
+   "key": "c2b",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    380,
+    145,
+    85,
+    24
+   ]
+  },
+  {
+   "key": "c2c",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    226,
+    216,
+    1195,
+    29
+   ]
+  },
+  {
+   "key": "c2d",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    1198,
+    144,
+    224,
+    28
+   ]
+  },
+  {
+   "key": "c2e",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    262,
+    216,
+    160,
+    29
+   ]
+  },
+  {
+   "key": "c2f",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    1255,
+    215,
+    166,
+    60
+   ]
+  },
+  {
+   "key": "c2g",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    1255,
+    215,
+    166,
+    60
+   ]
+  },
+  {
+   "key": "c2h",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    226,
+    216,
+    1195,
+    58
+   ]
+  },
+  {
+   "key": "c2i",
+   "chapter": 2,
+   "shot": "15-contacts.jpg",
+   "target": [
+    920,
+    186,
+    500,
+    90
+   ]
+  },
+  {
+   "key": "c2j",
+   "chapter": 2,
+   "shot": "15-contacts.jpg"
+  },
+  {
+   "key": "c3a",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    18,
+    252,
+    163,
+    31
+   ]
+  },
+  {
+   "key": "c3b",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    258,
+    122,
+    58,
+    42
+   ]
+  },
+  {
+   "key": "c3c",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    255,
+    208,
+    248,
+    70
+   ]
+  },
+  {
+   "key": "c3d",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    1172,
+    90,
+    198,
+    190
+   ]
+  },
+  {
+   "key": "c3e",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    540,
+    505,
+    455,
+    95
+   ]
+  },
+  {
+   "key": "c3f",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    541,
+    853,
+    595,
+    32
+   ]
+  },
+  {
+   "key": "c3g",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    258,
+    122,
+    58,
+    42
+   ]
+  },
+  {
+   "key": "c3h",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    455,
+    122,
+    55,
+    42
+   ]
+  },
+  {
+   "key": "c3i",
+   "chapter": 3,
+   "shot": "16-conversations.jpg",
+   "target": [
+    1180,
+    210,
+    150,
+    60
+   ]
+  },
+  {
+   "key": "c3j",
+   "chapter": 3,
+   "shot": "16-conversations.jpg"
+  },
+  {
+   "key": "c4a",
+   "chapter": 4,
+   "shot": "17-calendars.jpg",
+   "target": [
+    18,
+    284,
+    163,
+    31
+   ]
+  },
+  {
+   "key": "c4b",
+   "chapter": 4,
+   "shot": "17-calendars.jpg",
+   "target": [
+    520,
+    132,
+    128,
+    30
+   ]
+  },
+  {
+   "key": "c4c",
+   "chapter": 4,
+   "shot": "17-calendars.jpg",
+   "target": [
+    1196,
+    355,
+    210,
+    105
+   ]
+  },
+  {
+   "key": "c4d",
+   "chapter": 4,
+   "shot": "17-calendars.jpg",
+   "target": [
+    566,
+    42,
+    132,
+    28
+   ]
+  },
+  {
+   "key": "c4e",
+   "chapter": 4,
+   "shot": "17-calendars.jpg",
+   "target": [
+    520,
+    132,
+    258,
+    30
+   ]
+  },
+  {
+   "key": "c4f",
+   "chapter": 4,
+   "shot": "17-calendars.jpg"
+  },
+  {
+   "key": "c4g",
+   "chapter": 4,
+   "shot": "17-calendars.jpg",
+   "target": [
+    203,
+    132,
+    55,
+    32
+   ]
+  },
+  {
+   "key": "c4h",
+   "chapter": 4,
+   "shot": "17-calendars.jpg"
+  },
+  {
+   "key": "c5a",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg",
+   "target": [
+    32,
+    610,
+    273,
+    56
+   ]
+  },
+  {
+   "key": "c5b",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg",
+   "target": [
+    388,
+    368,
+    1052,
+    79
+   ]
+  },
+  {
+   "key": "c5c",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg",
+   "target": [
+    388,
+    474,
+    429,
+    159
+   ]
+  },
+  {
+   "key": "c5d",
+   "chapter": 5,
+   "drag": [
+    1041,
+    537
+   ],
+   "shot": "11-opportunities.jpg",
+   "target": [
+    388,
+    368,
+    872,
+    267
+   ]
+  },
+  {
+   "key": "c5e",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg"
+  },
+  {
+   "key": "c5f",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg"
+  },
+  {
+   "key": "c5g",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg",
+   "target": [
+    388,
+    368,
+    429,
+    267
+   ]
+  },
+  {
+   "key": "c5h",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg",
+   "target": [
+    1271,
+    368,
+    169,
+    79
+   ]
+  },
+  {
+   "key": "c5i",
+   "chapter": 5,
+   "shot": "11-opportunities.jpg"
+  },
+  {
+   "key": "c6a",
+   "chapter": 6,
+   "shot": "01-forms-list.jpg",
+   "target": [
+    758,
+    34,
+    45,
+    28
+   ]
+  },
+  {
+   "key": "c6b",
+   "chapter": 6,
+   "shot": "01-forms-list.jpg",
+   "target": [
+    198,
+    197,
+    1218,
+    668
+   ]
+  },
+  {
+   "key": "c6c",
+   "chapter": 6,
+   "shot": "18-quizzes-page.jpg",
+   "target": [
+    990,
+    42,
+    62,
+    28
+   ]
+  },
+  {
+   "key": "c6d",
+   "chapter": 6,
+   "shot": "10-live-homepage.jpg",
+   "target": [
+    204,
+    172,
+    510,
+    65
+   ]
+  },
+  {
+   "key": "c6e",
+   "chapter": 6,
+   "shot": "19-nurture-templates.jpg",
+   "target": [
+    226,
+    297,
+    1180,
+    190
+   ]
+  },
+  {
+   "key": "c6f",
+   "chapter": 6,
+   "shot": "19-nurture-templates.jpg",
+   "target": [
+    226,
+    297,
+    1180,
+    190
+   ]
+  },
+  {
+   "key": "c6g",
+   "chapter": 6,
+   "shot": "19-nurture-templates.jpg",
+   "target": [
+    226,
+    450,
+    1180,
+    38
+   ]
+  },
+  {
+   "key": "c6h",
+   "chapter": 6,
+   "shot": "19-nurture-templates.jpg",
+   "target": [
+    226,
+    527,
+    1180,
+    310
+   ]
+  },
+  {
+   "key": "c6i",
+   "chapter": 6,
+   "shot": "19-nurture-templates.jpg"
+  },
+  {
+   "key": "c7a",
+   "chapter": 7,
+   "shot": "08-email-templates.jpg",
+   "target": [
+    449,
+    73,
+    73,
+    28
+   ]
+  },
+  {
+   "key": "c7b",
+   "chapter": 7,
+   "shot": "19-nurture-templates.jpg",
+   "target": [
+    1256,
+    190,
+    158,
+    26
+   ]
+  },
+  {
+   "key": "c7c",
+   "chapter": 7,
+   "shot": "19-nurture-templates.jpg",
+   "target": [
+    226,
+    527,
+    1180,
+    310
+   ]
+  },
+  {
+   "key": "c7d",
+   "chapter": 7,
+   "shot": "07-quiz-day9-email.jpg",
+   "target": [
+    616,
+    91,
+    425,
+    759
+   ]
+  },
+  {
+   "key": "c7e",
+   "chapter": 7,
+   "shot": "07-quiz-day9-email.jpg",
+   "target": [
+    650,
+    404,
+    359,
+    239
+   ]
+  },
+  {
+   "key": "c7f",
+   "chapter": 7,
+   "shot": "07-quiz-day9-email.jpg"
+  },
+  {
+   "key": "c7g",
+   "chapter": 7,
+   "note": {
+    "title": "Three questions for every email",
+    "items": [
+     "Does it sound like Susan?",
+     "Is there one clear next step?",
+     "Do all the links work?"
+    ]
+   }
+  },
+  {
+   "key": "c7h",
+   "chapter": 7,
+   "shot": "07-quiz-day9-email.jpg",
+   "target": [
+    650,
+    572,
+    359,
+    70
+   ]
+  },
+  {
+   "key": "c7i",
+   "chapter": 7,
+   "shot": "08-email-templates.jpg"
+  },
+  {
+   "key": "c8a",
+   "chapter": 8,
+   "shot": "06-workflows-list.jpg",
+   "target": [
+    270,
+    34,
+    65,
+    31
+   ]
+  },
+  {
+   "key": "c8b",
+   "chapter": 8,
+   "shot": "06-workflows-list.jpg",
+   "target": [
+    267,
+    214,
+    1079,
+    373
+   ]
+  },
+  {
+   "key": "c8c",
+   "chapter": 8,
+   "shot": "06-workflows-list.jpg",
+   "target": [
+    267,
+    547,
+    1079,
+    37
+   ]
+  },
+  {
+   "key": "c8d",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg",
+   "target": [
+    567,
+    139,
+    169,
+    105
+   ]
+  },
+  {
+   "key": "c8e",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg",
+   "target": [
+    654,
+    350,
+    260,
+    499
+   ]
+  },
+  {
+   "key": "c8f",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg",
+   "target": [
+    747,
+    688,
+    166,
+    49
+   ]
+  },
+  {
+   "key": "c8g",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg",
+   "target": [
+    1322,
+    42,
+    101,
+    25
+   ]
+  },
+  {
+   "key": "c8h",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg",
+   "target": [
+    655,
+    350,
+    166,
+    49
+   ]
+  },
+  {
+   "key": "c8i",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg",
+   "target": [
+    747,
+    688,
+    166,
+    162
+   ]
+  },
+  {
+   "key": "c8j",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg",
+   "target": [
+    562,
+    136,
+    354,
+    809
+   ]
+  },
+  {
+   "key": "c8k",
+   "chapter": 8,
+   "shot": "05-workflow-arizona-open.jpg"
+  },
+  {
+   "key": "c9a",
+   "chapter": 9,
+   "shot": "13-client-portal.jpg",
+   "target": [
+    870,
+    87,
+    183,
+    56
+   ]
+  },
+  {
+   "key": "c9b",
+   "chapter": 9,
+   "shot": "10-live-homepage.jpg",
+   "target": [
+    312,
+    90,
+    141,
+    37
+   ]
+  },
+  {
+   "key": "c9c",
+   "chapter": 9,
+   "shot": "21-ai-studio.jpg",
+   "target": [
+    10,
+    220,
+    180,
+    185
+   ]
+  },
+  {
+   "key": "c9d",
+   "chapter": 9,
+   "shot": "21-ai-studio.jpg",
+   "target": [
+    561,
+    277,
+    500,
+    88
+   ]
+  },
+  {
+   "key": "c9e",
+   "chapter": 9,
+   "shot": "21-ai-studio.jpg",
+   "target": [
+    818,
+    618,
+    276,
+    200
+   ]
+  },
+  {
+   "key": "c9f",
+   "chapter": 9,
+   "shot": "13-client-portal.jpg",
+   "target": [
+    568,
+    69,
+    138,
+    93
+   ]
+  },
+  {
+   "key": "c9g",
+   "chapter": 9,
+   "shot": "13-client-portal.jpg",
+   "target": [
+    870,
+    87,
+    183,
+    56
+   ]
+  },
+  {
+   "key": "c9h",
+   "chapter": 9,
+   "shot": "23-lifewave-site-funnels-list.jpg",
+   "target": [
+    226,
+    200,
+    1188,
+    300
+   ]
+  },
+  {
+   "key": "c10a",
+   "chapter": 10,
+   "shot": "09-products.jpg",
+   "target": [
+    872,
+    34,
+    73,
+    28
+   ]
+  },
+  {
+   "key": "c10b",
+   "chapter": 10,
+   "shot": "09-products.jpg",
+   "target": [
+    363,
+    167,
+    70,
+    20
+   ]
+  },
+  {
+   "key": "c10c",
+   "chapter": 10,
+   "note": {
+    "title": "Every test purchase",
+    "items": [
+     "Switch to test mode",
+     "Pay with a test card",
+     "Check the email and the access",
+     "Write down pass or fail"
+    ]
+   }
+  },
+  {
+   "key": "c10d",
+   "chapter": 10,
+   "shot": "09-products.jpg"
+  },
+  {
+   "key": "c10e",
+   "chapter": 10,
+   "shot": "24-payment-links.jpg",
+   "target": [
+    550,
+    255,
+    230,
+    25
+   ]
+  },
+  {
+   "key": "c10f",
+   "chapter": 10,
+   "shot": "24-payment-links.jpg",
+   "target": [
+    309,
+    242,
+    1022,
+    160
+   ]
+  },
+  {
+   "key": "c10g",
+   "chapter": 10,
+   "shot": "24-payment-links.jpg",
+   "target": [
+    309,
+    242,
+    1022,
+    160
+   ]
+  },
+  {
+   "key": "c10h",
+   "chapter": 10,
+   "shot": "24-payment-links.jpg"
+  },
+  {
+   "key": "c11a",
+   "chapter": 11,
+   "shot": "03-phone-numbers.jpg",
+   "target": [
+    197,
+    239,
+    1223,
+    53
+   ]
+  },
+  {
+   "key": "c11b",
+   "chapter": 11,
+   "shot": "02-phone-regulatory-bundles.jpg",
+   "target": [
+    1216,
+    361,
+    91,
+    37
+   ]
+  },
+  {
+   "key": "c11c",
+   "chapter": 11,
+   "shot": "04-email-services.jpg",
+   "target": [
+    398,
+    408,
+    429,
+    105
+   ]
+  },
+  {
+   "key": "c11d",
+   "chapter": 11,
+   "shot": "12-domains.jpg",
+   "target": [
+    707,
+    69,
+    117,
+    59
+   ]
+  },
+  {
+   "key": "c11e",
+   "chapter": 11,
+   "shot": "25-reporting.jpg",
+   "target": [
+    727,
+    42,
+    415,
+    28
+   ]
+  },
+  {
+   "key": "c11f",
+   "chapter": 11,
+   "shot": "25-reporting.jpg"
+  },
+  {
+   "key": "c11g",
+   "chapter": 11,
+   "note": {
+    "title": "Still Susan's to do",
+    "items": [
+     "DKIM and DMARC records",
+     "The podcast",
+     "The longevity offer"
+    ]
+   }
+  },
+  {
+   "key": "c11h",
+   "chapter": 11,
+   "shot": "04-email-services.jpg",
+   "target": [
+    398,
+    408,
+    429,
+    105
+   ]
+  },
+  {
+   "key": "c11i",
+   "chapter": 11,
+   "shot": "12-domains.jpg",
+   "target": [
+    838,
+    69,
+    162,
+    59
+   ]
+  },
+  {
+   "key": "c11j",
+   "chapter": 11,
+   "shot": "12-domains.jpg"
+  }
+ ]
+}

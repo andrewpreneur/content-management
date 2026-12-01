@@ -1,0 +1,223 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* Client walkthrough (style pack styles/client-walkthrough): long screen-by-screen team training from a kit of screenshots.
+   Built on the approved Med Spa EMR training page: screenshot in a card, camera eases to each target, cursor + ripple,
+   captions under the card. Adds chapters, a chapter card, a drawn highlight ring (kit screenshots have none), note cards,
+   key chips, a lower third and chapter dots. Palette per client (here: Susan Gladstein, cream / plum / pink, to confirm). */
+@font-face { font-family: 'Inter'; src: url('fonts/InterVariable-opsz-wght-latin.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Playfair'; src: url('fonts/PlayfairDisplay.ttf') format('truetype'); font-weight: 400 900; }
+@font-face { font-family: 'Playfair'; src: url('fonts/PlayfairDisplay-BoldItalic.ttf') format('truetype'); font-weight: 700; font-style: italic; }
+:root { --bg: #f8f5f0; --ink: #241c20; --ink2: #6b5d63; --plum: #8f3f64; --pink: #f6e3ea; --ring: #d6337e; }
+* { box-sizing: border-box; margin: 0; }
+html, body { overflow: hidden; background: var(--bg); font-family: 'Inter', system-ui, sans-serif; }
+.a { position: absolute; }
+#card { overflow: hidden; background: #fff; box-shadow: 0 30px 70px -24px rgba(60,20,40,.45), 0 0 0 1px rgba(143,63,100,.08); }
+#card img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.cap { left: 50%; transform: translateX(-50%); text-align: center; color: #fff; background: rgba(36,28,32,.86);
+  border-radius: 14px; padding: 10px 22px; font: 600 38px/1.3 'Inter'; width: max-content; }
+.pill { display: inline-block; background: var(--pink); color: var(--plum); font: 700 20px 'Inter'; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 7px 15px; }
+.ttl { color: var(--ink); font: 700 36px 'Playfair'; }
+.key { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 52px; padding: 0 14px; border-radius: 12px;
+  background: #fff; border: 2px solid #e7d7de; box-shadow: 0 4px 0 #e7d7de; color: var(--ink); font: 700 24px 'Inter'; }
+.full { left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.glow { position: absolute; border-radius: 50%; filter: blur(80px); }
+.note { left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(160deg,#fff 0%,#fbf2f5 100%); display: flex; flex-direction: column; justify-content: center; padding: 0 150px; }
+.note h3 { font: 700 54px 'Playfair'; color: var(--ink); margin-bottom: 46px; }
+.note .it { display: flex; align-items: center; gap: 26px; font: 600 40px 'Inter'; color: var(--ink); margin: 16px 0; }
+.note .ck { width: 54px; height: 54px; border-radius: 50%; border: 3px solid #e7c3d3; display: flex; align-items: center; justify-content: center; flex: none; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #e7d7de; }
+</style></head>
+<body>
+<div id="root" class="a" style="left:0;top:0;width:1920px;height:1080px"></div>
+<script src="data.js"></script>
+<script>
+// Contract: window.VIDEO, window.seek(t), window.CUES ([[lineKey, startSec]] for the mixer), window.STORYBOARD (QA).
+const FW = 1920, FH = 1080, NAT = { w: 1440, h: 900 };
+const CARD = { x: 320, y: 124, w: 1280, h: 800, r: 20 }, LABEL_Y = 56, CAP_BOTTOM = 62;
+const PACE = { intro: 4.2, chCard: 2.6, voLead: 0.25, gap: 0.35, minBeat: 2.4, clickAt: 0.95, travel: 0.7, pan: 0.85, outLead: 0.4, outTail: 2.4 };
+const K = window.KIT, L = window.LINES, M = K.meta;
+const R = document.getElementById('root'); document.body.style.cssText = `width:${FW}px;height:${FH}px`;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+function bez(x) { let lo = 0, hi = 1; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2, bx = 3 * (1 - m) ** 2 * m * .16 + 3 * (1 - m) * m * m * .3 + m ** 3; bx < x ? lo = m : hi = m; } const m = (lo + hi) / 2; return 3 * (1 - m) ** 2 * m + 3 * (1 - m) * m * m + m ** 3; }
+const E = (t, t0, d) => bez(cl((t - t0) / d));
+function el(p, cls, css, html = '') { const d = document.createElement('div'); d.className = 'a ' + cls; d.style.cssText = css; d.innerHTML = html; p.appendChild(d); return d; }
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+
+// ---- timeline from the voice's real lengths ----
+const base = CARD.w / NAT.w;
+const beats = K.beats.map((b) => ({ ...b, line: L[b.key] }));
+const chapters = K.chapters.map((c) => ({ ...c }));
+let t = PACE.intro;
+const CUES = [];
+for (const c of chapters) {
+  c.card0 = t; t += PACE.chCard; c.t0 = t;
+  for (const b of beats.filter((x) => x.chapter === c.n)) {
+    b.t0 = +t.toFixed(2); b.vo = b.t0 + PACE.voLead; b.click = b.t0 + PACE.clickAt;
+    b.t1 = +Math.max(b.vo + b.line.dur + PACE.gap, b.t0 + PACE.minBeat).toFixed(2); t = b.t1; CUES.push([b.key, b.vo]);
+  }
+  c.t1 = t;
+}
+const OUT0 = t, OUTVO = t + PACE.outLead; CUES.push(['outro', OUTVO]);
+const DUR = +(OUTVO + L.outro.dur + PACE.outTail).toFixed(2);
+window.VIDEO = { w: FW, h: FH, fps: 30, duration: DUR }; window.CUES = CUES;
+window.CHAPTERS = chapters.map((c) => ({ n: c.n, title: c.title, at: +c.card0.toFixed(2) }));     // YouTube chapters
+window.STORYBOARD = { safe: { top: 40, right: 96, bottom: 40, left: 96 }, minHold: 2, clear: false,
+  steps: beats.filter((b) => b.target).map((b) => ({ id: b.key, title: b.key, t0: b.t0, t1: b.t1, click: b.click, target: { x: b.target[0], y: b.target[1], w: b.target[2], h: b.target[3] } })) };
+
+// ---- camera: each beat has a resting state (wide, or eased toward its target); the next beat on the same shot pans from it ----
+function rest(b) {
+  if (!b.target) { const sc = base; return { sc, tx: (CARD.w - NAT.w * sc) / 2, ty: (CARD.h - NAT.h * sc) / 2 }; }
+  const [x, y, w, h] = b.target;
+  const z = Math.max(1, Math.min(1.45, (CARD.w * 0.78) / (w * base), (CARD.h * 0.7) / (h * base))), sc = base * z;
+  const fx = x + w / 2, fy = y + h / 2;
+  return { sc, tx: cl(CARD.w / 2 - fx * sc, CARD.w - NAT.w * sc, 0), ty: cl(CARD.h / 2 - fy * sc, CARD.h - NAT.h * sc, 0) };
+}
+for (const [i, b] of beats.entries()) {
+  b.rest = b.shot ? rest(b) : null;
+  const p = beats[i - 1];
+  b.from = p && p.shot && p.shot === b.shot && p.chapter === b.chapter ? p.rest : (b.shot ? { ...rest({}), sc: base * 1.03, tx: (CARD.w - NAT.w * base * 1.03) / 2, ty: (CARD.h - NAT.h * base * 1.03) / 2 } : null);
+  b.fresh = !(p && p.shot === b.shot && p.chapter === b.chapter);        // a new picture: cross-fade in
+}
+const camAt = (b, t) => { const k = E(t, b.t0, PACE.pan); return { sc: lerp(b.from.sc, b.rest.sc, k), tx: lerp(b.from.tx, b.rest.tx, k), ty: lerp(b.from.ty, b.rest.ty, k) }; };
+const scr = (c, p) => [CARD.x + c.tx + p[0] * c.sc, CARD.y + c.ty + p[1] * c.sc];
+
+// ---- stage ----
+el(R, 'glow', 'left:-260px;top:-300px;width:900px;height:700px;background:rgba(246,227,234,.9)');
+el(R, 'glow', 'right:-300px;bottom:-320px;width:1000px;height:700px;background:rgba(246,227,234,.8)');
+const card = el(R, '', `left:${CARD.x}px;top:${CARD.y}px;width:${CARD.w}px;height:${CARD.h}px;border-radius:${CARD.r}px`); card.id = 'card'; card.dataset.qa = 'app';
+const imgs = {};
+for (const s of [...new Set(beats.filter((b) => b.shot).map((b) => b.shot))]) {
+  const im = document.createElement('img'); im.src = 'kit/shots/' + s; im.style.cssText = `width:${NAT.w}px;height:${NAT.h}px;opacity:0`; card.appendChild(im); imgs[s] = im;
+}
+const notes = {};
+for (const b of beats.filter((x) => x.note)) {
+  notes[b.key] = el(card, 'note', 'opacity:0', `<h3>${esc(b.note.title)}</h3>` + b.note.items.map((it) =>
+    `<div class="it"><span class="ck"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#8f3f64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>${esc(it)}</span></div>`).join(''));
+}
+const ring = el(R, '', 'left:0;top:0;width:0;height:0;border-radius:14px;border:4px solid var(--ring);box-shadow:0 0 0 6px rgba(255,255,255,.75),0 0 30px rgba(214,51,126,.35);opacity:0');
+const ripple = el(R, '', 'left:0;top:0;width:0;height:0;border-radius:50%;border:4px solid var(--ring);opacity:0');
+const cursor = el(R, '', 'left:0;top:0;width:44px;height:52px;opacity:0;filter:drop-shadow(0 4px 8px rgba(36,28,32,.35))',
+  `<svg width="44" height="52" viewBox="0 0 22 26"><path d="M1.5 1.5 L1.5 20 L6.4 15.6 L9.6 23.2 L13 21.7 L9.9 14.3 L16.4 14.3 Z" fill="#fff" stroke="#241c20" stroke-width="1.6" stroke-linejoin="round"/></svg>`);
+cursor.dataset.qa = 'cursor';
+const lt = el(R, '', `left:${CARD.x}px;top:${LABEL_Y}px;height:56px;display:flex;align-items:center;gap:16px;opacity:0`, '<span class="pill"></span><div class="ttl"></div>');
+const low = el(R, '', `left:${CARD.x}px;top:${LABEL_Y - 8}px;display:flex;align-items:center;gap:18px;opacity:0`,
+  `<div style="width:5px;height:58px;border-radius:3px;background:var(--plum)"></div><div><div style="font:700 34px 'Playfair';color:var(--ink)">${esc(M.lower[0])}</div><div style="font:500 20px 'Inter';color:var(--ink2);margin-top:2px">${esc(M.lower[1])}</div></div>`);
+const keys = el(R, '', `right:${FW - CARD.x - CARD.w}px;top:${LABEL_Y}px;display:flex;align-items:center;gap:10px;opacity:0`);
+const dots = el(R, '', `right:${FW - CARD.x - CARD.w}px;top:${LABEL_Y + 22}px;display:flex;gap:8px;opacity:0`, chapters.map(() => '<span class="dot"></span>').join(''));
+const cap = el(R, 'cap', `bottom:${CAP_BOTTOM}px;max-width:1240px;opacity:0`); cap.dataset.qa = 'caption';
+
+// captions: ≤ 42 characters, split at pauses, timed by the voice's word stamps
+function chunks(line) {
+  const out = []; let cur = [], len = 0;
+  for (const w of line.words) {
+    const add = (len ? 1 : 0) + w[0].length;
+    if (cur.length && len + add > 42) { out.push(cur); cur = []; len = 0; }
+    cur.push(w); len += (len ? 1 : 0) + w[0].length;
+    if (/[,.:;?!]$/.test(w[0]) && len > 18) { out.push(cur); cur = []; len = 0; }
+  }
+  if (cur.length) out.push(cur);
+  return out.map((ws) => ({ text: ws.map((w) => w[0]).join(' '), a: ws[0][1], b: ws[ws.length - 1][2] }));
+}
+const CAPS = CUES.flatMap(([k, at]) => chunks(L[k]).map((c) => ({ text: c.text, a: at + c.a, b: at + c.b + 0.2 })));
+for (let i = 0; i < CAPS.length - 1; i++) if (CAPS[i + 1].a - CAPS[i].b < 0.4) CAPS[i].b = CAPS[i + 1].a;
+
+// intro, chapter card, outro
+const title = M.title.replace(/, (.*)$/, ',<br><i style="color:var(--plum);font-style:italic">$1</i>');
+const intro = el(R, 'full', 'background:var(--bg)',
+  `<div class="glow" style="left:180px;top:120px;width:700px;height:500px;background:rgba(246,227,234,.95)"></div>
+   <div class="glow" style="right:160px;bottom:80px;width:760px;height:520px;background:rgba(246,227,234,.9)"></div>
+   <div style="position:relative;font:700 22px 'Inter';letter-spacing:.22em;text-transform:uppercase;color:var(--plum)">${esc(M.kicker)}</div>
+   <div style="position:relative;margin-top:30px;font:700 96px/1.1 'Playfair';color:var(--ink)">${title}</div>
+   <div style="position:relative;margin-top:40px;width:120px;height:4px;border-radius:2px;background:var(--plum)"></div>`);
+const chCard = el(R, 'full', 'background:var(--bg);opacity:0',
+  `<div class="glow" style="left:620px;top:260px;width:680px;height:520px;background:rgba(246,227,234,.95)"></div>
+   <div style="position:relative;font:700 22px 'Inter';letter-spacing:.22em;text-transform:uppercase;color:var(--plum)"></div>
+   <div style="position:relative;margin-top:6px;font:700 italic 150px/1.05 'Playfair';color:var(--plum)"></div>
+   <div style="position:relative;margin-top:14px;font:700 76px/1.1 'Playfair';color:var(--ink);max-width:1400px"></div>`);
+const outro = el(R, 'full', 'background:var(--bg);opacity:0',
+  `<div class="glow" style="left:560px;top:240px;width:800px;height:560px;background:rgba(246,227,234,.95)"></div>
+   <div style="position:relative;font:700 120px 'Playfair';color:var(--ink)">${esc(M.outro[0])}</div>
+   <div style="position:relative;margin-top:22px;font:500 38px 'Inter';color:var(--ink2)">${esc(M.outro[1])}</div>
+   <div style="position:relative;margin-top:44px;width:120px;height:4px;border-radius:2px;background:var(--plum)"></div>`);
+const kids = (e) => [...e.children].filter((k) => !k.classList.contains('glow'));
+const pad2 = (n) => String(n).padStart(2, '0');
+
+function render(t) {
+  // intro
+  const io = 1 - E(t, PACE.intro - 0.45, 0.45);
+  intro.style.opacity = io; intro.style.visibility = io < 0.01 ? 'hidden' : 'visible';
+  kids(intro).forEach((k, i) => { const e = E(t, 0.2 + i * 0.18, 0.8); k.style.opacity = e; k.style.transform = `translateY(${(1 - e) * 30}px)`; });
+  // chapter card
+  const ch = chapters.find((c) => t >= c.card0 - 0.4 && t < c.t0 + 0.3);
+  if (ch) {
+    const [a, b, c] = kids(chCard);
+    if (b.textContent !== pad2(ch.n)) { a.textContent = `Chapter ${ch.n} of ${chapters.length}`; b.textContent = pad2(ch.n); c.textContent = ch.title; }
+    const o = E(t, ch.card0 - 0.4, 0.4) * (1 - E(t, ch.t0 - 0.3, 0.45)); chCard.style.opacity = o; chCard.style.visibility = 'visible';
+    [a, b, c].forEach((k, i) => { const e = E(t, ch.card0 + i * 0.12, 0.7); k.style.opacity = e; k.style.transform = `translateY(${(1 - e) * 28}px)`; });
+  } else { chCard.style.opacity = 0; chCard.style.visibility = 'hidden'; }
+  // the screenshot (or note) of the current beat; the previous one fades out under it
+  const bi = beats.findIndex((b) => t >= b.t0 && t < b.t1), b = beats[bi], prev = beats[bi - 1];
+  for (const im of Object.values(imgs)) im.style.opacity = 0;
+  for (const n of Object.values(notes)) n.style.opacity = 0;
+  let cam = null;
+  if (b) {
+    const fin = b.fresh ? E(t, b.t0, 0.4) : 1;
+    if (b.fresh && prev && fin < 1 && prev.chapter === b.chapter) {
+      if (prev.shot) { const im = imgs[prev.shot]; im.style.opacity = 1; im.style.transform = `translate(${prev.rest.tx}px,${prev.rest.ty}px) scale(${prev.rest.sc})`; }
+      if (prev.note) notes[prev.key].style.opacity = 1;
+    }
+    if (b.shot) { cam = camAt(b, t); const im = imgs[b.shot]; im.style.opacity = fin; im.style.transform = `translate(${cam.tx}px,${cam.ty}px) scale(${cam.sc})`; im.parentNode.appendChild(im); }
+    if (b.note) {
+      const n = notes[b.key]; n.style.opacity = fin; card.appendChild(n);
+      const items = [...n.querySelectorAll('.it')], step = b.line.dur / (items.length + 0.4);
+      items.forEach((it, i) => { const e = E(t, b.vo + i * step, 0.5); it.style.opacity = 0.25 + 0.75 * e; it.querySelector('.ck').style.background = e > 0.5 ? 'var(--pink)' : 'transparent'; it.querySelector('svg').style.opacity = e; });
+    }
+  }
+  // ring, cursor, ripple
+  if (b && b.target && cam) {
+    const [x, y, w, h] = b.target, [sx, sy] = scr(cam, [x, y]), pad = 8;
+    const rk = E(t, b.click - 0.05, 0.35) * (1 - E(t, b.t1 - 0.35, 0.3));
+    ring.style.opacity = rk; ring.style.width = w * cam.sc + pad * 2 + 'px'; ring.style.height = h * cam.sc + pad * 2 + 'px';
+    ring.style.transform = `translate(${sx - pad}px,${sy - pad}px) scale(${lerp(1.06, 1, rk)})`;
+    const cp = [x + Math.min(w / 2, 60), y + h / 2], [px, py] = scr(cam, cp);
+    const pb = prev && prev.target && !b.fresh ? scr(cam, [prev.target[0] + Math.min(prev.target[2] / 2, 60), prev.target[1] + prev.target[3] / 2]) : [CARD.x + CARD.w * 0.62, CARD.y + CARD.h * 0.78];
+    const m = E(t, b.click - PACE.travel, PACE.travel - 0.05);
+    let cx = lerp(pb[0], px, m), cy = lerp(pb[1], py, m);
+    if (b.drag) { const [dx, dy] = scr(cam, b.drag), dm = E(t, b.click + 0.3, 1.0); cx = lerp(cx, dx, dm); cy = lerp(cy, dy, dm); }
+    const press = b.drag ? (t > b.click && t < b.click + 1.4 ? 1 : 0) : Math.exp(-(((t - b.click) / 0.07) ** 2));
+    cursor.style.opacity = E(t, b.t0, 0.25) * (1 - E(t, b.t1 - 0.3, 0.25));
+    cursor.style.transform = `translate(${cx - 3}px,${cy - 3}px) scale(${1 - 0.12 * press})`;
+    const rr0 = cl((t - b.click) / 0.55); ripple.style.opacity = t >= b.click && rr0 < 1 ? (1 - rr0) * 0.9 : 0;
+    const rr = 14 + rr0 * 46; ripple.style.width = ripple.style.height = rr * 2 + 'px'; ripple.style.transform = `translate(${px - rr}px,${py - rr}px)`;
+  } else { ring.style.opacity = 0; cursor.style.opacity = 0; ripple.style.opacity = 0; }
+  // label row: lower third on the very first beat, then "Chapter n of N · title"; chapter dots; key chips
+  const first = beats[0], inCh = b && t >= b.t0;
+  const lowK = E(t, first.t0 + 0.2, 0.5) * (1 - E(t, first.t1 - 0.4, 0.35));
+  low.style.opacity = lowK; low.style.transform = `translateY(${(1 - lowK) * 12}px)`;
+  if (inCh && b !== first) {
+    const c = chapters[b.chapter - 1], cb = beats.find((x) => x.chapter === c.n);
+    lt.children[0].textContent = `Chapter ${c.n} of ${chapters.length}`; lt.children[1].textContent = c.title;
+    const lk = E(t, (cb === first ? first.t1 - 0.2 : c.t0) + 0.1, 0.4) * (1 - E(t, c.t1 - 0.3, 0.3));
+    lt.style.opacity = lk; lt.style.transform = `translateY(${(1 - lk) * 12}px)`;
+  } else lt.style.opacity = 0;
+  const inBody = chapters.find((c) => t >= c.t0 && t < c.t1);
+  dots.style.opacity = inBody ? E(t, inBody.t0, 0.4) * (1 - E(t, inBody.t1 - 0.3, 0.3)) : 0;
+  if (inBody) [...dots.children].forEach((d, i) => { d.style.background = i + 1 < inBody.n ? '#d9b3c4' : i + 1 === inBody.n ? 'var(--plum)' : '#e7d7de'; d.style.width = i + 1 === inBody.n ? '26px' : '10px'; d.style.borderRadius = '5px'; });
+  if (b && b.keys) {
+    if (keys.dataset.k !== b.key) { keys.dataset.k = b.key; keys.innerHTML = b.keys.map((k) => `<span class="key">${esc(k)}</span>`).join('<span style="font:600 24px Inter;color:var(--ink2)">+</span>'); }
+    const kk = E(t, b.vo + b.line.dur * 0.45, 0.35) * (1 - E(t, b.t1 - 0.3, 0.3)); keys.style.opacity = kk; keys.style.transform = `translateY(${(1 - kk) * 10}px)`;
+    dots.style.opacity = Math.min(+dots.style.opacity, 1 - kk);
+  } else keys.style.opacity = 0;
+  // outro
+  const ok = E(t, OUT0 - 0.1, 0.5); outro.style.opacity = ok; outro.style.visibility = ok < 0.01 ? 'hidden' : 'visible';
+  kids(outro).forEach((k, i) => { const e = E(t, OUT0 + i * 0.12, 0.7); k.style.opacity = e; k.style.transform = `translateY(${(1 - e) * 24}px)`; });
+  // captions
+  const cc = CAPS.find((c) => t >= c.a - 0.05 && t < c.b);
+  if (cc && !(t >= OUT0 && false)) { if (cap.textContent !== cc.text) cap.textContent = cc.text; cap.style.opacity = 1; } else cap.style.opacity = 0;
+}
+window.seek = async (t) => { render(t); };
+window.render = render;
+render(0);
+</script>
+</body></html>
