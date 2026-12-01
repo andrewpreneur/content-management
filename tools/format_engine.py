@@ -19,8 +19,9 @@ Modes (format variety):
 Zoom: none | slow_in | slow_out | punch (alternating 1.0 / 1.18 at each cut) | punch_multi (1.0 → 1.12 → 1.24 steps)
 
   python3 tools/format_engine.py --job job.json --out OUT_DIR      (job: see make_job() / tools/one_to_fifty.py)
-AI clips (claymation, cartoon characters) are made elsewhere (Higgsfield / vidIQ / YSA) and dropped in as "anim_clips": [mp4...];
-when given they replace the drawn animation. Never a 100% AI version of a real person talking (docs/ai-video-rules.md).
+Animated cutaways (cartoon character, claymation / paper / miniature looks, animated explainer) are made WITH CODE by the agent
+using our skills (favstash cartoon-character + animated-explainer + film-styles, HyperFrames, GSAP; see SOP 18 step 6b), rendered
+to 9:16 MP4 and passed as job "anim_clips": [mp4...]; they replace the drawn gift-box animation. Never a 100% AI version of a real person talking (docs/ai-video-rules.md).
 """
 import argparse, json, math, subprocess, sys, urllib.request
 from pathlib import Path
@@ -259,6 +260,12 @@ class Engine:
             fr = main.next()
             blk = next((x for x in ins if x["dur"] and x["t"] <= t < x["t"] + x["dur"]), None)
             if mode == "story" and blk is None: blk = {"kind": "card", "t": t, "dur": 1, "card": "black", "phrase": ""}
+            if blk and blk["kind"] == "anim" and self.j.get("anim_clips"):
+                key = (id(blk), "anim")
+                if extra_key != key:
+                    if extra: extra.close()
+                    clips = self.j["anim_clips"]; c = clips[(v.get("seed", 0) + int(blk["t"])) % len(clips)]
+                    extra = Reader(c, 0, blk["dur"] + 0.2); extra.kind = "anim"; extra_key = key
             if blk and blk["kind"] in ("inset", "split", "clips", "broll"):
                 key = (id(blk), blk["kind"])
                 if extra_key != key:
@@ -279,6 +286,7 @@ class Engine:
                     ck = (id(blk), min(4, int(k / max(0.075, blk["dur"] * 0.125))))
                     if ck not in card_cache: card_cache[ck] = card_img(blk["card"], blk["phrase"] or "", self.st, k, blk["dur"])
                     pic = card_cache[ck]
+                elif blk["kind"] == "anim" and extra and getattr(extra, "kind", "") == "anim": pic = extra.next()
                 elif blk["kind"] == "anim": pic = gift_anim(k, blk["dur"], self.st, self.j.get("core_line") or self.ret["sentences"][0].get("key") or blk["phrase"])
                 elif blk["kind"] == "inset" and extra:
                     bg = cv2.GaussianBlur(cv2.resize(fr, (W // 4, H // 4)), (0, 0), 6); bg = (cv2.resize(bg, (W, H)) * 0.55).astype(np.uint8)

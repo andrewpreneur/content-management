@@ -12,6 +12,8 @@ Plus montage versions from montage_quote.py (brand text box) and carousels from 
   python3 tools/one_to_fifty.py --base base.json --out DIR [--upload "Edited/<video>/1-to-50"] [--limit 48] [--only id,id]
 base.json = format_engine job (video, transcript, retention, frame_map, style, broll, highlight, handle, core_line)
             + "hooks": [{pre, main, post}, ...] + "music": [{"id": "w0", "url"|"mixkit": ...}, ...]
+Supercomputers: run `--slice k/N` on N machines (same base.json + prep files), each writes variants_kofN.json; the coordinator
+merges them (tools/one_to_fifty.py --merge DIR/variants_*.json > variants.json) and reports data.variants once.
 Writes DIR/variants.json ({base, variants:[{id, file, driveId?, hookText, attrs}]}) in the shape the app's variantsImport takes.
 Each file is uploaded (tools/drive_upload.py, env DRIVE_UPLOAD_URL/SECRET) and deleted locally right after, so disk stays small.
 """
@@ -48,14 +50,30 @@ def music_spec(m, work):
     return {"mixkit": int(m["mixkit"])}
 
 
+def merge(paths):
+    out, seen = {"base": None, "variants": []}, set()
+    for p in paths:
+        d = json.loads(Path(p).read_text()); out["base"] = out["base"] or d.get("base")
+        for v in d["variants"]:
+            if v["id"] not in seen: seen.add(v["id"]); out["variants"].append(v)
+    return out
+
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--merge": print(json.dumps(merge(sys.argv[2:]), indent=1)); return
     ap = argparse.ArgumentParser(); ap.add_argument("--base", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--upload"); ap.add_argument("--limit", type=int, default=60); ap.add_argument("--only")
+    ap.add_argument("--slice", help="k/N: this machine renders versions k, k+N, k+2N ... (Supercomputers: one slice per machine)")
+    ap.add_argument("--list", action="store_true", help="print the version ids and exit (to plan the slices)")
     a = ap.parse_args(); base = json.loads(Path(a.base).read_text()); out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     work = out / "_work"; work.mkdir(exist_ok=True)
     vs = matrix(base["hooks"], base["music"])[: a.limit]
     if a.only: vs = [v for v in vs if v["id"] in a.only.split(",")]
-    done_path = out / "variants.json"
+    if a.slice:
+        k, n = (int(x) for x in a.slice.split("/")); vs = vs[k - 1::n]; done_path_name = f"variants_{k}of{n}.json"
+    else: done_path_name = "variants.json"
+    if a.list: print(json.dumps([v["id"] for v in vs])); return
+    done_path = out / done_path_name
     done = json.loads(done_path.read_text())["variants"] if done_path.exists() else []
     have = {d["id"] for d in done}
     import format_engine

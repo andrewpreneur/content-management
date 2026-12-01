@@ -22,6 +22,15 @@ PACKS = {
     'explainer.tar.gz': (['tools/explainer_render.mjs', 'tools/explainer_setup.sh', 'tools/explainer_measure.py', 'tools/explainer_qa.mjs', 'tools/explainer_data.py', 'tools/explainer_selftest.sh', 'tools/drive_upload.py', 'docs/sops/13-explainer-from-zip.md', 'docs/sops/14-video-projects.md', 'tools/remix.py', 'styles/README.md'],
                          [], b"Your Content System explainer kit. Follow docs/sops/13-explainer-from-zip.md. Needs node 18+, ffmpeg, python3 + numpy/scipy/pillow (bash tools/explainer_setup.sh installs Playwright + Chromium).\n"),
 }
+# 1 → 50 kit (Dec 1, SOP 18): one talking-head video → ~50 differently edited versions + montage + carousels, split across machines.
+O2F_FILES = ['tools/one_to_fifty.py', 'tools/one_to_fifty_setup.sh', 'tools/format_engine.py', 'tools/textlayer.py', 'tools/frame_map.py', 'tools/safezone.py',
+             'tools/retention_pass.py', 'tools/broll_scan.py', 'tools/flattery.py', 'tools/frame_picker.py', 'tools/ref_analyze.py', 'tools/montage_quote.py',
+             'tools/carousel_styles.py', 'tools/carousel_compare.py', 'tools/recipe_run.py', 'tools/transcribe.py', 'tools/drive_fetch.py', 'tools/drive_upload.py',
+             'docs/sops/18-one-to-fifty.md', 'docs/ai-video-rules.md', '.claude/skills/flattery/SKILL.md']
+O2F_DIRS = ['tools/fonts', 'styles/brands', 'docs/carousel-styles', 'vendor/motion-graphics/skills/sound-effects/sfx/kit',
+            'vendor/favstash-skills/skills/3-styles-characters/cartoon-character', 'vendor/favstash-skills/skills/3-styles-animated/animated-explainer',
+            'vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature', 'vendor/favstash-skills/skills/3-editing/edit-video']
+PACKS['onetofifty.tar.gz'] = (O2F_FILES, O2F_DIRS, b"Your Content System 1 -> 50 kit. bash tools/one_to_fifty_setup.sh, then follow docs/sops/18-one-to-fifty.md (Supercomputers: one --slice k/N per machine).\n")
 # Video skills kit (Nov 29): ghost-editor, claude-shorts, ffmpeg-skill, HyperFrames (+craft), catalog; setup.sh installs them + whisper/yt-dlp.
 PACKS['video-skills.tar.gz'] = ([], ['vendor/video-skills'], b"Video skills kit. Run: bash vendor/video-skills/setup.sh, then read vendor/video-skills/ROUTING.md.\n")
 # Style packs: one download each (styles/<id>/ -> style-<id>.tar.gz, unpacked as style/). Every video job links exactly one.

@@ -41,6 +41,25 @@ ElevenLabs Music and keeps it in the brand's `music_library`. Faith videos get w
 - AI clips (claymation, cartoon characters) come from Higgsfield / vidIQ / YSA and drop into the `anim` slot. Never a 100% AI
   version of a real person talking.
 
+## 6b. Animated cutaways (made with code, never outside AI video)
+Cartoon / claymation-style cutaways come from OUR skills, rendered free and fast: `vendor/favstash-skills/.../cartoon-character`
+(cut-out rig that talks, blinks, poses on the beat), `animated-explainer` (shapes + icons telling the line), `film-styles/13-3d-miniature`
+(clay / paper-popup / brick-toy looks), HyperFrames + GSAP (`video-components`, `gsap-video` skills). 9:16, ~3 s each, one per key
+line (e.g. "worship the gifter, not the gift"), never an AI likeness of the person. Render to MP4, list them as base.json
+`"anim_clips"`; the `anim` and `mix` formats cut to them.
+
+## 6c. Supercomputers (YSA): 2 hours → ~10 minutes
+- App: Trial reels → Reel versions → **1 → 50 (every format)** → `variants.make {recipe:"oneToFifty", machines:8}` → agent job
+  `shortform.variants` with `input.recipe = "oneToFifty"`, toolkit `onetofifty.tar.gz` (publish with `tools/publish_toolkit.py
+  onetofifty.tar.gz` after changing any tool), Drive access, brand_kit, music library, handle.
+- Machine 1 (prep, ~3 min): `bash tools/one_to_fifty_setup.sh`, steps 0–6b, write `base.json`, tar the prep folder (cut, transcript,
+  retention, frame map, B-roll clips, anim clips, music) and upload it with `&file=prep.tar.gz` → 24 h link.
+- Machines 1..N (render, ~1.5 min per version): download prep, `python3 tools/one_to_fifty.py --base base.json --out out --upload
+  "<folder>" --slice k/N`. 48 versions on 8 machines = 6 each ≈ 9 minutes.
+- Coordinator: `python3 tools/one_to_fifty.py --merge out/variants_*.json > variants.json`, carousels (6 styles × cream/tan/night
+  from flattery stills), report `data.variants`, `data.carousels`, `data.brand_kit`, `data.usage`. The app imports everything:
+  Approvals → Short form + Trial reels (tagged, Main pre-ranked), carousels → Carousels.
+
 ## 7. Check before import
 Look at a contact sheet of each format (cards readable, captions in her style, no text on face, end card). `render.json` /
 `variants.json` list any `problems` from `frame_map.check` — fix them first.
