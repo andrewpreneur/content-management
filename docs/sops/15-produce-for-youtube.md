@@ -78,6 +78,20 @@ phone. Fix and re-render before uploading. Say in `notes` what you checked.
 **Why this changed:** the first 6 uploads used frames grabbed from the video in a generic look and ignored the reference
 thumbnails Andrew picked. Never again: **no video frames, no AI image model, no layout you invented.**
 
+**The process (Andrew, Dec 1: "it wasn't pulling from our most recent thumbnails"). Do these 5 steps in order, every time:**
+1. **Family = his LATEST thumbnails ranked by how they performed.** `python3 tools/thumb_compose.py recent --work th` pulls
+   his long-form videos from the last 30/60/90 days (`posts`), ranks them by views per day since publish, downloads the
+   thumbnails to `th/recent/` and draws `th/recent_sheet.jpg`. Weight the top 3 most; each concept follows one of the top
+   performers (`ref = "yt:<videoId>"`). The older thumb_assets references are a fallback only.
+2. **Content first.** Read the video's intro (first ~40 s: `result.beats`, transcript, chapters). Write the ONE idea the
+   thumbnail must get across, in plain words, before any design (e.g. "you fail selling GHL because of you, not the software").
+3. **Tone.** Serious / funny / sad / shocked, from the video itself. Pick a real headshot whose expression matches the tone
+   (docs/thumbnail-hosts.json `pose`), even if the reference you follow shows a different expression.
+4. **Design.** 2-4 words, huge, readable at 320x180; one hero object that shows the idea; lit background, glow, rim light,
+   high contrast; the look and scale of that top performer.
+5. **Side-by-side check** against that top performer (step 3 below) and redo until it belongs to the family.
+Worked example: tools/thumb_examples/fail_vs_2026-12-01.py.
+
 `input.json thumbKit` = `references` (his proven thumbnails, with ids), `headshots` (real photos of him, transparent cutouts
 first), `logos` (approved only). Use exactly these.
 1. Write 3 concepts (`data.thumbConcepts`, each with `ref` = the reference id it follows, a different reference each).

@@ -69,6 +69,15 @@
   "cx": 500,
   "top": 22,
   "hh": 452,
-  "pose": "confident smile, arms crossed"
+  "pose": "calm, confident slight smile, arms crossed"
+ },
+ "af0270a3-8a53-4da0-a0ea-dad7e0975f2a": {
+  "short": "af0270a3",
+  "w": 742,
+  "h": 1400,
+  "cx": 435,
+  "top": 10,
+  "hh": 350,
+  "pose": "calm, serious, slight smirk, arms crossed (low-res: keep head under ~450px)"
  }
 }

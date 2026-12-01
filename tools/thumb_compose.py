@@ -3,6 +3,7 @@
 and never by an image model (Andrew, Nov 30).
 
   python3 tools/thumb_compose.py setup  --work W                      # fonts (Anton, Permanent Marker, Caveat, Montserrat)
+  python3 tools/thumb_compose.py recent --work W                      # STEP 1: his last 30/60/90 d thumbnails ranked by views/day
   python3 tools/thumb_compose.py kit    --work W --input input.json   # download thumbKit: references/, hs/ (cutouts), logos/
   python3 tools/thumb_compose.py render --work W concepts.py          # concepts.py calls add(...) per thumbnail → W/jpg/*.jpg
   python3 tools/thumb_compose.py rim    --work W 5db5ce5c ...          # rim-light the cutouts you use (every reference has one)
@@ -196,11 +197,39 @@ def sheet():
         for c in [c for c in C2 if c["video"] == v][:3]:
             x = 10 + (c["n"] - 1) * (W + 170)
             S.paste(Image.open(f"{D}/jpg/{c['key']}.jpg").resize((W, H)), (x, y + 40))
-            ref = (glob.glob(f"{D}/references/{c['ref'][:8]}.*") or [None])[0]
+            ref = _ref_file(c["ref"])
             if ref:
                 r = Image.open(ref).convert("RGB"); r.thumbnail((160, 90)); S.paste(r, (x + W + 6, y + 40))
             d.text((x, y + 46 + H), f"{c['n']}. {c['headline']}  |  follows: {c['refTitle'][:48]}", fill="black")
     S.save(f"{D}/contact_sheet.jpg", quality=85); print(f"{D}/contact_sheet.jpg")
+
+
+def recent(days=(30, 60, 90)):
+    """Reference family = Andrew's LATEST long-form thumbnails ranked by performance (Dec 1 lesson: "it wasn't pulling from
+    our most recent thumbnails"). Reads `posts` (youtube/long, views, published) for the brand, keeps the last max(days),
+    ranks by views per day since publish, downloads each thumbnail to W/recent/<videoId>.jpg, writes W/recent.json and
+    W/recent_sheet.jpg (ranked, with views, age, views/day and the 30/60/90 window). Weight the top 3 most. Concepts follow
+    one of them with ref = "yt:<videoId>" (compare finds W/recent/<videoId>.jpg)."""
+    from datetime import date
+    from PIL import Image, ImageDraw
+    brand = os.environ.get("THUMB_BRAND", "4cb9bb6e-5fea-430d-b1d2-daf5dbf811ca")
+    q = (f"select post_id,title,published,views from posts where brand_id='{brand}' and platform='youtube' and kind='long' "
+         f"and published ~ '^[0-9]{{4}}-' and published::date >= current_date - {max(days)} order by published desc")
+    req = urllib.request.Request(f"https://api.supabase.com/v1/projects/{os.environ.get('SUPABASE_PROJECT', 'rchfmtgkfnnyzpbmyxrm')}/database/query",
+                                 data=json.dumps({"query": q}).encode(), headers={"Authorization": "Bearer x", "Content-Type": "application/json"})
+    rows = json.load(urllib.request.urlopen(req)); os.makedirs(f"{D}/recent", exist_ok=True); today = date.today()
+    for r in rows:
+        age = max(1, (today - date.fromisoformat(r["published"])).days)
+        r.update(age=age, perDay=round((r["views"] or 0) / age, 1), window=next(d for d in sorted(days) if age <= d))
+        urllib.request.urlretrieve(f"https://i.ytimg.com/vi/{r['post_id']}/maxresdefault.jpg", f"{D}/recent/{r['post_id']}.jpg")
+    rows.sort(key=lambda r: -r["perDay"]); json.dump(rows, open(f"{D}/recent.json", "w"), indent=1)
+    W, H = 480, 270; n = len(rows); S = Image.new("RGB", (3 * W, ((n + 2) // 3) * (H + 18)), "white"); d = ImageDraw.Draw(S)
+    for i, r in enumerate(rows):
+        x, y = (i % 3) * W, (i // 3) * (H + 18)
+        S.paste(Image.open(f"{D}/recent/{r['post_id']}.jpg").convert("RGB").resize((W, H)), (x, y + 18))
+        d.text((x + 4, y + 3), f"#{i+1} {r['perDay']}/day · {r['views']} views · {r['age']}d (≤{r['window']}d) · yt:{r['post_id']}", fill="black")
+    S.save(f"{D}/recent_sheet.jpg", quality=85)
+    for i, r in enumerate(rows): print(f"#{i+1} {r['perDay']:>7}/day {r['views']:>6} views {r['age']:>3}d yt:{r['post_id']} {r['title'][:60]}")
 
 
 def rim(ids):
@@ -221,6 +250,12 @@ def rim(ids):
         out.putalpha(al); out.save(f"{D}/hs/{hid}.png"); print("rim-lit", hid, col)
 
 
+def _ref_file(rid):
+    # "yt:<videoId>" = one of his recent thumbnails (W/recent), otherwise a thumb_assets reference id (W/references)
+    f = glob.glob(f"{D}/recent/{rid[3:]}.jpg") if rid.startswith("yt:") else glob.glob(f"{D}/references/{rid[:8]}.*")
+    return (f or [None])[0]
+
+
 def _stats(im):
     from PIL import ImageStat
     s = ImageStat.Stat(im.convert("L").resize((320, 180))); hsv = ImageStat.Stat(im.convert("HSV").resize((320, 180)))
@@ -236,7 +271,7 @@ def compare():
     from PIL import Image, ImageDraw
     os.makedirs(f"{D}/compare", exist_ok=True)
     for c in json.load(open(f"{D}/concepts.json")):
-        ref = (glob.glob(f"{D}/references/{c['ref'][:8]}.*") or [None])[0]
+        ref = _ref_file(c["ref"])
         if not ref: print("NO REFERENCE FILE", c["key"]); continue
         R = Image.open(ref).convert("RGB").resize((1280, 720)); O = Image.open(f"{D}/jpg/{c['key']}.jpg").convert("RGB")
         S = Image.new("RGB", (1300, 600), "white"); d = ImageDraw.Draw(S)
@@ -274,4 +309,5 @@ if __name__ == "__main__":
     elif cmd == "report": report()
     elif cmd == "rim": rim([x for x in a[1:] if x != "--work" and x != D and not x.startswith("/")])
     elif cmd == "compare": compare()
+    elif cmd == "recent": recent()
     else: sys.exit(__doc__)
