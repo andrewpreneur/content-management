@@ -14,7 +14,7 @@ FILES = ['tools/recipe_run.py', 'tools/longform_layout.py', 'tools/montage_intro
          'docs/sops/12-longform-edits.md', 'docs/sops/14-video-projects.md', 'docs/sops/15-produce-for-youtube.md', 'docs/sops/16-engine-edit.md', 'docs/edit-style-lock.md', 'docs/brand-video/reference/instagram-basic.png', 'docs/templates.md',
          'docs/brand-video/reference/template-instagram-basic-ad.jpg', 'docs/brand-video/reference/template-podcast-montage.jpg', 'tools/house_captions.py', 'tools/style_check.py',
          'tools/fonts/InterDisplay-Bold.ttf', 'tools/thumb_compose.py', 'docs/thumbnail-hosts.json',
-         'docs/sops/02-multiplier-run.md', 'docs/brand.md', 'tools/reel.py', 'tools/variants.py', 'tools/brand_look.py', 'tools/prompts/text-pack.md', 'vendor/motion-graphics/skills/sound-effects/MUSIC.md', 'tools/reel_variants.py', 'tools/hmc_split.py', 'docs/sops/17-reel-variants.md']
+         'docs/sops/02-multiplier-run.md', 'docs/brand.md', 'tools/reel.py', 'tools/variants.py', 'tools/brand_look.py', 'tools/prompts/text-pack.md', 'vendor/motion-graphics/skills/sound-effects/MUSIC.md', 'tools/reel_variants.py', 'tools/hmc_split.py', 'docs/sops/17-reel-variants.md', 'tools/longform_review.py', 'docs/sops/09-longform-review.md']
 DIRS = ['tools/fonts', 'tools/thumb_examples', 'styles/saassuite/fonts', 'vendor/motion-graphics/skills/sound-effects/sfx/kit']
 
 PACKS = {

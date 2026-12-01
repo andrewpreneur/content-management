@@ -28,6 +28,9 @@ def ts(t):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('transcript'); ap.add_argument('out')
     ap.add_argument('--video'); ap.add_argument('--render', action='store_true'); ap.add_argument('--pause', type=float, default=1.2)
+    ap.add_argument('--protect-until', type=float, default=0, help='never cut before this second (an edited intro)')
+    ap.add_argument('--final', action='store_true', help='full-resolution master (no 720p scale; CRF 18, NVENC when available)')
+    ap.add_argument('--chapters', help='text file of "m:ss Title" lines: rewritten to the new times in OUT/chapters.txt')
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     d = json.loads(Path(a.transcript).read_text())
     words = [w for s in d['segments'] for w in s['words']]
@@ -76,6 +79,9 @@ def main():
         if gap > a.pause:
             issues.append(dict(kind='pause', s=p['e'], e=q['s'], text=f'{gap:.1f}s silence', note='tighten to 0.35 s'))
             cuts.append((p['e'] + 0.2, q['s'] - 0.15, 'pause'))
+    if a.protect_until:
+        cuts = [(max(cs, a.protect_until), ce, r) for cs, ce, r in cuts if ce > a.protect_until + 0.05]
+        issues = [i for i in issues if i['e'] > a.protect_until]
     issues.sort(key=lambda x: x['s']); cuts.sort()
     end = words[-1]['e'] + 0.3
     keep, t = [], 0.0
@@ -84,7 +90,23 @@ def main():
         t = max(t, e)
     keep.append([round(t, 2), round(end, 2)])
     removed = end - sum(b - a_ for a_, b in keep)
-    Path(out / 'cuts.json').write_text(json.dumps({'keep': keep, 'cuts': cuts}, indent=1))
+    def new_t(t):  # old time -> new time after the cuts
+        acc = 0.0
+        for a_, b in keep:
+            if t < a_: return round(acc, 2)
+            if t <= b: return round(acc + t - a_, 2)
+            acc += b - a_
+        return round(acc, 2)
+    Path(out / 'cuts.json').write_text(json.dumps({'keep': keep, 'cuts': cuts, 'protect_until': a.protect_until}, indent=1))
+    if a.chapters and Path(a.chapters).exists():
+        lines = []
+        for ln in Path(a.chapters).read_text().splitlines():
+            m = re.match(r'\s*(?:(\d+):)?(\d+):(\d\d)\s+(.*)', ln)
+            if not m: continue
+            h, mi, se, title = int(m.group(1) or 0), int(m.group(2)), int(m.group(3)), m.group(4)
+            t2 = new_t(h * 3600 + mi * 60 + se); hh, rem = divmod(int(t2), 3600); mm, ss = divmod(rem, 60)
+            lines.append((f'{hh}:{mm:02d}:{ss:02d}' if hh else f'{mm}:{ss:02d}') + ' ' + title)
+        Path(out / 'chapters.txt').write_text('\n'.join(lines) + '\n')
     Path(out / 'cuts.csv').write_text('in,out,reason\n' + '\n'.join(f'{s:.2f},{e:.2f},{r}' for s, e, r in cuts) + '\n')
     md = [f"# Long-form review — {Path(a.transcript).parent.name}", '',
           f"Length {ts(end)} → rough cut {ts(end - removed)} ({removed:.1f}s removed across {len(cuts)} cuts).", '',
@@ -98,9 +120,16 @@ def main():
         parts = ''.join(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={max(0, e - s - 0.03)}:d=0.03[a{i}];" for i, (s, e) in enumerate(keep))
         cat = ''.join(f'[v{i}][a{i}]' for i in range(len(keep))) + f'concat=n={len(keep)}:v=1:a=1[v][a]'
         Path(out / 'filter.txt').write_text(parts + cat)
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', a.video, '-filter_complex_script', str(out / 'filter.txt'), '-map', '[v]', '-map', '[a]',
-                        '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', str(out / 'roughcut.mp4')], check=True)
-        print('rough cut →', out / 'roughcut.mp4')
+        if a.final:   # full-resolution master: NVENC on a GPU machine, else x264
+            nv = 'h264_nvenc' in subprocess.run(['ffmpeg', '-hide_banner', '-encoders'], capture_output=True, text=True).stdout
+            venc = ['-c:v', 'h264_nvenc', '-preset', 'p5', '-cq', '19', '-b:v', '0'] if nv else ['-c:v', 'libx264', '-preset', 'medium', '-crf', '18']
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', a.video, '-filter_complex_script', str(out / 'filter.txt'), '-map', '[v]', '-map', '[a]',
+                            *venc, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(out / 'final.mp4')], check=True)
+            print('final →', out / 'final.mp4')
+        else:
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', a.video, '-filter_complex_script', str(out / 'filter.txt'), '-map', '[v]', '-map', '[a]',
+                            '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-c:a', 'aac', str(out / 'roughcut.mp4')], check=True)
+            print('rough cut →', out / 'roughcut.mp4')
 
 
 if __name__ == '__main__':

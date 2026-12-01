@@ -8,3 +8,9 @@
    - verbal habits ("like", "you know", "kind of") → counted, not cut
 3. Output: `review.md` (every issue with time + words), `cuts.csv` (in/out for Premiere/DaVinci), `roughcut.mp4`.
 4. A human watches the rough cut before anything ships. Whisper hides many "um"s, so counts are a floor.
+
+## Finished videos (Dec 1)
+- `--protect-until <s>` never cuts inside an edited intro (e.g. the Skool opening, 0:00–0:38.4 on Fail V+S).
+- `--final` renders the full-resolution master (`final.mp4`, NVENC on GPU machines, else x264 CRF 18) instead of the 720p rough cut.
+- `--chapters chapters.txt` rewrites "m:ss Title" lines to the new times (`OUT/chapters.txt`), so the YouTube description stays right.
+- A person approves `review.md` and the new master before it replaces anything on YouTube.
