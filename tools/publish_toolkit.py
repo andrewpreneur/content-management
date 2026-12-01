@@ -26,7 +26,7 @@ PACKS = {
 O2F_FILES = ['tools/one_to_fifty.py', 'tools/one_to_fifty_setup.sh', 'tools/one_to_fifty_prep.sh', 'tools/one_to_fifty_render.sh', 'tools/format_engine.py', 'tools/textlayer.py', 'tools/frame_map.py', 'tools/safezone.py',
              'tools/retention_pass.py', 'tools/broll_scan.py', 'tools/flattery.py', 'tools/frame_picker.py', 'tools/ref_analyze.py', 'tools/montage_quote.py',
              'tools/carousel_styles.py', 'tools/carousel_compare.py', 'tools/recipe_run.py', 'tools/transcribe.py', 'tools/drive_fetch.py', 'tools/drive_upload.py',
-             'docs/sops/18-one-to-fifty.md', 'docs/ai-video-rules.md', '.claude/skills/flattery/SKILL.md']
+             'docs/sops/18-one-to-fifty.md', 'docs/sops/19-make-clips.md', 'tools/clip_finder.py', 'vendor/instagram-agent-skill/skills/ig-reel/hookscore.py', 'tools/reel_variants.py', 'tools/house_captions.py', 'tools/style_check.py', 'tools/reel.py', 'docs/sops/14-video-projects.md', 'tools/project_push.py', 'docs/ai-video-rules.md', '.claude/skills/flattery/SKILL.md']
 O2F_DIRS = ['tools/fonts', 'styles/brands', 'docs/carousel-styles', 'vendor/motion-graphics/skills/sound-effects/sfx/kit',
             'vendor/favstash-skills/skills/3-styles-characters/cartoon-character', 'vendor/favstash-skills/skills/3-styles-animated/animated-explainer',
             'vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature', 'vendor/favstash-skills/skills/3-editing/edit-video']
