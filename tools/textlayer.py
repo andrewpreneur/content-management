@@ -93,7 +93,7 @@ class Layer:
         c, e = self.st["caption"], self.st.get("emphasis", self.st["caption"]); where = where or self.st.get("caption_y", "below_face")
         import re
         for i, wd in enumerate(words):
-            end = words[i + 1]["s"] if i + 1 < len(words) else wd["e"] + 0.4
+            end = min(words[i + 1]["s"], wd["e"] + 0.6) if i + 1 < len(words) else wd["e"] + 0.4
             if end - wd["s"] < min_dur: continue
             word = re.sub(r"[.,!?;:]+$", "", wd["w"].strip()); key = re.sub(r"[^a-z0-9']", "", word.lower())
             im, p = self.line(word, e if key in emph else c, int(self.w * 0.86))
