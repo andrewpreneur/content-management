@@ -1,0 +1,2998 @@
+{
+ "01_DaIq2aZTlln": {
+  "file": "01_DaIq2aZTlln.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 11.07,
+  "audio": true,
+  "pace": {
+   "cuts": 1,
+   "avg_shot_s": 5.54,
+   "visual_changes_per_10s": 4.52,
+   "cut_times": [
+    5.13
+   ]
+  },
+  "text": {
+   "on_screen_pct": 95.5,
+   "caption_h_pct": 2.86,
+   "headline_h_pct": 14.9,
+   "where": "middle",
+   "y_pct": 50.2,
+   "align": "center",
+   "words_per_card": 1.5,
+   "case": "title",
+   "colours": [
+    "#734E1F",
+    "#785822",
+    "#694A19"
+   ],
+   "boxed_pct": 5,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "no face (B-roll / graphics)",
+   "face_pct": 0,
+   "top_changes_per_s": 0.54,
+   "bottom_changes_per_s": 0.36
+  },
+  "colours": [
+   "#ECA91B",
+   "#090601",
+   "#392718",
+   "#986821",
+   "#E8DDAB"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 143.6,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 0,
+   "loudness_lufs": -14.7
+  }
+ },
+ "02_DeOuD_xMFYZ": {
+  "file": "02_DeOuD_xMFYZ.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.17,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 6.17,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.23,
+   "headline_h_pct": 4.9,
+   "where": "middle",
+   "y_pct": 34.1,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "title",
+   "colours": [
+    "#DDDCD7",
+    "#DEDDD8",
+    "#DEDED7"
+   ],
+   "boxed_pct": 4,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 42.1,
+   "face_h_pct": 2.2,
+   "face_pct": 100,
+   "zoom_range": 1.26,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#080804",
+   "#2C3113",
+   "#698E39",
+   "#9AAC79",
+   "#ECE5D9"
+  ],
+  "sound": {
+   "music": false,
+   "bpm": null,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -16.3
+  }
+ },
+ "03_Dfp71y-s_R-": {
+  "file": "03_Dfp71y-s_R-.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.54,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 7.54,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 86.7,
+   "caption_h_pct": 4.17,
+   "headline_h_pct": 11.88,
+   "where": "middle",
+   "y_pct": 32.4,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#E3E2BA",
+    "#D6D7D5",
+    "#E5E4E1"
+   ],
+   "boxed_pct": 3,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 40.7,
+   "face_h_pct": 5.3,
+   "face_pct": 53,
+   "zoom_range": 1.45,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#080808",
+   "#222222",
+   "#565351",
+   "#F0F0E8",
+   "#C4C470"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 103.4,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.8
+  }
+ },
+ "04_Dew85IgsLQg": {
+  "file": "04_Dew85IgsLQg.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 4.87,
+  "audio": true,
+  "pace": {
+   "cuts": 5,
+   "avg_shot_s": 0.81,
+   "visual_changes_per_10s": 16.43,
+   "cut_times": [
+    0.1,
+    2.47,
+    2.57,
+    4.6,
+    4.67
+   ]
+  },
+  "text": {
+   "on_screen_pct": 90.0,
+   "caption_h_pct": 3.33,
+   "headline_h_pct": 11.25,
+   "where": "top",
+   "y_pct": 29.3,
+   "align": "right",
+   "words_per_card": 1,
+   "case": "title",
+   "colours": [
+    "#50494B",
+    "#2E2E2E",
+    "#204861"
+   ],
+   "boxed_pct": 1,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a changing visual panel",
+   "face_y_pct": 19.1,
+   "face_h_pct": 4.4,
+   "face_pct": 100,
+   "zoom_range": 1.43,
+   "punch_ins": true,
+   "top_changes_per_s": 1.44,
+   "bottom_changes_per_s": 0.62
+  },
+  "colours": [
+   "#EAE8E9",
+   "#141617",
+   "#575E44",
+   "#798466",
+   "#B7BCB9"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 129.2,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 40,
+   "loudness_lufs": -14.2
+  }
+ },
+ "05_DfjpVDUM017": {
+  "file": "05_DfjpVDUM017.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.89,
+  "audio": true,
+  "pace": {
+   "cuts": 1,
+   "avg_shot_s": 3.44,
+   "visual_changes_per_10s": 10.16,
+   "cut_times": [
+    5.57
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.6,
+   "headline_h_pct": 6.56,
+   "where": "top",
+   "y_pct": 22.6,
+   "align": "left",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#272327",
+    "#909090",
+    "#F9FAEE"
+   ],
+   "boxed_pct": 9,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a visual panel",
+   "face_y_pct": 67.1,
+   "face_h_pct": 3.5,
+   "face_pct": 100,
+   "zoom_range": 1.79,
+   "punch_ins": true,
+   "top_changes_per_s": 0.73,
+   "bottom_changes_per_s": 0.73
+  },
+  "colours": [
+   "#F4F3F4",
+   "#170D17",
+   "#766245",
+   "#B7B789",
+   "#295D9F"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 136.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 0,
+   "loudness_lufs": -14.3
+  }
+ },
+ "06_DeC-xCeMrS6": {
+  "file": "06_DeC-xCeMrS6.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 28.19,
+  "audio": true,
+  "pace": {
+   "cuts": 17,
+   "avg_shot_s": 1.57,
+   "visual_changes_per_10s": 13.48,
+   "cut_times": [
+    1.87,
+    4.23,
+    6.0,
+    6.07,
+    7.97,
+    9.9,
+    10.03,
+    12.3,
+    14.0,
+    14.67,
+    14.73,
+    16.03,
+    18.0,
+    19.97,
+    22.03,
+    24.07,
+    28.03
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.86,
+   "headline_h_pct": 13.33,
+   "where": "top",
+   "y_pct": 19.4,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "title",
+   "colours": [
+    "#2E2E2E",
+    "#2D2D2D",
+    "#2E2D2E"
+   ],
+   "boxed_pct": 8,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 38.6,
+   "face_h_pct": 7.0,
+   "face_pct": 100,
+   "zoom_range": 2.42,
+   "punch_ins": true,
+   "top_changes_per_s": 0.78,
+   "bottom_changes_per_s": 0.64
+  },
+  "colours": [
+   "#E4E3E4",
+   "#433B38",
+   "#141213",
+   "#78706B",
+   "#B2B1B1"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 117.5,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 41,
+   "loudness_lufs": -14.0
+  }
+ },
+ "07_Ddtgn8cs3sZ": {
+  "file": "07_Ddtgn8cs3sZ.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 8.33,
+  "audio": true,
+  "pace": {
+   "cuts": 13,
+   "avg_shot_s": 0.59,
+   "visual_changes_per_10s": 24.01,
+   "cut_times": [
+    1.87,
+    1.93,
+    2.03,
+    2.23,
+    5.1,
+    6.93,
+    7.1,
+    7.27,
+    7.43,
+    7.6,
+    7.77,
+    7.93,
+    8.1
+   ]
+  },
+  "text": {
+   "on_screen_pct": 82.4,
+   "caption_h_pct": 4.22,
+   "headline_h_pct": 18.34,
+   "where": "top",
+   "y_pct": 23.8,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#524E45",
+    "#A3A2A3",
+    "#3C3D3E"
+   ],
+   "boxed_pct": 15,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 40.6,
+   "face_h_pct": 4.7,
+   "face_pct": 94,
+   "zoom_range": 2.73,
+   "punch_ins": true,
+   "top_changes_per_s": 0.84,
+   "bottom_changes_per_s": 0.84
+  },
+  "colours": [
+   "#DAD8DB",
+   "#EDEBEE",
+   "#392C2C",
+   "#AA8C84",
+   "#A91511"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 143.6,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 46,
+   "loudness_lufs": -14.2
+  }
+ },
+ "08_De9DKKssi7a": {
+  "file": "08_De9DKKssi7a.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 8.22,
+  "audio": true,
+  "pace": {
+   "cuts": 7,
+   "avg_shot_s": 1.03,
+   "visual_changes_per_10s": 18.25,
+   "cut_times": [
+    2.07,
+    5.23,
+    5.3,
+    5.4,
+    5.53,
+    5.6,
+    6.13
+   ]
+  },
+  "text": {
+   "on_screen_pct": 88.2,
+   "caption_h_pct": 2.4,
+   "headline_h_pct": 8.28,
+   "where": "top",
+   "y_pct": 31.4,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "title",
+   "colours": [
+    "#F5F6F9",
+    "#CED8B1",
+    "#D5DEC4"
+   ],
+   "boxed_pct": 29,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "no face (B-roll / graphics)",
+   "face_pct": 12,
+   "top_changes_per_s": 0.97,
+   "bottom_changes_per_s": 0.97
+  },
+  "colours": [
+   "#0D172B",
+   "#9CA960",
+   "#5E623A",
+   "#D3D5B3",
+   "#2E6AB6"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 152.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 57,
+   "loudness_lufs": -14.4
+  }
+ },
+ "09_DepQyLJsDZg": {
+  "file": "09_DepQyLJsDZg.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.94,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 6.94,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.6,
+   "headline_h_pct": 7.55,
+   "where": "middle",
+   "y_pct": 34.6,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "mixed",
+   "colours": [
+    "#D9D9D3",
+    "#DCDAD0",
+    "#C5C5C0"
+   ],
+   "boxed_pct": 3,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 39.1,
+   "face_h_pct": 2.9,
+   "face_pct": 100,
+   "zoom_range": 2.05,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0B0B05",
+   "#2F2F1D",
+   "#8AAF23",
+   "#DFDBCB",
+   "#6F6D64"
+  ],
+  "sound": {
+   "music": false,
+   "bpm": null,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.1
+  }
+ },
+ "10_DdO3WCKsH24": {
+  "file": "10_DdO3WCKsH24.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 5.92,
+  "audio": true,
+  "pace": {
+   "cuts": 7,
+   "avg_shot_s": 0.74,
+   "visual_changes_per_10s": 21.96,
+   "cut_times": [
+    2.43,
+    2.47,
+    2.5,
+    2.7,
+    3.8,
+    3.93,
+    4.47
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 1.67,
+   "headline_h_pct": 4.58,
+   "where": "middle",
+   "y_pct": 39.6,
+   "align": "left",
+   "words_per_card": 1,
+   "case": "upper",
+   "colours": [
+    "#464213",
+    "#D8C7AC",
+    "#CAD13A"
+   ],
+   "boxed_pct": 10,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a visual panel",
+   "face_y_pct": 65.1,
+   "face_h_pct": 9.3,
+   "face_pct": 100,
+   "zoom_range": 1.31,
+   "punch_ins": true,
+   "top_changes_per_s": 1.01,
+   "bottom_changes_per_s": 0.68
+  },
+  "colours": [
+   "#0C0B08",
+   "#343026",
+   "#635D4E",
+   "#AA9A78",
+   "#DDDACD"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 136.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 14,
+   "loudness_lufs": -14.1
+  }
+ },
+ "26_DgaG7PDI8bm": {
+  "file": "26_DgaG7PDI8bm.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.29,
+  "audio": true,
+  "pace": {
+   "cuts": 5,
+   "avg_shot_s": 1.05,
+   "visual_changes_per_10s": 12.72,
+   "cut_times": [
+    0.2,
+    5.73,
+    5.8,
+    5.9,
+    6.1
+   ]
+  },
+  "text": {
+   "on_screen_pct": 92.3,
+   "caption_h_pct": 2.29,
+   "headline_h_pct": 5.73,
+   "where": "top",
+   "y_pct": 19.2,
+   "align": "right",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#4B4244",
+    "#AA090C",
+    "#CCD7CA"
+   ],
+   "boxed_pct": 4,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a visual panel",
+   "face_y_pct": 69.7,
+   "face_h_pct": 3.7,
+   "face_pct": 100,
+   "zoom_range": 1.76,
+   "punch_ins": true,
+   "top_changes_per_s": 0.64,
+   "bottom_changes_per_s": 1.27
+  },
+  "colours": [
+   "#0D0D11",
+   "#667761",
+   "#E4E1E3",
+   "#433E34",
+   "#B5B390"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 99.4,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 20,
+   "loudness_lufs": -14.1
+  }
+ },
+ "27_Dfp8QYjs9eS": {
+  "file": "27_Dfp8QYjs9eS.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 8.31,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 8.31,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.5,
+   "headline_h_pct": 4.06,
+   "where": "middle",
+   "y_pct": 39.3,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#D1D2CD",
+    "#D7D8D3",
+    "#D2D2CD"
+   ],
+   "boxed_pct": 10,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 41.2,
+   "face_h_pct": 2.2,
+   "face_pct": 35,
+   "zoom_range": 2.41,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0B0B05",
+   "#2C2A1A",
+   "#85B122",
+   "#F0EFDB",
+   "#7C7779"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 103.4,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.5
+  }
+ },
+ "28_DdYnM7ZMhwB": {
+  "file": "28_DdYnM7ZMhwB.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 9.73,
+  "audio": false,
+  "pace": {
+   "cuts": 5,
+   "avg_shot_s": 1.62,
+   "visual_changes_per_10s": 11.31,
+   "cut_times": [
+    2.23,
+    2.27,
+    5.97,
+    6.0,
+    8.07
+   ]
+  },
+  "text": {
+   "on_screen_pct": 95.0,
+   "caption_h_pct": 3.18,
+   "headline_h_pct": 13.85,
+   "where": "middle",
+   "y_pct": 53.4,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "upper",
+   "colours": [
+    "#3F3F3F",
+    "#A7A6A6",
+    "#3A393A"
+   ],
+   "boxed_pct": 14,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face over a visual panel",
+   "face_y_pct": 27.0,
+   "face_h_pct": 17.0,
+   "face_pct": 100,
+   "zoom_range": 1.11,
+   "punch_ins": false,
+   "top_changes_per_s": 0.82,
+   "bottom_changes_per_s": 0.41
+  },
+  "colours": [
+   "#131318",
+   "#3D3937",
+   "#7C635B",
+   "#B0A8A4",
+   "#F3EEE9"
+  ],
+  "sound": {
+   "music": false
+  }
+ },
+ "29_Ddgax1nMt52": {
+  "file": "29_Ddgax1nMt52.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.98,
+  "audio": true,
+  "pace": {
+   "cuts": 8,
+   "avg_shot_s": 0.89,
+   "visual_changes_per_10s": 26.32,
+   "cut_times": [
+    0.17,
+    0.47,
+    0.57,
+    3.77,
+    4.5,
+    4.57,
+    4.67,
+    6.5
+   ]
+  },
+  "text": {
+   "on_screen_pct": 93.8,
+   "caption_h_pct": 4.06,
+   "headline_h_pct": 14.38,
+   "where": "caption band",
+   "y_pct": 76.5,
+   "align": "left",
+   "words_per_card": 1,
+   "case": "upper",
+   "colours": [
+    "#F0F0F2",
+    "#E2E3E4",
+    "#E2E3E5"
+   ],
+   "boxed_pct": 4,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a visual panel",
+   "face_y_pct": 61.5,
+   "face_h_pct": 7.6,
+   "face_pct": 100,
+   "zoom_range": 1.67,
+   "punch_ins": true,
+   "top_changes_per_s": 1.5,
+   "bottom_changes_per_s": 1.13
+  },
+  "colours": [
+   "#0A0F10",
+   "#3A3D3F",
+   "#A7886C",
+   "#E6E3DF",
+   "#4181A9"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 152.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 50,
+   "loudness_lufs": -14.1
+  }
+ },
+ "30_DgIwLLFsNNQ": {
+  "file": "30_DgIwLLFsNNQ.mp4",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0,
+  "seconds": 14.77,
+  "audio": false,
+  "pace": {
+   "cuts": 7,
+   "avg_shot_s": 1.85,
+   "visual_changes_per_10s": 12.86,
+   "cut_times": [
+    4.3,
+    6.47,
+    7.9,
+    8.6,
+    9.33,
+    10.13,
+    10.77
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 1.56,
+   "headline_h_pct": 4.9,
+   "where": "top",
+   "y_pct": 25.7,
+   "align": "center",
+   "words_per_card": 2,
+   "case": "title",
+   "colours": [
+    "#B6B4B7",
+    "#99989D",
+    "#666367"
+   ],
+   "boxed_pct": 30,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a changing visual panel",
+   "face_pct": 23,
+   "top_changes_per_s": 1.15,
+   "bottom_changes_per_s": 0.54
+  },
+  "colours": [
+   "#060604",
+   "#1E1D18",
+   "#E9E3DF",
+   "#5B5C4A",
+   "#A3A488"
+  ],
+  "sound": {
+   "music": false
+  }
+ },
+ "31_DdBhL7zMSSC": {
+  "file": "31_DdBhL7zMSSC.mp4",
+  "w": 1276,
+  "h": 718,
+  "fps": 30.0,
+  "seconds": 19.78,
+  "audio": true,
+  "pace": {
+   "cuts": 50,
+   "avg_shot_s": 0.39,
+   "visual_changes_per_10s": 42.97,
+   "cut_times": [
+    0.93,
+    1.27,
+    1.37,
+    1.43,
+    1.5,
+    1.57,
+    1.63,
+    1.7,
+    1.77,
+    1.83,
+    1.9,
+    1.97,
+    2.53,
+    2.7,
+    2.87,
+    6.3,
+    6.4,
+    6.5,
+    6.8,
+    6.83,
+    6.87,
+    7.13,
+    7.47,
+    7.63,
+    7.67,
+    10.87,
+    11.0,
+    11.73,
+    11.83,
+    12.3,
+    12.47,
+    12.53,
+    12.6,
+    13.2,
+    13.3,
+    14.03,
+    14.23,
+    14.43,
+    14.47,
+    14.5,
+    14.6,
+    16.3,
+    16.37,
+    16.5,
+    16.8,
+    17.27,
+    17.33,
+    17.43,
+    17.57,
+    17.63
+   ]
+  },
+  "text": {
+   "on_screen_pct": 45.0,
+   "caption_h_pct": 7.9,
+   "headline_h_pct": 26.48,
+   "where": "caption band",
+   "y_pct": 65.0,
+   "align": "right",
+   "words_per_card": 1.0,
+   "case": "upper",
+   "colours": [
+    "#D8D1D0",
+    "#235068",
+    "#DEE4E8"
+   ],
+   "boxed_pct": 0,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 34.1,
+   "face_h_pct": 20.8,
+   "face_pct": 65,
+   "zoom_range": 4.43,
+   "punch_ins": true,
+   "top_changes_per_s": 1.67,
+   "bottom_changes_per_s": 1.77
+  },
+  "colours": [
+   "#15171A",
+   "#2E414B",
+   "#E8E1E0",
+   "#A46951",
+   "#7799A7"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 184.6,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 34,
+   "loudness_lufs": -14.0
+  }
+ },
+ "32_DepRW8_MRsk": {
+  "file": "32_DepRW8_MRsk.mp4",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0,
+  "seconds": 6.63,
+  "audio": false,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 6.63,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.81,
+   "headline_h_pct": 7.97,
+   "where": "middle",
+   "y_pct": 37.7,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "mixed",
+   "colours": [
+    "#EAE9E6",
+    "#E8E8E6",
+    "#0F1306"
+   ],
+   "boxed_pct": 29,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 40.5,
+   "face_h_pct": 2.9,
+   "face_pct": 100,
+   "zoom_range": 2.2,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0A0A05",
+   "#2B2D1B",
+   "#86A820",
+   "#E0DCD1",
+   "#6C7179"
+  ],
+  "sound": {
+   "music": false
+  }
+ },
+ "33_DgYOc7CTeiK": {
+  "file": "33_DgYOc7CTeiK.mp4",
+  "w": 1280,
+  "h": 676,
+  "fps": 30.0,
+  "seconds": 5.27,
+  "audio": true,
+  "pace": {
+   "cuts": 2,
+   "avg_shot_s": 1.76,
+   "visual_changes_per_10s": 13.28,
+   "cut_times": [
+    1.6,
+    2.97
+   ]
+  },
+  "text": {
+   "on_screen_pct": 90.9,
+   "caption_h_pct": 4.91,
+   "headline_h_pct": 23.16,
+   "where": "caption band",
+   "y_pct": 74.6,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#373737",
+    "#3E3E3E",
+    "#979898"
+   ],
+   "boxed_pct": 0,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face over a visual panel",
+   "face_y_pct": 30.4,
+   "face_h_pct": 13.0,
+   "face_pct": 91,
+   "zoom_range": 2.58,
+   "punch_ins": true,
+   "top_changes_per_s": 0.95,
+   "bottom_changes_per_s": 1.14
+  },
+  "colours": [
+   "#452829",
+   "#1D0A09",
+   "#6A4B53",
+   "#A58B94",
+   "#E7E3E6"
+  ],
+  "sound": {
+   "music": false,
+   "bpm": null,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.1
+  }
+ },
+ "34_DfhXuKnseZU": {
+  "file": "34_DfhXuKnseZU.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.24,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 6.24,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 1.77,
+   "headline_h_pct": 5.31,
+   "where": "middle",
+   "y_pct": 32.6,
+   "align": "center",
+   "words_per_card": 1.5,
+   "case": "mixed",
+   "colours": [
+    "#E0DDD7",
+    "#E1DED9",
+    "#DFDDD6"
+   ],
+   "boxed_pct": 26,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 43.1,
+   "face_h_pct": 1.8,
+   "face_pct": 69,
+   "zoom_range": 1.83,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0B0907",
+   "#231F13",
+   "#D9D0CA",
+   "#6B6A39",
+   "#56CF1F"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 136.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.1
+  }
+ },
+ "35_DgGV39AsjpF": {
+  "file": "35_DgGV39AsjpF.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.2,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 7.2,
+   "visual_changes_per_10s": 1.39,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 93.3,
+   "caption_h_pct": 4.74,
+   "headline_h_pct": 14.27,
+   "where": "middle",
+   "y_pct": 32.7,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#D5D5D5",
+    "#DBDBDB",
+    "#EFEFEF"
+   ],
+   "boxed_pct": 36,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 39.4,
+   "face_h_pct": 5.8,
+   "face_pct": 53,
+   "zoom_range": 1.73,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.42
+  },
+  "colours": [
+   "#0B0B0B",
+   "#2C2B2B",
+   "#605A59",
+   "#A29C9E",
+   "#EFEEEE"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 215.3,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.5
+  }
+ },
+ "11_De9DgdfsGQL": {
+  "file": "11_De9DgdfsGQL.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 9.01,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 9.01,
+   "visual_changes_per_10s": 2.22,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.08,
+   "headline_h_pct": 3.96,
+   "where": "middle",
+   "y_pct": 49.9,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "mixed",
+   "colours": [
+    "#EFE8DE",
+    "#F0EAE4",
+    "#A2BCDC"
+   ],
+   "boxed_pct": 7,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 41.1,
+   "face_h_pct": 2.7,
+   "face_pct": 44,
+   "zoom_range": 1.82,
+   "punch_ins": true,
+   "top_changes_per_s": 0.33,
+   "bottom_changes_per_s": 0.22
+  },
+  "colours": [
+   "#1A1719",
+   "#4A4533",
+   "#948E5D",
+   "#D7CEB1",
+   "#1049BF"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 136.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.5
+  }
+ },
+ "12_Ddv6S5VsxrL": {
+  "file": "12_Ddv6S5VsxrL.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 5.85,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 5.85,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 1.72,
+   "headline_h_pct": 7.29,
+   "where": "middle",
+   "y_pct": 40.6,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#CB9A94",
+    "#685450",
+    "#C6A79E"
+   ],
+   "boxed_pct": 3,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 44.2,
+   "face_h_pct": 1.4,
+   "face_pct": 58,
+   "zoom_range": 1.68,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#070102",
+   "#E4DAD4",
+   "#261D20",
+   "#C6B7B1",
+   "#815951"
+  ],
+  "sound": {
+   "music": false,
+   "bpm": null,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -45.9
+  }
+ },
+ "13_DdGzvYQseOn": {
+  "file": "13_DdGzvYQseOn.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 9.56,
+  "audio": true,
+  "pace": {
+   "cuts": 4,
+   "avg_shot_s": 1.91,
+   "visual_changes_per_10s": 11.51,
+   "cut_times": [
+    3.07,
+    4.8,
+    6.23,
+    8.57
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 1.67,
+   "headline_h_pct": 5.94,
+   "where": "top",
+   "y_pct": 35.6,
+   "align": "right",
+   "words_per_card": 2.0,
+   "case": "title",
+   "colours": [
+    "#7F7F7F",
+    "#EBEFE6",
+    "#AFAFAF"
+   ],
+   "boxed_pct": 17,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face over a visual panel",
+   "face_y_pct": 17.1,
+   "face_h_pct": 3.7,
+   "face_pct": 74,
+   "zoom_range": 2.53,
+   "punch_ins": true,
+   "top_changes_per_s": 0.73,
+   "bottom_changes_per_s": 0.63
+  },
+  "colours": [
+   "#1E2016",
+   "#F8F6F5",
+   "#F29305",
+   "#9E9F8D",
+   "#156A98"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 129.2,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 0,
+   "loudness_lufs": -14.1
+  }
+ },
+ "14_DfWvqYMM7uA": {
+  "file": "14_DfWvqYMM7uA.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.89,
+  "audio": true,
+  "pace": {
+   "cuts": 4,
+   "avg_shot_s": 1.38,
+   "visual_changes_per_10s": 13.06,
+   "cut_times": [
+    4.77,
+    4.9,
+    5.03,
+    5.57
+   ]
+  },
+  "text": {
+   "on_screen_pct": 71.4,
+   "caption_h_pct": 5.42,
+   "headline_h_pct": 17.6,
+   "where": "middle",
+   "y_pct": 34.8,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#E9E1E0",
+    "#E8E3E3",
+    "#2E2E2E"
+   ],
+   "boxed_pct": 21,
+   "card_seconds": 0.75
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 41.5,
+   "face_h_pct": 6.2,
+   "face_pct": 36,
+   "zoom_range": 1.32,
+   "punch_ins": true,
+   "top_changes_per_s": 0.44,
+   "bottom_changes_per_s": 0.87
+  },
+  "colours": [
+   "#0D0103",
+   "#3C0D12",
+   "#FCFCFB",
+   "#7A3E3F",
+   "#B79B92"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 76.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 0,
+   "loudness_lufs": -16.6
+  }
+ },
+ "15_DdjDl5ksSfD": {
+  "file": "15_DdjDl5ksSfD.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 8.29,
+  "audio": true,
+  "pace": {
+   "cuts": 8,
+   "avg_shot_s": 0.92,
+   "visual_changes_per_10s": 12.06,
+   "cut_times": [
+    2.2,
+    5.03,
+    5.1,
+    5.2,
+    5.4,
+    7.23,
+    7.63,
+    7.93
+   ]
+  },
+  "text": {
+   "on_screen_pct": 76.5,
+   "caption_h_pct": 3.23,
+   "headline_h_pct": 11.72,
+   "where": "top",
+   "y_pct": 22.5,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "title",
+   "colours": [
+    "#2B2A2B",
+    "#9F9C9E",
+    "#AA0608"
+   ],
+   "boxed_pct": 9,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a changing visual panel",
+   "face_y_pct": 41.2,
+   "face_h_pct": 4.6,
+   "face_pct": 100,
+   "zoom_range": 1.06,
+   "punch_ins": false,
+   "top_changes_per_s": 0.36,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#DFDBE0",
+   "#B8B1B5",
+   "#4B4750",
+   "#1A1924",
+   "#B70A0D"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 129.2,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 50,
+   "loudness_lufs": -14.1
+  }
+ },
+ "16_Dd6Crg6sC80": {
+  "file": "16_Dd6Crg6sC80.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.64,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 7.64,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 1.35,
+   "headline_h_pct": 2.34,
+   "where": "middle",
+   "y_pct": 54.7,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#7A7C6C",
+    "#B2A2C4",
+    "#C0B6B9"
+   ],
+   "boxed_pct": 16,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a changing visual panel",
+   "face_y_pct": 36.5,
+   "face_h_pct": 3.8,
+   "face_pct": 100,
+   "zoom_range": 1.58,
+   "punch_ins": true,
+   "top_changes_per_s": 0.26,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0B0B03",
+   "#1D1E1A",
+   "#816E6B",
+   "#EAE6E5",
+   "#61DA21"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 95.7,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.1
+  }
+ },
+ "17_DfZivEts0Fz": {
+  "file": "17_DfZivEts0Fz.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 8.98,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 8.98,
+   "visual_changes_per_10s": 1.11,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 94.4,
+   "caption_h_pct": 6.25,
+   "headline_h_pct": 14.16,
+   "where": "middle",
+   "y_pct": 35.9,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#3D3B3B",
+    "#CECECE",
+    "#BFBFBF"
+   ],
+   "boxed_pct": 9,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 46.4,
+   "face_h_pct": 5.9,
+   "face_pct": 56,
+   "zoom_range": 1.94,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.22
+  },
+  "colours": [
+   "#FCFCFB",
+   "#C5C5B6",
+   "#26231E",
+   "#847969",
+   "#DAF412"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 99.4,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.2
+  }
+ },
+ "18_Dc8YWxAMwwT": {
+  "file": "18_Dc8YWxAMwwT.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.22,
+  "audio": true,
+  "pace": {
+   "cuts": 6,
+   "avg_shot_s": 0.89,
+   "visual_changes_per_10s": 11.25,
+   "cut_times": [
+    2.03,
+    2.07,
+    2.1,
+    4.07,
+    4.1,
+    4.13
+   ]
+  },
+  "text": {
+   "on_screen_pct": 84.6,
+   "caption_h_pct": 1.77,
+   "headline_h_pct": 3.07,
+   "where": "top",
+   "y_pct": 24.3,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "title",
+   "colours": [
+    "#2E2E2F",
+    "#9C9B9C",
+    "#343334"
+   ],
+   "boxed_pct": 8,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face under a changing visual panel",
+   "face_y_pct": 38.7,
+   "face_h_pct": 11.1,
+   "face_pct": 100,
+   "zoom_range": 1.11,
+   "punch_ins": false,
+   "top_changes_per_s": 0.96,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0F0B11",
+   "#2F293D",
+   "#524C6E",
+   "#F8F7F8",
+   "#B2899E"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 117.5,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 0,
+   "loudness_lufs": -14.2
+  }
+ },
+ "19_DfVYqBlMP99": {
+  "file": "19_DfVYqBlMP99.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.45,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 7.45,
+   "visual_changes_per_10s": 2.68,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.75,
+   "headline_h_pct": 5.42,
+   "where": "middle",
+   "y_pct": 40.5,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "mixed",
+   "colours": [
+    "#DBDDD8",
+    "#131509",
+    "#BAAAAC"
+   ],
+   "boxed_pct": 6,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 44.5,
+   "face_h_pct": 1.9,
+   "face_pct": 27,
+   "zoom_range": 1.29,
+   "punch_ins": true,
+   "top_changes_per_s": 0.27,
+   "bottom_changes_per_s": 0.13
+  },
+  "colours": [
+   "#090803",
+   "#312C17",
+   "#6D7823",
+   "#AEB171",
+   "#F4F3EA"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 129.2,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.6
+  }
+ },
+ "20_DdM5y4KMuq4": {
+  "file": "20_DdM5y4KMuq4.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.45,
+  "audio": true,
+  "pace": {
+   "cuts": 12,
+   "avg_shot_s": 0.57,
+   "visual_changes_per_10s": 21.48,
+   "cut_times": [
+    2.4,
+    2.43,
+    4.87,
+    4.9,
+    5.13,
+    5.4,
+    5.67,
+    5.97,
+    6.23,
+    6.5,
+    6.77,
+    7.03
+   ]
+  },
+  "text": {
+   "on_screen_pct": 86.7,
+   "caption_h_pct": 2.4,
+   "headline_h_pct": 3.54,
+   "where": "top",
+   "y_pct": 22.4,
+   "align": "center",
+   "words_per_card": 2.0,
+   "case": "mixed",
+   "colours": [
+    "#343434",
+    "#9E9FA0",
+    "#9FA0A0"
+   ],
+   "boxed_pct": 59,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 39.4,
+   "face_h_pct": 6.8,
+   "face_pct": 100,
+   "zoom_range": 1.12,
+   "punch_ins": false,
+   "top_changes_per_s": 0.54,
+   "bottom_changes_per_s": 0.54
+  },
+  "colours": [
+   "#79746A",
+   "#59553D",
+   "#353423",
+   "#AAA196",
+   "#F7F7F4"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 143.6,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 25,
+   "loudness_lufs": -14.2
+  }
+ },
+ "21_DeVNhW7MP1v": {
+  "file": "21_DeVNhW7MP1v.mp4",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30.0,
+  "seconds": 6.5,
+  "audio": false,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 6.5,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.12,
+   "headline_h_pct": 5.15,
+   "where": "top",
+   "y_pct": 40.7,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "mixed",
+   "colours": [
+    "#E5E4DF",
+    "#E6E5E1",
+    "#E7E6E1"
+   ],
+   "boxed_pct": 33,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 44.2,
+   "face_h_pct": 5.0,
+   "face_pct": 100,
+   "zoom_range": 3.38,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0E1003",
+   "#292721",
+   "#E7E0D6",
+   "#89B41F",
+   "#887D78"
+  ],
+  "sound": {
+   "music": false
+  }
+ },
+ "22_Dd055P_Mv1P": {
+  "file": "22_Dd055P_Mv1P.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 11.54,
+  "audio": true,
+  "pace": {
+   "cuts": 17,
+   "avg_shot_s": 0.64,
+   "visual_changes_per_10s": 21.66,
+   "cut_times": [
+    2.2,
+    4.67,
+    4.73,
+    6.8,
+    6.87,
+    7.13,
+    7.47,
+    7.8,
+    8.13,
+    8.47,
+    8.8,
+    9.13,
+    9.47,
+    10.13,
+    10.47,
+    10.8,
+    11.13
+   ]
+  },
+  "text": {
+   "on_screen_pct": 69.6,
+   "caption_h_pct": 3.65,
+   "headline_h_pct": 16.56,
+   "where": "top",
+   "y_pct": 20.2,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "mixed",
+   "colours": [
+    "#323131",
+    "#302F31",
+    "#314F60"
+   ],
+   "boxed_pct": 2,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 39.1,
+   "face_h_pct": 4.5,
+   "face_pct": 100,
+   "zoom_range": 1.38,
+   "punch_ins": true,
+   "top_changes_per_s": 0.78,
+   "bottom_changes_per_s": 0.61
+  },
+  "colours": [
+   "#EBEBEC",
+   "#C1C1C1",
+   "#71DCF7",
+   "#131214",
+   "#5A5B5D"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 123.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 47,
+   "loudness_lufs": -14.1
+  }
+ },
+ "23_De9CzbAsed1": {
+  "file": "23_De9CzbAsed1.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 10.63,
+  "audio": true,
+  "pace": {
+   "cuts": 8,
+   "avg_shot_s": 1.18,
+   "visual_changes_per_10s": 15.05,
+   "cut_times": [
+    2.43,
+    4.5,
+    7.67,
+    7.73,
+    7.83,
+    7.97,
+    8.03,
+    8.57
+   ]
+  },
+  "text": {
+   "on_screen_pct": 85.7,
+   "caption_h_pct": 2.29,
+   "headline_h_pct": 6.77,
+   "where": "top",
+   "y_pct": 26.8,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "title",
+   "colours": [
+    "#373637",
+    "#9D9B9A",
+    "#9D9B9B"
+   ],
+   "boxed_pct": 31,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "no face (B-roll / graphics)",
+   "face_pct": 24,
+   "top_changes_per_s": 0.75,
+   "bottom_changes_per_s": 0.75
+  },
+  "colours": [
+   "#0C1223",
+   "#263B5A",
+   "#A3AF6D",
+   "#676E40",
+   "#DCE0C0"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 152.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 38,
+   "loudness_lufs": -14.1
+  }
+ },
+ "24_DgVOTNLs27H": {
+  "file": "24_DgVOTNLs27H.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 9.1,
+  "audio": true,
+  "pace": {
+   "cuts": 4,
+   "avg_shot_s": 1.82,
+   "visual_changes_per_10s": 10.99,
+   "cut_times": [
+    0.03,
+    1.3,
+    5.0,
+    6.0
+   ]
+  },
+  "text": {
+   "on_screen_pct": 94.4,
+   "caption_h_pct": 5.83,
+   "headline_h_pct": 13.12,
+   "where": "middle",
+   "y_pct": 32.5,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#434243",
+    "#2E2E2E",
+    "#333333"
+   ],
+   "boxed_pct": 19,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 50.3,
+   "face_h_pct": 5.9,
+   "face_pct": 39,
+   "zoom_range": 2.82,
+   "punch_ins": true,
+   "top_changes_per_s": 0.66,
+   "bottom_changes_per_s": 0.55
+  },
+  "colours": [
+   "#F6F7F7",
+   "#9FB9CD",
+   "#4D5456",
+   "#548EB8",
+   "#1D2323"
+  ],
+  "sound": {
+   "music": false,
+   "bpm": null,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.5
+  }
+ },
+ "25_DdE8qAFM2SP": {
+  "file": "25_DdE8qAFM2SP.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 12.21,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 12.21,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.6,
+   "headline_h_pct": 3.44,
+   "where": "middle",
+   "y_pct": 46.6,
+   "align": "left",
+   "words_per_card": 2,
+   "case": "mixed",
+   "colours": [
+    "#3F3F3F",
+    "#CACACA",
+    "#959394"
+   ],
+   "boxed_pct": 24,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 42.8,
+   "face_h_pct": 11.8,
+   "face_pct": 100,
+   "zoom_range": 1.02,
+   "punch_ins": false,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#FEFEFE",
+   "#1F1E1D",
+   "#070605",
+   "#625347",
+   "#98A09F"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 99.4,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.1
+  }
+ },
+ "36_Dey_SnFsVzb": {
+  "file": "36_Dey_SnFsVzb.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 12.81,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 12.81,
+   "visual_changes_per_10s": 4.68,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 1.98,
+   "headline_h_pct": 8.85,
+   "where": "top",
+   "y_pct": 19.2,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "mixed",
+   "colours": [
+    "#9D9EA2",
+    "#9E9FA2",
+    "#9F9FA1"
+   ],
+   "boxed_pct": 29,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 39.6,
+   "face_h_pct": 3.7,
+   "face_pct": 62,
+   "zoom_range": 2.48,
+   "punch_ins": true,
+   "top_changes_per_s": 0.62,
+   "bottom_changes_per_s": 0.47
+  },
+  "colours": [
+   "#131309",
+   "#474446",
+   "#F3F3F0",
+   "#828894",
+   "#BA9030"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 80.7,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.0
+  }
+ },
+ "37_DfZikGIstW3": {
+  "file": "37_DfZikGIstW3.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 10.14,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 10.14,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.28,
+   "headline_h_pct": 4.69,
+   "where": "middle",
+   "y_pct": 38.5,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#E7E1DB",
+    "#E6E1DA",
+    "#E6E1D9"
+   ],
+   "boxed_pct": 9,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 43.9,
+   "face_h_pct": 2.4,
+   "face_pct": 48,
+   "zoom_range": 1.45,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#110B07",
+   "#45351C",
+   "#E7DEDD",
+   "#ABAB4D",
+   "#3AC620"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 99.4,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.2
+  }
+ },
+ "38_DegrY01MQdo": {
+  "file": "38_DegrY01MQdo.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 10.14,
+  "audio": true,
+  "pace": {
+   "cuts": 6,
+   "avg_shot_s": 1.45,
+   "visual_changes_per_10s": 16.77,
+   "cut_times": [
+    5.6,
+    6.07,
+    6.53,
+    7.0,
+    7.47,
+    8.4
+   ]
+  },
+  "text": {
+   "on_screen_pct": 66.7,
+   "caption_h_pct": 3.02,
+   "headline_h_pct": 15.0,
+   "where": "caption band",
+   "y_pct": 74.7,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "upper",
+   "colours": [
+    "#B7B7B7",
+    "#702E09",
+    "#257A77"
+   ],
+   "boxed_pct": 45,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "no face (B-roll / graphics)",
+   "face_pct": 0,
+   "top_changes_per_s": 1.18,
+   "bottom_changes_per_s": 1.08
+  },
+  "colours": [
+   "#FA9F02",
+   "#FDFEFC",
+   "#223132",
+   "#B3C494",
+   "#A05E20"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 129.2,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 67,
+   "loudness_lufs": -14.1
+  }
+ },
+ "39_DgGgmIxM09h": {
+  "file": "39_DgGgmIxM09h.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.8,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 7.8,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.44,
+   "headline_h_pct": 4.27,
+   "where": "middle",
+   "y_pct": 40.2,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#DBDBD2",
+    "#1E240E",
+    "#C7C0BF"
+   ],
+   "boxed_pct": 5,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 44.3,
+   "face_h_pct": 2.4,
+   "face_pct": 81,
+   "zoom_range": 1.85,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0D0E04",
+   "#2D2B1C",
+   "#6C7528",
+   "#B2C35B",
+   "#F1F1E5"
+  ],
+  "sound": {
+   "music": false,
+   "bpm": null,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.0
+  }
+ },
+ "40_Dfuv288MarW": {
+  "file": "40_Dfuv288MarW.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 9.87,
+  "audio": true,
+  "pace": {
+   "cuts": 1,
+   "avg_shot_s": 4.93,
+   "visual_changes_per_10s": 4.05,
+   "cut_times": [
+    2.3
+   ]
+  },
+  "text": {
+   "on_screen_pct": 95.0,
+   "caption_h_pct": 3.33,
+   "headline_h_pct": 12.08,
+   "where": "top",
+   "y_pct": 27.6,
+   "align": "center",
+   "words_per_card": 2.0,
+   "case": "lower",
+   "colours": [
+    "#353535",
+    "#9A9996",
+    "#2E2E2E"
+   ],
+   "boxed_pct": 16,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 40.6,
+   "face_h_pct": 5.2,
+   "face_pct": 45,
+   "zoom_range": 1.23,
+   "punch_ins": false,
+   "top_changes_per_s": 0.2,
+   "bottom_changes_per_s": 0.1
+  },
+  "colours": [
+   "#090A09",
+   "#2F2F30",
+   "#5C5C5A",
+   "#F9F9F6",
+   "#C1C17D"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 92.3,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 100,
+   "loudness_lufs": -14.1
+  }
+ },
+ "41_DepRsVls9Al": {
+  "file": "41_DepRsVls9Al.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 8.54,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 8.54,
+   "visual_changes_per_10s": 1.17,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.92,
+   "headline_h_pct": 7.5,
+   "where": "caption band",
+   "y_pct": 66.1,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "mixed",
+   "colours": [
+    "#D3D3D3",
+    "#D6D4D8",
+    "#CFD1CE"
+   ],
+   "boxed_pct": 20,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 40.9,
+   "face_h_pct": 3.2,
+   "face_pct": 100,
+   "zoom_range": 2.6,
+   "punch_ins": true,
+   "top_changes_per_s": 0.23,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#0B0B02",
+   "#1F1D18",
+   "#545631",
+   "#9CAB40",
+   "#F2EDE7"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 95.7,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.3
+  }
+ },
+ "42_DeewUwcsRZF": {
+  "file": "42_DeewUwcsRZF.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.17,
+  "audio": true,
+  "pace": {
+   "cuts": 3,
+   "avg_shot_s": 1.79,
+   "visual_changes_per_10s": 18.13,
+   "cut_times": [
+    1.3,
+    2.07,
+    5.37
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.7,
+   "headline_h_pct": 15.84,
+   "where": "caption band",
+   "y_pct": 57.2,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "upper",
+   "colours": [
+    "#EBECEE",
+    "#9DABA6",
+    "#DBE29A"
+   ],
+   "boxed_pct": 0,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 41.4,
+   "face_h_pct": 12.4,
+   "face_pct": 100,
+   "zoom_range": 2.26,
+   "punch_ins": true,
+   "top_changes_per_s": 0.84,
+   "bottom_changes_per_s": 1.39
+  },
+  "colours": [
+   "#100F0B",
+   "#313231",
+   "#62605D",
+   "#A1A698",
+   "#D9D9D0"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 89.1,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 33,
+   "loudness_lufs": -14.4
+  }
+ },
+ "43_DgHvPmXsFCw": {
+  "file": "43_DgHvPmXsFCw.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.2,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 7.2,
+   "visual_changes_per_10s": 1.39,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 93.3,
+   "caption_h_pct": 4.48,
+   "headline_h_pct": 13.75,
+   "where": "middle",
+   "y_pct": 32.6,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#F6F5F5",
+    "#D6D6D6",
+    "#C0C0C0"
+   ],
+   "boxed_pct": 37,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 39.3,
+   "face_h_pct": 5.7,
+   "face_pct": 53,
+   "zoom_range": 1.73,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.42
+  },
+  "colours": [
+   "#0B0B0B",
+   "#2D2B2B",
+   "#605A5A",
+   "#A29D9E",
+   "#F0EEEE"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 129.2,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.1
+  }
+ },
+ "44_DgVOQ2WMBng": {
+  "file": "44_DgVOQ2WMBng.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 10.38,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 10.38,
+   "visual_changes_per_10s": 0.0,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 2.4,
+   "headline_h_pct": 4.38,
+   "where": "top",
+   "y_pct": 41.5,
+   "align": "center",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#DDDCD9",
+    "#DBDAD8",
+    "#DCDBD6"
+   ],
+   "boxed_pct": 25,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 46.5,
+   "face_h_pct": 3.2,
+   "face_pct": 33,
+   "zoom_range": 2.56,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.0
+  },
+  "colours": [
+   "#060504",
+   "#DAD4D1",
+   "#40452D",
+   "#7B99B2",
+   "#7CB022"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 107.7,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -16.4
+  }
+ },
+ "45_DgZvxftIGY5": {
+  "file": "45_DgZvxftIGY5.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 38.38,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 38.38,
+   "visual_changes_per_10s": 0.26,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.23,
+   "headline_h_pct": 6.35,
+   "where": "middle",
+   "y_pct": 46.3,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#CDCDCD",
+    "#CDCECA",
+    "#CCCDCB"
+   ],
+   "boxed_pct": 4,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 48.0,
+   "face_h_pct": 7.4,
+   "face_pct": 44,
+   "zoom_range": 2.33,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.08
+  },
+  "colours": [
+   "#040402",
+   "#322F23",
+   "#918A8A",
+   "#D1CACB",
+   "#AC9027"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 143.6,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.8
+  }
+ },
+ "46_DgHvchnMRaV": {
+  "file": "46_DgHvchnMRaV.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.2,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 7.2,
+   "visual_changes_per_10s": 2.78,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 93.3,
+   "caption_h_pct": 4.48,
+   "headline_h_pct": 14.27,
+   "where": "middle",
+   "y_pct": 32.7,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#F0EEEF",
+    "#F6F4F5",
+    "#C4C1C3"
+   ],
+   "boxed_pct": 34,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 39.4,
+   "face_h_pct": 5.8,
+   "face_pct": 53,
+   "zoom_range": 1.77,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.42
+  },
+  "colours": [
+   "#060406",
+   "#1B1618",
+   "#524A4B",
+   "#A2999C",
+   "#EFECED"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 143.6,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -14.2
+  }
+ },
+ "47_DfhXdmNMCXd": {
+  "file": "47_DfhXdmNMCXd.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.01,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 6.01,
+   "visual_changes_per_10s": 3.33,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 91.7,
+   "caption_h_pct": 4.38,
+   "headline_h_pct": 12.92,
+   "where": "top",
+   "y_pct": 24.2,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#161115",
+    "#161215",
+    "#272627"
+   ],
+   "boxed_pct": 0,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 46.3,
+   "face_h_pct": 4.2,
+   "face_pct": 50,
+   "zoom_range": 2.2,
+   "punch_ins": true,
+   "top_changes_per_s": 0.17,
+   "bottom_changes_per_s": 0.33
+  },
+  "colours": [
+   "#ECE9EE",
+   "#19171A",
+   "#C0B5B6",
+   "#736A68",
+   "#F32039"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 136.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.9
+  }
+ },
+ "48_DfhXY9ssm17": {
+  "file": "48_DfhXY9ssm17.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 6.01,
+  "audio": true,
+  "pace": {
+   "cuts": 0,
+   "avg_shot_s": 6.01,
+   "visual_changes_per_10s": 1.66,
+   "cut_times": []
+  },
+  "text": {
+   "on_screen_pct": 91.7,
+   "caption_h_pct": 4.06,
+   "headline_h_pct": 12.55,
+   "where": "top",
+   "y_pct": 24.0,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "lower",
+   "colours": [
+    "#1A181B",
+    "#121114",
+    "#4B4A4D"
+   ],
+   "boxed_pct": 0,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 46.5,
+   "face_h_pct": 4.2,
+   "face_pct": 50,
+   "zoom_range": 2.19,
+   "punch_ins": true,
+   "top_changes_per_s": 0.0,
+   "bottom_changes_per_s": 0.33
+  },
+  "colours": [
+   "#ECEAEE",
+   "#19171A",
+   "#C1BBB8",
+   "#746B69",
+   "#D9E117"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 136.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": null,
+   "loudness_lufs": -15.9
+  }
+ },
+ "49_Deewu5MsrdN": {
+  "file": "49_Deewu5MsrdN.mp4",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "seconds": 7.22,
+  "audio": true,
+  "pace": {
+   "cuts": 3,
+   "avg_shot_s": 1.8,
+   "visual_changes_per_10s": 18.01,
+   "cut_times": [
+    1.3,
+    2.07,
+    5.37
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 3.33,
+   "headline_h_pct": 14.74,
+   "where": "caption band",
+   "y_pct": 61.4,
+   "align": "center",
+   "words_per_card": 1,
+   "case": "upper",
+   "colours": [
+    "#E9E9EC",
+    "#EAF248",
+    "#9CABA7"
+   ],
+   "boxed_pct": 11,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face full frame",
+   "face_y_pct": 41.3,
+   "face_h_pct": 11.9,
+   "face_pct": 100,
+   "zoom_range": 2.15,
+   "punch_ins": true,
+   "top_changes_per_s": 0.83,
+   "bottom_changes_per_s": 1.39
+  },
+  "colours": [
+   "#0F0E0A",
+   "#2F2F2E",
+   "#5C5A58",
+   "#9A9D8E",
+   "#D3D3CB"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 143.6,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 67,
+   "loudness_lufs": -14.1
+  }
+ },
+ "50_DgZu4K9IGi3": {
+  "file": "50_DgZu4K9IGi3.mp4",
+  "w": 960,
+  "h": 720,
+  "fps": 30.0,
+  "seconds": 8.15,
+  "audio": true,
+  "pace": {
+   "cuts": 6,
+   "avg_shot_s": 1.16,
+   "visual_changes_per_10s": 19.63,
+   "cut_times": [
+    0.17,
+    0.23,
+    1.07,
+    1.13,
+    1.77,
+    5.03
+   ]
+  },
+  "text": {
+   "on_screen_pct": 100.0,
+   "caption_h_pct": 5.31,
+   "headline_h_pct": 13.21,
+   "where": "top",
+   "y_pct": 31.6,
+   "align": "right",
+   "words_per_card": 1.0,
+   "case": "lower",
+   "colours": [
+    "#ECECEC",
+    "#977222",
+    "#C5AB9F"
+   ],
+   "boxed_pct": 9,
+   "card_seconds": 0.5
+  },
+  "layout": {
+   "kind": "face over a visual panel",
+   "face_y_pct": 26.0,
+   "face_h_pct": 14.9,
+   "face_pct": 94,
+   "zoom_range": 1.64,
+   "punch_ins": true,
+   "top_changes_per_s": 1.35,
+   "bottom_changes_per_s": 0.74
+  },
+  "colours": [
+   "#0C0A07",
+   "#33271C",
+   "#F9F8F5",
+   "#705442",
+   "#D2AB60"
+  ],
+  "sound": {
+   "music": true,
+   "bpm": 152.0,
+   "sfx_per_min": 0.0,
+   "sfx_times": [],
+   "cuts_on_beat_pct": 50,
+   "loudness_lufs": -14.1
+  }
+ }
+}
