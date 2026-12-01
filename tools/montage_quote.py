@@ -14,8 +14,9 @@ job.json = {
 }
 Writes OUT_DIR/<name>__montage_q<k>_<m>.mp4 and variants.json ([{id, file, attrs:{format:"montage", hook:k, music:true,
 track:m, captions:false}, hookText}]) in the shape tools/reel_variants.py uses, so the platform imports them the same way.
-Burned-in text: sources are checked with OCR (RapidOCR, 6 frames). A clip WITH text is refused (Andrew, Dec 1: blur-removing
-text looks bad). Use raw clips; "allow_inpaint": true only for internal tests.
+Burned-in text: sources are checked with OCR (RapidOCR, 6 frames). Blur removal is never used (Andrew, Dec 1). Either use raw
+clips, or set "box": {"color": "#D8B48F", "ink": "#1C1816", "skew": -3} — the quote then sits on a solid, slightly slanted brand
+rectangle in the middle that is sized to cover every bit of old text (and stays inside the Reels safe zone, safezone.py).
 Music: Mixkit Stock Music Free License, downloaded at run time (never committed).
 """
 import argparse, json, subprocess, sys, urllib.request
@@ -68,6 +69,8 @@ def beat_info(path, start):
 
 
 ALLOW_INPAINT = False
+BOX = None          # job "box": {"color": "#D8B48F", "ink": "#1C1816", "skew": -3, "pad": 46, "font": "InterDisplay-Bold.ttf", "size": 58}
+TEXT_BOXES = []     # old burned-in text found in the sources (the box must cover it)
 
 
 def clean_picture(shots, shot_s, work):
@@ -79,7 +82,13 @@ def clean_picture(shots, shot_s, work):
         if src not in masks: masks[src] = text_mask(src)
         m = masks[src]
         if not m.any(): parts.append(raw); continue
-        if not ALLOW_INPAINT: sys.exit(f"{src} has burned-in text; use the raw clip (text removal by blur is not allowed)")
+        if BOX is not None:   # a solid brand box will sit on top: record where the old text is so the box covers it
+            ys, xs = np.nonzero(m); tb = (int(xs.min()), int(ys.min()), int(xs.max() - xs.min()), int(ys.max() - ys.min()))
+            mw, mh = BOX.get("max", [920, 380])
+            if tb[2] > mw or tb[3] > mh or abs(tb[1] + tb[3] / 2 - H * BOX.get("y", 0.5)) > mh / 2:
+                print(f"skip {src}: its old text {tb} is too big / not in the middle for one tidy box", file=sys.stderr); raw.unlink(); continue
+            TEXT_BOXES.append(tb); parts.append(raw); continue
+        if not ALLOW_INPAINT: sys.exit(f"{src} has burned-in text; use the raw clip, or a text box (job \"box\") that covers it (blur removal is not allowed)")
         cap = cv2.VideoCapture(str(raw)); tmp = work / f"tmp{k}.avi"
         wr = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"MJPG"), FPS, (W, H))
         while True:
@@ -97,6 +106,36 @@ def clean_picture(shots, shot_s, work):
     return pic
 
 
+def box_png(quote, out_png, box, cover):
+    """Slanted brand rectangle with the quote, centred; grows to cover every old text box (cover) and stays in the safe zone."""
+    from PIL import Image, ImageDraw, ImageFont
+    sys.path.insert(0, str(TOOLS)); import safezone
+    f = ImageFont.truetype(str(FONTS / box.get("font", "InterDisplay-Bold.ttf")), int(box.get("size", 58)))
+    pad = int(box.get("pad", 46)); lh = int(f.size * 1.22)
+    tw = max(ImageDraw.Draw(Image.new("L", (1, 1))).textlength(l, font=f) for l in quote); th = lh * len(quote)
+    bw, bh = int(tw + 2 * pad), int(th + 2 * pad); cx, cy = W // 2, int(H * box.get("y", 0.5))
+    x0, y0, x1, y1 = cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2
+    for (x, y, w, h) in cover:                     # cover the old text fully (+ margin)
+        x0, y0, x1, y1 = min(x0, x - 24), min(y0, y - 24), max(x1, x + w + 24), max(y1, y + h + 24)
+    sx, sy, sw, sh = safezone.safe_rect("reels", W, H)
+    x0, x1 = max(x0, sx), min(x1, sx + sw); y0, y1 = max(y0, sy), min(y1, sy + sh)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    col = tuple(int(box.get("color", "#D8B48F").lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    d.rectangle([x0, y0, x1, y1], fill=col + (255,))
+    ink = tuple(int(box.get("ink", "#1C1816").lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    ty = (y0 + y1) // 2 - th // 2
+    for i, l in enumerate(quote):
+        d.text(((x0 + x1) / 2 - d.textlength(l, font=f) / 2, ty + i * lh), l, font=f, fill=ink + (255,))
+    layer = layer.rotate(float(box.get("skew", -3)), resample=Image.BICUBIC, center=((x0 + x1) / 2, (y0 + y1) / 2))
+    layer.save(out_png); return out_png
+
+
+def overlay_box(pic, total, quote, music, mstart, out, png):
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(pic), "-loop", "1", "-i", str(png), "-ss", str(mstart), "-i", str(music),
+         "-filter_complex", f"[1:v]format=rgba,fade=t=in:st=0.15:d=0.25:alpha=1[b];[0:v][b]overlay=0:0:shortest=1,format=yuv420p[v];[2:a]atrim=0:{total:.3f},afade=t=in:d=0.3,afade=t=out:st={total - 1.2:.3f}:d=1.2,loudnorm=I=-14:TP=-1.5[a]",
+         "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
+
+
 def esc(t):
     return t.replace("'", "’").replace(":", "\\:").replace(",", "\\,")
 
@@ -112,9 +151,9 @@ def overlay(pic, total, quote, music, mstart, out, font, size, y):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--job", required=True); ap.add_argument("--out", required=True)
-    a = ap.parse_args(); job = json.loads(Path(a.job).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    a = ap.parse_args(); job = json.loads(Path(a.job).read_text()); out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     work = out / "_work"; work.mkdir(exist_ok=True)
-    global ALLOW_INPAINT; ALLOW_INPAINT = bool(job.get("allow_inpaint"))
+    global ALLOW_INPAINT, BOX; ALLOW_INPAINT = bool(job.get("allow_inpaint")); BOX = job.get("box")
     musics = {k: music_file(v, work) for k, v in job["music"].items()}
     first = next(iter(job["music"])); beat, _ = beat_info(musics[first], job["music"][first].get("start"))
     shot_s = beat * int(job.get("beats_per_shot", 3)); total = shot_s * len(job["shots"])
@@ -124,8 +163,12 @@ def main():
         for mk, mp in musics.items():
             _, ms = beat_info(mp, job["music"][mk].get("start"))
             vid = f"montage_q{q}_{mk}"; f = out / f"{name}__{vid}.mp4"
-            overlay(pic, total, lines, mp, ms, f, font, int(job.get("size", 50)), float(job.get("y", 0.47)))
-            variants.append({"id": vid, "file": f.name, "attrs": {"format": "montage", "captions": False, "hook": int(q), "music": True, "track": mk}, "hookText": " ".join(lines)})
+            if BOX is not None:
+                overlay_box(pic, total, lines, mp, ms, f, box_png(lines, work / f"box_{q}.png", BOX, TEXT_BOXES))
+            else:
+                overlay(pic, total, lines, mp, ms, f, font, int(job.get("size", 50)), float(job.get("y", 0.47)))
+            variants.append({"id": vid, "file": f.name, "attrs": {"format": "montage", "captions": False, "hook": int(q), "music": True, "track": mk,
+                             "textBox": BOX.get("color") if BOX else None}, "hookText": " ".join(lines)})
             print(f, flush=True)
     pic.unlink()
     (out / "variants.json").write_text(json.dumps({"base": name, "seconds": round(total, 2), "variants": variants}, indent=1))

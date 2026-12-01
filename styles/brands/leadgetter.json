@@ -1,0 +1,10 @@
+{"id": "mckinlee-talking-head", "name": "McKinlee talking head", "measured": "Dec 1 from her reels: yellow #F9F6AF (pixel median 249,246,175), Montserrat Light/Bold, Playfair Display Black Italic caps, soft drop shadow",
+ "caption":  {"font": "Montserrat-ExtraBold.ttf", "size": 72, "color": "#FFFFFF"},
+ "emphasis": {"font": "PlayfairDisplay-BlackItalic.ttf", "size": 86, "color": "#F9F6AF", "upper": true},
+ "shadow":   {"dx": 0, "dy": 3, "blur": 5, "alpha": 0.55, "color": "#000000"},
+ "headline": {"pre":  {"font": "Montserrat-Light.ttf", "size": 50, "color": "#FFFFFF", "shadow": false},
+              "main": {"font": "PlayfairDisplay-BlackItalic.ttf", "size": 92, "color": "#F9F6AF", "upper": true, "fit": 0.9},
+              "post": {"font": "Montserrat-Bold.ttf", "size": 52, "color": "#FFFFFF"}, "gap": 10, "y": "top"},
+ "caption_y": "below_face", "pop": true,
+ "textBox": {"color": "#D8B48F", "ink": "#1C1816", "skew": -3},
+ "cards": {"tan": {"bg": "#D8B48F", "ink": "#1C1816"}, "white": {"bg": "#F6F5F2", "ink": "#111111"}, "black": {"bg": "#0B0B0B", "ink": "#F9F6AF"}}}
