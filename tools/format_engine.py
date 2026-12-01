@@ -23,7 +23,7 @@ Animated cutaways (cartoon character, claymation / paper / miniature looks, anim
 using our skills (favstash cartoon-character + animated-explainer + film-styles, HyperFrames, GSAP; see SOP 18 step 6b), rendered
 to 9:16 MP4 and passed as job "anim_clips": [mp4...]; they replace the drawn gift-box animation. Never a 100% AI version of a real person talking (docs/ai-video-rules.md).
 """
-import argparse, json, math, subprocess, sys, urllib.request
+import argparse, json, math, re, subprocess, sys, urllib.request
 from pathlib import Path
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFilter
@@ -66,6 +66,44 @@ class Reader:
         except Exception: pass
 
 
+class TrackedReader:
+    """B-roll that FOLLOWS its subject: native frames, a w:h crop window centred on the tracked face/person every frame,
+    kept inside the text-free band, zoom capped (never the 200% blow-ups). Uses broll_scan's track."""
+    MAX_ZOOM = 1.35
+
+    def __init__(self, clip, s, e, w, h):
+        self.c, self.w, self.h, self.t, self.dt = clip, w, h, s, 1.0 / FPS
+        self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{s:.3f}", "-i", str(clip["path"]), "-t", f"{max(0.05, e - s):.3f}", "-an",
+                                   "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
+        self.last = np.zeros((h, w, 3), np.uint8); self.off = []
+
+    def at(self, t):
+        tr = self.c.get("track") or []
+        if not tr: return 0.5, (self.c["band"][0] + self.c["band"][1]) / 2
+        i = min(range(len(tr)), key=lambda k: abs(tr[k][0] - t)); return tr[i][1], tr[i][2]
+
+    def next(self):
+        b = self.p.stdout.read(1080 * 1920 * 3)
+        if len(b) == 1080 * 1920 * 3:
+            fr = np.frombuffer(b, np.uint8).reshape(1920, 1080, 3)
+            y0b, y1b = int(self.c["band"][0] * 1920), int(self.c["band"][1] * 1920)
+            bh = y1b - y0b; ar = self.w / self.h
+            ch = min(bh, int(1080 / ar)); cw = int(ch * ar)                     # biggest window of the slot's shape inside the band
+            if cw > 1080: cw = 1080; ch = int(cw / ar)
+            minw = int(self.w / self.MAX_ZOOM)                                   # never blow up more than MAX_ZOOM
+            if cw < minw: cw = minw; ch = int(cw / ar)
+            cx, cy = self.at(self.t)
+            x0 = int(min(max(cx * 1080 - cw / 2, 0), 1080 - cw)); y0 = int(min(max(cy * 1920 - ch / 2, y0b), max(y0b, y1b - ch)))
+            self.off.append(abs((x0 + cw / 2) / 1080 - cx) + abs((y0 + ch / 2) / 1920 - cy)); self.zoom = max(getattr(self, "zoom", 0), self.w / cw)
+            self.last = cv2.resize(np.ascontiguousarray(fr[y0:y0 + ch, x0:x0 + cw]), (self.w, self.h), interpolation=cv2.INTER_AREA if cw >= self.w else cv2.INTER_LINEAR)
+        self.t += self.dt
+        return self.last
+
+    def close(self):
+        try: self.p.stdout.close(); self.p.kill()
+        except Exception: pass
+
+
 def zoom_frame(fr, z, cx, cy):
     if z <= 1.001: return fr
     cw, ch = int(W / z), int(H / z)
@@ -73,23 +111,36 @@ def zoom_frame(fr, z, cx, cy):
     return cv2.resize(fr[y0:y0 + ch, x0:x0 + cw], (W, H), interpolation=cv2.INTER_LINEAR)
 
 
-def card_img(kind, phrase, st, t, dur):
+def card_img(kind, words, st, now):
+    """Full-screen brand card that SHOWS THE WORDS AS SHE SAYS THEM: every word appears on the frame it is spoken (word
+    timings from the transcript), lands with a small rise, the word being said is in the brand accent. words = [{w, s, e}]
+    on the output timeline for this card only; now = output time."""
     c = st.get("cards", {}).get(kind, {"bg": "#D8B48F", "ink": "#1C1816"})
-    im = Image.new("RGB", (W, H), rgb(c["bg"])); words = phrase.upper().split()
-    lines, cur = [], []
-    for w in words:                                   # wrap before a line passes ~12 characters
-        if cur and len(" ".join(cur + [w])) > 12: lines.append(" ".join(cur)); cur = []
-        cur.append(w)
-    if cur: lines.append(" ".join(cur))
-    spec = st["emphasis"]; sz = 150
-    while sz > 60 and max(ImageDraw.Draw(im).textlength(l, font=font(spec["font"], sz)) for l in lines) > W - 200: sz -= 6
-    shown = max(1, int(len(lines) * min(1, (t + 0.05) / max(0.3, dur * 0.5))) + 0)  # lines appear one by one in the first half
-    y = (H - len(lines) * int(sz * 1.15)) // 2
-    rim = im.convert("RGBA")
-    for i, l in enumerate(lines[:shown]):
-        tim, p = text_img(l, spec["font"], sz, c["ink"], "", 0)
-        rim.alpha_composite(tim, ((W - tim.width) // 2, y - p + i * int(sz * 1.15)))
-    return cv2.cvtColor(np.array(rim.convert("RGB")), cv2.COLOR_RGB2BGR)
+    acc = st.get("emphasis", {}).get("color", "#F9F6AF") if kind == "black" else c["ink"]
+    im = Image.new("RGBA", (W, H), rgb(c["bg"]) + (255,))
+    toks = [re.sub(r"[^\w'’?!.,-]", "", w["w"]).upper() for w in words]
+    lines, cur, idx = [], [], []
+    for k, tok in enumerate(toks):                       # wrap the WHOLE card's text once, so words never jump when the next one lands
+        if cur and len(" ".join(toks[i] for i in cur + [k])) > 13: lines.append(cur); cur = []
+        cur.append(k)
+    if cur: lines.append(cur)
+    spec = st["emphasis"]; sz = 132
+    probe = ImageDraw.Draw(im)
+    while sz > 60 and (max(probe.textlength(" ".join(toks[i] for i in ln), font=font(spec["font"], sz)) for ln in lines) > W - 180 or len(lines) * sz * 1.18 > H * 0.5): sz -= 6
+    f = font(spec["font"], sz); lh = int(sz * 1.18); y0 = (H - len(lines) * lh) // 2
+    for li, ln in enumerate(lines):
+        full = " ".join(toks[i] for i in ln); x = (W - probe.textlength(full, font=f)) / 2
+        for i in ln:
+            w = words[i]
+            if now < w["s"]: x += probe.textlength(toks[i] + " ", font=f); continue
+            k = min(1.0, (now - w["s"]) / 0.05); speaking = w["s"] <= now < w["e"] + 0.05
+            col = acc if speaking and kind != "black" else (rgb(spec.get("color", "#F9F6AF")) if kind == "black" else c["ink"])
+            col = rgb(col) if isinstance(col, str) else col
+            tim, p = text_img(toks[i], spec["font"], sz, "#%02x%02x%02x" % tuple(col), "", 0)
+            if k < 1: tim = tim.copy(); tim.putalpha(tim.getchannel("A").point(lambda v, k=k: int(v * k)))
+            im.alpha_composite(tim, (int(x - p), int(y0 + li * lh - p + (1 - ease(k)) * 14)))
+            x += probe.textlength(toks[i] + " ", font=f)
+    return cv2.cvtColor(np.array(im.convert("RGB")), cv2.COLOR_RGB2BGR)
 
 
 def gift_anim(t, dur, st, phrase):
@@ -181,8 +232,9 @@ class Engine:
         base = segs[-1][2]
         cuts += [c + base for c in self.ret["interrupts"]]
         cuts = sorted(c for c in cuts if 1.0 < c < total - 2.0)
+        if not self.broll and mode in ("inset", "split", "clips"): mode = "cards"
         cycle = {"th": ["zoom"], "cards": ["card", "zoom"], "inset": ["inset", "zoom"], "split": ["split", "zoom"], "clips": ["clips", "zoom"],
-                 "anim": ["anim", "card", "zoom", "card"], "mix": ["card", "inset", "zoom", "split", "clips", "anim", "card", "zoom"],
+                 "anim": ["anim", "card", "zoom", "card"], "mix": (["card", "inset", "zoom", "split", "clips", "anim", "card", "zoom"] if self.broll else ["card", "zoom", "anim", "card", "zoom"]),
                  "story": ["broll", "card"]}[mode]
         cards = ["tan", "white", "black"]; out = []
         sent = self.ret["sentences"]
@@ -195,7 +247,7 @@ class Engine:
             st, _ = self.src_time(segs, c + 0.3)
             phrase = next((x["key"] for x in sent if x["s"] <= st + 0.5 <= x["e"] + 0.3 and x.get("key")), None) or next((x["key"] for x in sent if x["s"] >= st and x.get("key")), "")
             out.append({"t": c, "dur": max(0, dur), "kind": kind, "card": cards[(k + seed) % 3], "phrase": phrase, "broll": (k + seed) % max(1, len(self.broll))})
-        if mode == "story": out.insert(0, {"t": 0.0, "dur": cuts[0] if cuts else total, "kind": "broll", "card": "tan", "phrase": "", "broll": seed % max(1, len(self.broll))})
+        # never open on B-roll: the first seconds are always her (the hook)
         return out
 
     def zoom_at(self, t, zoom, cuts, total):
@@ -259,7 +311,7 @@ class Engine:
                 main = Reader(self.j["video"], st_, seg[1]); cur_seg = seg
             fr = main.next()
             blk = next((x for x in ins if x["dur"] and x["t"] <= t < x["t"] + x["dur"]), None)
-            if mode == "story" and blk is None: blk = {"kind": "card", "t": t, "dur": 1, "card": "black", "phrase": ""}
+            if mode == "story" and blk is None and t < (cuts[0] if cuts else 3.0): blk = None
             if blk and blk["kind"] == "anim" and self.j.get("anim_clips"):
                 key = (id(blk), "anim")
                 if extra_key != key:
@@ -269,12 +321,16 @@ class Engine:
             if blk and blk["kind"] in ("inset", "split", "clips", "broll"):
                 key = (id(blk), blk["kind"])
                 if extra_key != key:
-                    if extra: extra.close()
+                    if extra:
+                        if getattr(extra, "blk", None) is not None: extra.blk["maxZoom"] = round(getattr(extra, "zoom", 1.0), 2)
+                        extra.close()
                     b = self.broll[blk["broll"] % len(self.broll)] if self.broll else None
                     if b:
                         bw, bh = {"inset": (920, 700), "split": (W, H // 2), "clips": (W, 820), "broll": (W, H)}[blk["kind"]]
-                        start = b.get("s", 0.5) + (blk["t"] * 0.37) % max(0.1, (b.get("e", 6) - b.get("s", 0.5) - blk["dur"]))
-                        extra = Reader(b["path"], start, start + blk["dur"] + 0.2, bw, bh, b.get("band")); extra.kind = blk["kind"]
+                        wins = [w_ for w_ in (b.get("windows") or [[b.get("s", 0.5), b.get("e", 6)]]) if w_[1] - w_[0] >= min(blk["dur"], 2.0)] or [[b.get("s", 0.5), b.get("e", 6)]]
+                        w_ = wins[int(blk["t"]) % len(wins)]; start = w_[0] + max(0.0, ((w_[1] - w_[0]) - blk["dur"]) / 2)
+                        extra = TrackedReader(b, start, start + blk["dur"] + 0.2, bw, bh) if b.get("track") else Reader(b["path"], start, start + blk["dur"] + 0.2, bw, bh, b.get("band"))
+                        extra.kind = blk["kind"]; extra.blk = blk
                     else: extra = None
                     extra_key = key
             z = self.zoom_at(t, zoom, cuts, total)
@@ -283,9 +339,8 @@ class Engine:
             if blk:
                 k = t - blk["t"]
                 if blk["kind"] == "card":
-                    ck = (id(blk), min(4, int(k / max(0.075, blk["dur"] * 0.125))))
-                    if ck not in card_cache: card_cache[ck] = card_img(blk["card"], blk["phrase"] or "", self.st, k, blk["dur"])
-                    pic = card_cache[ck]
+                    cw = blk.setdefault("_words", [w for w in words if blk["t"] - 0.05 <= w["s"] < blk["t"] + blk["dur"]])
+                    pic = card_img(blk["card"], cw, self.st, t) if cw else card_img(blk["card"], [{"w": blk["phrase"] or "", "s": blk["t"], "e": blk["t"] + blk["dur"]}], self.st, t)
                 elif blk["kind"] == "anim" and extra and getattr(extra, "kind", "") == "anim": pic = extra.next()
                 elif blk["kind"] == "anim": pic = gift_anim(k, blk["dur"], self.st, self.j.get("core_line") or self.ret["sentences"][0].get("key") or blk["phrase"])
                 elif blk["kind"] == "inset" and extra:
@@ -302,9 +357,8 @@ class Engine:
                     y0 = (H - e.shape[0]) // 2; bg[y0:y0 + e.shape[0]] = e; pic = bg
                 elif blk["kind"] == "broll" and extra:
                     pic = extra.next()
-            if mode == "story" and (not blk or blk["kind"] == "card") and blk and not blk.get("phrase"):
-                pic = card_img("black", "", self.st, 0, 1)
-            ov = L.frame(t)
+
+            ov = None if (blk and blk["kind"] in ("card", "anim")) else L.frame(t)
             if ov is not None:
                 bb = ov.getchannel("A").getbbox()
                 if bb:
@@ -313,12 +367,16 @@ class Engine:
             enc.stdin.write(np.ascontiguousarray(pic).tobytes())
         enc.stdin.close(); enc.wait()
         if main: main.close()
-        if extra: extra.close()
+        if extra:
+            if getattr(extra, "blk", None) is not None: extra.blk["maxZoom"] = round(getattr(extra, "zoom", 1.0), 2)
+            extra.close()
         probs = []
         try:
             import frame_map; probs = frame_map.check(fm, L.boxes())
         except Exception as ex: probs = [{"problem": f"check failed: {ex}"}]
-        return {"total": round(total, 2), "cta": cta or "follow for more", "inserts": [{k: x[k] for k in ("t", "dur", "kind", "card", "phrase")} for x in ins], "problems": probs[:5]}
+        return {"total": round(total, 2), "cta": cta or "follow for more", "inserts": [{**{k: x[k] for k in ("t", "dur", "kind", "card", "phrase")}, **({"maxZoom": x["maxZoom"]} if "maxZoom" in x else {})} for x in ins],
+                "cards": [{"t": x["t"], "dur": x["dur"], "words": [{"w": w["w"], "s": round(w["s"], 2)} for w in x.get("_words", [])]} for x in ins if x["kind"] == "card"],
+                "problems": probs[:5]}
 
     def audio(self, segs, total, ins, v, work, speech_end=None):
         out = work / f"a_{v['id']}.wav"; inputs, parts = [], []
@@ -340,7 +398,7 @@ class Engine:
             for k, x in enumerate(wh):
                 inputs += ["-i", str(WHOOSH)]; ms = max(0, int(x["t"] * 1000) - 120)
                 fc += f";[{idx}:a]volume=0.35,adelay={ms}|{ms}[w{k}]"; mix.append(f"[w{k}]"); idx += 1
-        fc += f";{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0,alimiter=limit=0.89,atrim=0:{total:.3f}[a]"
+        fc += f";{''.join(mix)}amix=inputs={len(mix)}:duration=longest:normalize=0,alimiter=limit=0.79:level=false,atrim=0:{total:.3f}[a]"
         run(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", fc, "-map", "[a]", "-ar", "48000", str(out)])
         return out
 

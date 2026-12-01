@@ -85,7 +85,7 @@ class Layer:
             if hk.get(k): lines.append(self.line(hk[k], hs[k], int(sw * hs[k].get("fit", 0.96))))
         gap = hs.get("gap", 6); total = sum(im.height - 2 * p for im, p in lines) + gap * (len(lines) - 1)
         y = self.place_y(total + 24, t0, t1, where or hs.get("y", "top")) + 12      # 12 px breathing room inside the safe zone
-        self._reserved.append((t0, t1, (sx, y - 20, sw, total + 40)))
+        self._reserved.append((t0, t1, (sx, y - 40, sw, total + 110)))   # wide berth: captions never crowd the headline
         for im, p in lines:
             x = (self.w - im.width) // 2; self.items.append((t0, t1, im, x, y - p, "fade")); y += im.height - 2 * p + gap
 

@@ -23,7 +23,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent; sys.path.insert(0, str(TOOLS))
 
 FORMATS = [("th", ["slow_in", "punch", "punch_multi"]), ("cards", ["punch"]), ("inset", ["slow_in"]), ("split", ["none"]),
-           ("clips", ["punch"]), ("anim", ["punch"]), ("mix", ["punch_multi"]), ("story", ["none"])]
+           ("clips", ["punch"]), ("anim", ["punch"]), ("mix", ["punch_multi"])]   # "story" (no talking head) only with real raw B-roll
 
 
 def matrix(hooks, music):
@@ -68,7 +68,9 @@ def main():
     ap.add_argument("--list", action="store_true", help="print the version ids and exit (to plan the slices)")
     a = ap.parse_args(); base = json.loads(Path(a.base).read_text()); out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     work = out / "_work"; work.mkdir(exist_ok=True)
-    vs = matrix(base["hooks"], base["music"])[: a.limit]
+    vs = matrix(base["hooks"], base["music"])
+    if not base.get("broll"): vs = [v for v in vs if v["mode"] not in ("inset", "split", "clips")]   # no clean B-roll → no B-roll formats
+    vs = vs[: a.limit]
     if a.only: vs = [v for v in vs if v["id"] in a.only.split(",")]
     if a.slice:
         k, n = (int(x) for x in a.slice.split("/")); vs = vs[k - 1::n]; done_path_name = f"variants_{k}of{n}.json"
@@ -86,7 +88,7 @@ def main():
         f = out / f"{base.get('base', 'reel')}__{v['id']}.mp4"
         info = eng.render(v2, f, work)
         row = {"id": v["id"], "file": f.name, "hookText": " / ".join(x for x in v["hook"].values() if x), "attrs": {**v["attrs"], "cta": info.get("cta")},
-               "inserts": [i["kind"] for i in info["inserts"] if i["dur"] or i["kind"] == "zoom"], "problems": info["problems"]}
+               "inserts": [i["kind"] for i in info["inserts"] if i["dur"] or i["kind"] == "zoom"], "problems": info["problems"], "info": info}
         if a.upload:
             r = subprocess.run([sys.executable, str(TOOLS / "drive_upload.py"), "put", a.upload, str(f)], capture_output=True, text=True)
             import re
