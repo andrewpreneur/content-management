@@ -317,8 +317,12 @@ def make_previews(items: list[dict], force: bool, render: bool) -> None:
                 # reference sheets are 8 x 2 tiles of 270 x 480: take the second frame of the hook
                 ff("-i", str(it["_tile"]), "-vf", "crop=270:480:270:0", "-frames:v", "1", "-q:v", "3", str(jp))
             elif it.get("_gif") and render:
-                ff("-i", str(it["_gif"]), "-ss", "1", "-vf", "scale=480:-2", "-frames:v", "1", "-q:v", "4", str(jp))
-                ff("-i", str(it["_gif"]), "-t", "6", "-vf", "scale=480:-2:flags=lanczos,fps=24", "-c:v", "libx264",
+                # these demos open on a terminal prompt: the still and loop come from the result (the later part)
+                dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                            str(it["_gif"])], capture_output=True, text=True).stdout.strip() or 0)
+                start = max(0.0, dur - 6.0)
+                ff("-ss", f"{max(0.0, dur * 0.8):.2f}", "-i", str(it["_gif"]), "-vf", "scale=480:-2", "-frames:v", "1", "-q:v", "4", str(jp))
+                ff("-ss", f"{start:.2f}", "-i", str(it["_gif"]), "-t", "6", "-vf", "scale=480:-2:flags=lanczos,fps=24", "-c:v", "libx264",
                    "-crf", "30", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart", str(mp))
             elif it.get("_mock") and render:
                 page = (f"<!doctype html><meta charset=utf-8><style>{MOCK_CSS}</style><div class=bg></div>"
