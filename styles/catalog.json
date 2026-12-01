@@ -1,0 +1,3950 @@
+{
+ "version": 1,
+ "groups": [
+  "Talking head",
+  "Captions",
+  "Transitions & effects",
+  "Film looks",
+  "Cards",
+  "Animated formats",
+  "Presenters",
+  "Carousels"
+ ],
+ "items": [
+  {
+   "id": "sf-herk-house-reel",
+   "num": 1,
+   "name": "Herk house reel",
+   "group": "Talking head",
+   "about": "Nate Herk's measured reel: hard cuts between split, full B-roll and punch-in, 1-3 word boxed ALL CAPS captions.",
+   "goodFor": "",
+   "source": "vendor/herk-edit-kit/docs/EDITING-PLAYBOOK.md + skills/short-form-edit/",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "skill short-form-edit (HyperFrames + GSAP) on a talking-head file; cut-silences/cut-mistakes first",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-herk-may-shorts-legacy",
+   "num": 2,
+   "name": "Herk May Shorts (legacy)",
+   "group": "Talking head",
+   "about": "Older Herk shorts: face-mode framing, scene overlays and karaoke captions.",
+   "goodFor": "",
+   "source": "vendor/herk-edit-kit/skills/short-form-video/",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "skill short-form-video (only for that scaffold)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-herk-left-glass-popout",
+   "num": 3,
+   "name": "Herk left glass popout",
+   "group": "Talking head",
+   "about": "Camera reframed with an animated frosted-glass panel sliding in on the left carrying card copy.",
+   "goodFor": "",
+   "source": "vendor/herk-edit-kit/style-templates/left-glass-popout/",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "copy the template, put the clip at assets/source.mp4, set crop/copy/timings, npx hyperframes render",
+   "tags": [],
+   "colors": [
+    "#000000",
+    "#FFFFFF",
+    "#7DD3FC"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-adaptive-glass",
+   "num": 4,
+   "name": "FavStash adaptive glass",
+   "group": "Talking head",
+   "about": "Real speaker with moving proof (screen recordings, sites) in glass panels matched to the footage; centred captions; sound that follows visible events.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/adaptive-glass/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "skill edit-video + style adaptive-glass",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-breakout-card",
+   "num": 5,
+   "name": "FavStash breakout card",
+   "group": "Talking head",
+   "about": "White grid page; speaker in a rounded card along the bottom with the head breaking out above it; dark pills/cards blur in and out; 1-2 word…",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/breakout-card/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + breakout-card; on Linux pass --matte (person matte from our object-separation skill)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-paper-grid",
+   "num": 6,
+   "name": "FavStash paper grid",
+   "group": "Talking head",
+   "about": "White paper pane with a quiet grid above the speaker; one clean animated UI artifact per spoken line (typing cards, counters, expanding lists…",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/paper-grid/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + paper-grid (Playwright captures optional)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-text-over-footage",
+   "num": 7,
+   "name": "FavStash text over footage",
+   "group": "Talking head",
+   "about": "One short readable line over matching B-roll; POV / relatable / setup-payoff reels; no talking head needed.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/text-over-footage/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + text-over-footage",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-video-use-default",
+   "num": 8,
+   "name": "video-use default",
+   "group": "Talking head",
+   "about": "Filler and dead air cut, 30 ms fades at every cut, 2-word UPPERCASE subtitles (Helvetica Bold, white, 2 px black outline, bottom safe zone)…",
+   "goodFor": "",
+   "source": "vendor/video-use/",
+   "license": "video-use (MIT)",
+   "runsOn": "YSA / code (ffmpeg)",
+   "how": "helpers/render.py with an EDL; transcript from our tools/transcribe.py instead of ElevenLabs",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-narrator-picture-in-picture-remotion",
+   "num": 9,
+   "name": "Narrator picture-in-picture (Remotion)",
+   "group": "Talking head",
+   "about": "Speaker in a corner bubble over full-screen content; also a SplitScreen component.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/components/NarratorPiP.tsx, SplitScreen.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion composition (npx remotion render); company license needed above 3 people",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-kinetic-hook",
+   "num": 10,
+   "name": "Kinetic hook",
+   "group": "Transitions & effects",
+   "about": "Two hook words slam in one at a time behind the speaker's head.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#1)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-gravity-drop",
+   "num": 11,
+   "name": "Gravity drop",
+   "group": "Transitions & effects",
+   "about": "Serif letters fall from above, bounce and settle behind the head.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#2)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-giant-captions",
+   "num": 12,
+   "name": "Giant captions",
+   "group": "Transitions & effects",
+   "about": "A spoken phrase as one huge word plus an italic accent word.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#3)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-prompt-bar",
+   "num": 13,
+   "name": "Prompt bar",
+   "group": "Transitions & effects",
+   "about": "A chat input types a short request and sends it.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#4)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-storyboard-deck",
+   "num": 14,
+   "name": "Storyboard deck",
+   "group": "Transitions & effects",
+   "about": "Frames of the creator's own take are dealt out like cards.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#5)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-file-drop",
+   "num": 15,
+   "name": "File drop",
+   "group": "Transitions & effects",
+   "about": "The creator's raw clip flies into a drop zone.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#6)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-timeline",
+   "num": 16,
+   "name": "Timeline",
+   "group": "Transitions & effects",
+   "about": "A video-editor timeline built from the creator's real footage and audio.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#7)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-grade-slider",
+   "num": 17,
+   "name": "Grade slider",
+   "group": "Transitions & effects",
+   "about": "A thin line sweeps across and leaves the finished grade behind it.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#8)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-eyedropper",
+   "num": 18,
+   "name": "Eyedropper",
+   "group": "Transitions & effects",
+   "about": "An eyedropper samples real colours from the frame into a palette.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#9)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-film-look",
+   "num": 19,
+   "name": "Film look",
+   "group": "Transitions & effects",
+   "about": "A wipe reveals a film grade, then letterbox bars close in.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#10)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-title-card",
+   "num": 20,
+   "name": "Title card",
+   "group": "Transitions & effects",
+   "about": "A full-frame title card cuts in over the camera.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#11)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-phone-frame",
+   "num": 21,
+   "name": "Phone frame",
+   "group": "Transitions & effects",
+   "about": "The camera comes back inside a phone and then fills the screen again.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#12)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-post-grid",
+   "num": 22,
+   "name": "Post grid",
+   "group": "Transitions & effects",
+   "about": "The creator's real posts pop up behind their head.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#13)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-real-feed",
+   "num": 23,
+   "name": "Real feed",
+   "group": "Transitions & effects",
+   "about": "A whip pan into a real clip from the creator's feed and back.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#14)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-video-card",
+   "num": 24,
+   "name": "Video card",
+   "group": "Transitions & effects",
+   "about": "A real landscape clip plays in a card with a serif label.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#15)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-comment-drop",
+   "num": 25,
+   "name": "Comment drop",
+   "group": "Transitions & effects",
+   "about": "The call to action shows the comment and the reply that follows.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#16)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-orbit",
+   "num": 26,
+   "name": "Orbit",
+   "group": "Transitions & effects",
+   "about": "The creator's real posts circle their head, passing behind and in front.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#17)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-frame-break",
+   "num": 27,
+   "name": "Frame break",
+   "group": "Transitions & effects",
+   "about": "The shot shrinks into a picture frame and the creator breaks out of it.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#18)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-ui-world",
+   "num": 28,
+   "name": "UI world",
+   "group": "Transitions & effects",
+   "about": "A chat app appears above the creator's head and types the request.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#19)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-digital-zoom",
+   "num": 29,
+   "name": "Digital zoom",
+   "group": "Transitions & effects",
+   "about": "A crop zoom onto the face with a camera readout.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#20)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-checklist",
+   "num": 30,
+   "name": "Checklist",
+   "group": "Transitions & effects",
+   "about": "A native checklist ticks off three steps.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#21)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-headline-wall",
+   "num": 31,
+   "name": "Headline wall",
+   "group": "Transitions & effects",
+   "about": "Titles of the creator's real posts are pinned up behind their head.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#22)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-zoom-through-cut",
+   "num": 32,
+   "name": "Zoom-through cut",
+   "group": "Transitions & effects",
+   "about": "Punch into a lens of the glasses and come out the other side.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#23)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-spotlight",
+   "num": 33,
+   "name": "Spotlight",
+   "group": "Transitions & effects",
+   "about": "Everything dims except a circle around the face.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#24)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-pull-back-reveal",
+   "num": 34,
+   "name": "Pull-back reveal",
+   "group": "Transitions & effects",
+   "about": "The camera pulls back to show it's playing inside an editor.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#25)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-green-screen",
+   "num": 35,
+   "name": "Green screen",
+   "group": "Transitions & effects",
+   "about": "A green flash, then the creator is keyed onto another scene.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#26)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-paper-cut",
+   "num": 36,
+   "name": "Paper cut",
+   "group": "Transitions & effects",
+   "about": "A cut-paper collage with a sticker outline around the creator.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#27)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-doodle-boil",
+   "num": 37,
+   "name": "Doodle boil",
+   "group": "Transitions & effects",
+   "about": "Hand-drawn doodles around the head, boiling.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#28)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-vertigo",
+   "num": 38,
+   "name": "Vertigo",
+   "group": "Transitions & effects",
+   "about": "A dolly zoom: the room zooms in while the creator pulls back.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#29)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-cover-story",
+   "num": 39,
+   "name": "Cover story",
+   "group": "Transitions & effects",
+   "about": "A magazine cover with the masthead behind the head.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#30)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-glass-type",
+   "num": 40,
+   "name": "Glass type",
+   "group": "Transitions & effects",
+   "about": "A frosted glass word behind the head.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#31)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-rewind",
+   "num": 41,
+   "name": "Rewind",
+   "group": "Transitions & effects",
+   "about": "The shot scrubs backwards on a VHS overlay.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#32)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-light-leak",
+   "num": 42,
+   "name": "Light leak",
+   "group": "Transitions & effects",
+   "about": "Warm light sweeps across the frame.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-on-camera/motion-effects/references/effects.md",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + motion-effects, name the effect (#33)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transition-checkerboard",
+   "num": 43,
+   "name": "Transition: checkerboard",
+   "group": "Transitions & effects",
+   "about": "Remotion presentation transition.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/transitions/presentations/checkerboard.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion TransitionSeries",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transition-clock-wipe",
+   "num": 44,
+   "name": "Transition: clock-wipe",
+   "group": "Transitions & effects",
+   "about": "Remotion presentation transition.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/transitions/presentations/clock-wipe.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion TransitionSeries",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transition-glitch",
+   "num": 45,
+   "name": "Transition: glitch",
+   "group": "Transitions & effects",
+   "about": "Remotion presentation transition.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/transitions/presentations/glitch.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion TransitionSeries",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transition-light-leak",
+   "num": 46,
+   "name": "Transition: light-leak",
+   "group": "Transitions & effects",
+   "about": "Remotion presentation transition.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/transitions/presentations/light-leak.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion TransitionSeries",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transition-pixelate",
+   "num": 47,
+   "name": "Transition: pixelate",
+   "group": "Transitions & effects",
+   "about": "Remotion presentation transition.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/transitions/presentations/pixelate.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion TransitionSeries",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transition-rgb-split",
+   "num": 48,
+   "name": "Transition: rgb-split",
+   "group": "Transitions & effects",
+   "about": "Remotion presentation transition.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/transitions/presentations/rgb-split.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion TransitionSeries",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transition-zoom-blur",
+   "num": 49,
+   "name": "Transition: zoom-blur",
+   "group": "Transitions & effects",
+   "about": "Remotion presentation transition.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/lib/transitions/presentations/zoom-blur.tsx",
+   "license": "Agent Video Toolkit (MIT) + Remotion license",
+   "runsOn": "YSA / code (Remotion)",
+   "how": "Remotion TransitionSeries",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-grade-subtle",
+   "num": 50,
+   "name": "Grade: subtle",
+   "group": "Transitions & effects",
+   "about": "+3 % contrast, -2 % saturation.",
+   "goodFor": "",
+   "source": "vendor/video-use/helpers/grade.py",
+   "license": "video-use (MIT)",
+   "runsOn": "YSA / code (ffmpeg)",
+   "how": "python3 vendor/video-use/helpers/grade.py IN -o OUT --preset subtle (ffmpeg only)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/sf-grade-subtle.jpg",
+   "video": null
+  },
+  {
+   "id": "sf-grade-neutral-punch",
+   "num": 51,
+   "name": "Grade: neutral_punch",
+   "group": "Transitions & effects",
+   "about": "+6 % contrast, gentle S-curve.",
+   "goodFor": "",
+   "source": "vendor/video-use/helpers/grade.py",
+   "license": "video-use (MIT)",
+   "runsOn": "YSA / code (ffmpeg)",
+   "how": "python3 vendor/video-use/helpers/grade.py IN -o OUT --preset neutral_punch (ffmpeg only)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/sf-grade-neutral-punch.jpg",
+   "video": null
+  },
+  {
+   "id": "sf-grade-warm-cinematic",
+   "num": 52,
+   "name": "Grade: warm_cinematic",
+   "group": "Transitions & effects",
+   "about": "+12 % contrast, crushed blacks, -12 % saturation, warm shadows / cool highs, filmic curve.",
+   "goodFor": "",
+   "source": "vendor/video-use/helpers/grade.py",
+   "license": "video-use (MIT)",
+   "runsOn": "YSA / code (ffmpeg)",
+   "how": "python3 vendor/video-use/helpers/grade.py IN -o OUT --preset warm_cinematic (ffmpeg only)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/sf-grade-warm-cinematic.jpg",
+   "video": null
+  },
+  {
+   "id": "sf-herk-vox-explainer-cards-106",
+   "num": 53,
+   "name": "Herk Vox Explainer cards (106)",
+   "group": "Cards",
+   "about": "Paper-collage documentary look: old engravings and halftone photos, high-contrast Fraunces serif, one blue shape per beat, hand-drawn arrows, choppy…",
+   "goodFor": "",
+   "source": "vendor/herk-edit-kit/style-library/01-vox-explainer/",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "skill style-library; each card is an HTML slot template (registry.json lists slots + durations)",
+   "tags": [],
+   "colors": [
+    "#EFE9DC",
+    "#E6DCC4",
+    "#17130E",
+    "#37BDF8"
+   ],
+   "house": false,
+   "preview": "previews/sf-herk-vox-explainer-cards-106.jpg",
+   "video": "previews/sf-herk-vox-explainer-cards-106.mp4"
+  },
+  {
+   "id": "sf-herk-kallaway-glass-cards-300",
+   "num": 54,
+   "name": "Herk Kallaway glass cards (300)",
+   "group": "Cards",
+   "about": "Premium dark: near-black canvas, blue aurora glow, glassmorphism cards and pills, gradient glow numbers, smooth glide/bloom motion (Plus Jakarta…",
+   "goodFor": "",
+   "source": "vendor/herk-edit-kit/style-library/02-kallaway/",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "skill style-library (brand colours are tokens in tokens.css: swap for the customer's)",
+   "tags": [],
+   "colors": [
+    "#0A0E14",
+    "#07121C",
+    "#F0EEE9",
+    "#FFFFFF"
+   ],
+   "house": false,
+   "preview": "previews/sf-herk-kallaway-glass-cards-300.jpg",
+   "video": "previews/sf-herk-kallaway-glass-cards-300.mp4"
+  },
+  {
+   "id": "sf-herk-dark-graph-paper",
+   "num": 55,
+   "name": "Herk dark graph paper",
+   "group": "Cards",
+   "about": "Animated dark graph-paper background scene, no footage needed.",
+   "goodFor": "",
+   "source": "vendor/herk-edit-kit/style-templates/dark-graph-paper-template/",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "copy template, add story content, npx hyperframes render",
+   "tags": [],
+   "colors": [
+    "#030507",
+    "#071015"
+   ],
+   "house": false,
+   "preview": "previews/sf-herk-dark-graph-paper.jpg",
+   "video": "previews/sf-herk-dark-graph-paper.mp4"
+  },
+  {
+   "id": "sf-1920s-newsreel",
+   "num": 56,
+   "name": "1920s Newsreel",
+   "group": "Film looks",
+   "about": "A sound newsreel of the late 1920s, cut from real archive material: a searchlight-and-globe ident with a brass fanfare, a newspaper that spins into…",
+   "goodFor": "History stories, fads and eras, anniversaries, \"on this day\" reels, brand origin stories, retro launch ads.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/newsreel",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name newsreel (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#EFE7D6",
+    "#17140F",
+    "#F3EEE4",
+    "#D6CFC0"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-broadcast-news-package",
+   "num": 57,
+   "name": "Broadcast News Package",
+   "group": "Film looks",
+   "about": "A television newsroom's on-air package, built entirely in code: a sting that becomes the channel bug, a rundown of today's stories that opens and…",
+   "goodFor": "News round-ups, weekly bulletins, market updates, launch and earnings recaps, internal company news, election and sports results.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/news-package",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name news-package (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#121417",
+    "#1B1E23",
+    "#22262C",
+    "#F2CF1D"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-caption-news",
+   "num": 58,
+   "name": "Caption News",
+   "group": "Film looks",
+   "about": "Social-video news that reads with the sound off.",
+   "goodFor": "AI and tech news, a stat that surprises, \"the report actually says…\" pieces, weekly round-ups, sound-off ads.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/caption-news",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name caption-news (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#F7F5EF",
+    "#FFC21A",
+    "#0E0E0C",
+    "#151512"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-constructivist-montage",
+   "num": 59,
+   "name": "Constructivist Montage",
+   "group": "Film looks",
+   "about": "Real archive footage, photographs and documents, printed as one ink-and-paper poster with a single red, and cut on a machine beat.",
+   "goodFor": "Industry and company histories, milestones and anniversaries, infrastructure openings, collective-effort stories, \"how many people did it take\" explainers…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/kino-montage",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name kino-montage (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#D52B1E",
+    "#141210",
+    "#EDE4D0"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-live-countdown-split-screen",
+   "num": 60,
+   "name": "Live Countdown Split-screen",
+   "group": "Film looks",
+   "about": "An edit style, not a look.",
+   "goodFor": "Launches, product drops, election nights, verdicts, cup finals, New Year countdowns.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/countdown",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name countdown (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#0B0E11",
+    "#06080A",
+    "#F2F5F7",
+    "#7C878D"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-sports-telestrator",
+   "num": 61,
+   "name": "Sports Telestrator",
+   "group": "Film looks",
+   "about": "The TV football analysis segment: play the clip at full speed, rewind, freeze it, and draw on the broadcast picture — rings under players' feet…",
+   "goodFor": "Sports analysis, match recaps, coaching breakdowns, racing and esports replays, \"what went wrong\" explainers of any filmed play.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/telestrator",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name telestrator (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#0C1411",
+    "#FFD400",
+    "#3FD8FF",
+    "#FF3B30"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-time-lapse-symphony",
+   "num": 62,
+   "name": "Time-lapse Symphony",
+   "group": "Film looks",
+   "about": "A city video cut like a piece of minimalist music: time-lapse turns traffic, crowds and clouds into rivers of light, the cuts get denser with the…",
+   "goodFor": "City and place films, music montages, openers and sizzles, a day at a festival or a factory, tourism and real-estate launches.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/city-symphony",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name city-symphony (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#EDE8DF",
+    "#B0AAA0",
+    "#D9772F",
+    "#000000"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-visual-investigation",
+   "num": 63,
+   "name": "Visual Investigation",
+   "group": "Film looks",
+   "about": "A cold investigation desk: footage, photographs, documents, sound and maps from one real event, laid out on one shared clock so they check each other.",
+   "goodFor": "Reconstructions, fact-checks, incident reports, \"what really happened\" explainers, disputed calls in sport, product-failure post-mortems.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/01-edit-documentary/visual-investigation",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name visual-investigation (Edit & documentary)",
+   "tags": [
+    "Edit documentary"
+   ],
+   "colors": [
+    "#0B0C0E",
+    "#141619",
+    "#2E3238",
+    "#ECEAE4"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-colored-pencil-science-illustration",
+   "num": 64,
+   "name": "Colored-Pencil Science Illustration",
+   "group": "Film looks",
+   "about": "A textbook cutaway drawn in layered coloured pencil on warm paper: a simple 3D world is rendered as hatching that sticks to its surfaces, gets…",
+   "goodFor": "Natural-science cutaways, how a body or plant works inside, earth and geology layers, hidden infrastructure under a street, picture-book explainers for…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/02-painting/colored-pencil",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name colored-pencil (Painting & illustration)",
+   "tags": [
+    "Painting"
+   ],
+   "colors": [
+    "#F8F4EA",
+    "#33241C",
+    "#F9F2E0",
+    "#382B24"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-crayon-picture-book",
+   "num": 65,
+   "name": "Crayon Picture Book",
+   "group": "Film looks",
+   "about": "A picture-book page drawn live in wax crayon on toothy paper, with a watercolour wash that reveals what the crayon was hiding.",
+   "goodFor": "Picture books, bedtime stories, kids' learning, family and brand origin stories, thank-you and holiday cards, charity appeals.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/02-painting/crayon-book",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name crayon-book (Painting & illustration)",
+   "tags": [
+    "Painting"
+   ],
+   "colors": [
+    "#F4EFE3"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-impasto-oil-painting",
+   "num": 66,
+   "name": "Impasto Oil Painting",
+   "group": "Film looks",
+   "about": "Thick oil paint laid with a palette knife: big, flat, sharp-edged planes of colour, raked by light so every ridge of paint shows.",
+   "goodFor": "Music videos, art and culture, emotional ads, brand relaunches, seasonal campaigns, spoken-word pieces.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/02-painting/impasto",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name impasto (Painting & illustration)",
+   "tags": [
+    "Painting"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-urban-sketch-pen-wash",
+   "num": 67,
+   "name": "Urban Sketch · Pen & Wash",
+   "group": "Film looks",
+   "about": "A sketchbook page drawn on location: fine sepia fineliner lines that wobble, overshoot and never quite close, with loose transparent watercolour…",
+   "goodFor": "City and travel, architecture, lifestyle and café brands, neighbourhood portraits, travel diaries, a day-in-a-place reel.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/02-painting/urban-sketch",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name urban-sketch (Painting & illustration)",
+   "tags": [
+    "Painting"
+   ],
+   "colors": [
+    "#C3C96F",
+    "#7FA04A",
+    "#9FBCD6",
+    "#D8C6A0"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-watercolor-brush",
+   "num": 68,
+   "name": "Watercolor Brush",
+   "group": "Film looks",
+   "about": "A hand-painted journal page that paints itself: translucent brush strokes with dry-brush flying white on warm cotton paper, hand-written notes…",
+   "goodFor": "Nature documentary, travel, science explainers, recipes and processes, field guides, wellness and lifestyle brands.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/02-painting/watercolor",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name watercolor (Painting & illustration)",
+   "tags": [
+    "Painting"
+   ],
+   "colors": [
+    "#F3E2C8",
+    "#9FB4C4",
+    "#5F7486",
+    "#C8442A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-chalkboard",
+   "num": 69,
+   "name": "Chalkboard",
+   "group": "Film looks",
+   "about": "A real classroom blackboard on which chalk writes itself, stroke by stroke in true stroke order, with no hand, no chalk stick and no eraser in sight.",
+   "goodFor": "Word origins, myth-busting, a worked maths or physics problem, one-concept lessons, language learning, exam tips.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/03-sketch-board/chalkboard",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name chalkboard (Sketch & board)",
+   "tags": [
+    "Sketch board"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-marker-on-paper",
+   "num": 70,
+   "name": "Marker on Paper",
+   "group": "Film looks",
+   "about": "A worked problem in three felt-tip markers on plain white paper: black draws the situation, blue marks what we know, red marks what we want, and the…",
+   "goodFor": "Worked problems, physics and maths explainers, estimates and \"how big/far/fast\" questions, lessons and revision, engineering back-of-the-envelope checks.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/03-sketch-board/marker-paper",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name marker-paper (Sketch & board)",
+   "tags": [
+    "Sketch board"
+   ],
+   "colors": [
+    "#FAF9F5",
+    "#1B1C20",
+    "#E23B2E",
+    "#2456D6"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-one-line-drawing",
+   "num": 71,
+   "name": "One-line Drawing",
+   "group": "Film looks",
+   "about": "A single ink line that never leaves the paper.",
+   "goodFor": "Brand and founder stories, life or company milestones, minimal product ads, \"how X became Y\" explainers, tributes, a process from start to finish.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/03-sketch-board/one-line",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name one-line (Sketch & board)",
+   "tags": [
+    "Sketch board"
+   ],
+   "colors": [
+    "#F4EFE4",
+    "#1D1A17"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-sketchnote",
+   "num": 72,
+   "name": "Sketchnote",
+   "group": "Film looks",
+   "about": "A page of lecture notes on dot-grid paper that writes itself: black fineliner, grey marker for volume and one yellow marker for what matters, while…",
+   "goodFor": "Lecture and course notes, science and how-it-works explainers, book and talk summaries, one-page recaps of a process, onboarding guides.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/03-sketch-board/sketchnote",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name sketchnote (Sketch & board)",
+   "tags": [
+    "Sketch board"
+   ],
+   "colors": [
+    "#FBFAF6",
+    "#969084",
+    "#1E1E22",
+    "#5B5852"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-stick-figure-explainer",
+   "num": 73,
+   "name": "Stick-figure Explainer",
+   "group": "Film looks",
+   "about": "Clean, even-weight stick figures on warm off-white paper act out an idea about people (a chain, a crowd, a queue, a ring) while one red signal runs…",
+   "goodFor": "Social and network ideas, crowd behaviour and queues, simple statistics and probability, economics of many people (rushes, markets, voting), cause and effect…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/03-sketch-board/stick-explainer",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name stick-explainer (Sketch & board)",
+   "tags": [
+    "Sketch board"
+   ],
+   "colors": [
+    "#F3F0EA",
+    "#24242C",
+    "#9C978C",
+    "#E2DDD2"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-tablet-sketch-explainer",
+   "num": 74,
+   "name": "Tablet Sketch Explainer",
+   "group": "Film looks",
+   "about": "A drawing app's page on warm paper: a stylus pencils clean outlines over faint construction lines, then flat colour blocks are scribbled in slightly…",
+   "goodFor": "Food and drink explainers, craft and how-to, how something is made, lifestyle science, before-and-after transformations, product origin stories.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/03-sketch-board/ipad-sketch",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name ipad-sketch (Sketch & board)",
+   "tags": [
+    "Sketch board"
+   ],
+   "colors": [
+    "#F3EADB",
+    "#43362E",
+    "#A8998A",
+    "#DC6A4C"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-whiteboard-explainer",
+   "num": 75,
+   "name": "Whiteboard Explainer",
+   "group": "Film looks",
+   "about": "An explainer drawn live on one glossy dry-erase board: single-line handwriting that is actually *written* stroke by stroke, floating markers with no…",
+   "goodFor": "Science and \"how does X work\" explainers, online course lessons, product mechanics, money maths, a comparison drawn as a duet.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/03-sketch-board/whiteboard",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name whiteboard (Sketch & board)",
+   "tags": [
+    "Sketch board"
+   ],
+   "colors": [
+    "#23262C",
+    "#2A5CB3",
+    "#D97757",
+    "#2E8B57"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-chinese-ink-wash",
+   "num": 76,
+   "name": "Chinese Ink Wash",
+   "group": "Film looks",
+   "about": "Xieyi ink painting on rice paper, animated: blank paper is space, one brushstroke is a mountain, a wave, a gesture or a cut.",
+   "goodFor": "Heritage and craft brands, poetry and quotes, history stories, tea and calm products, meditative pieces, martial-arts tales.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/04-traditional-crafts/ink-wash",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name ink-wash (Traditional crafts)",
+   "tags": [
+    "Traditional crafts"
+   ],
+   "colors": [
+    "#F2ECDE",
+    "#B02E22"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-gilded-illumination",
+   "num": 77,
+   "name": "Gilded Illumination",
+   "group": "Film looks",
+   "about": "A painted manuscript world of flat mineral pigments, ink outlines and white-lead dots, where only the burnished gold leaf answers to light: a lamp…",
+   "goodFor": "Fables and picture-book stories, holiday and festival shorts, brand and origin stories, histories told as legend, journeys and pilgrimages, values and mission…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/04-traditional-crafts/gilded-illumination",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name gilded-illumination (Traditional crafts)",
+   "tags": [
+    "Traditional crafts"
+   ],
+   "colors": [
+    "#1F3F9A",
+    "#132A6E",
+    "#4F74C8",
+    "#22379A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-paper-cut-lightbox",
+   "num": 78,
+   "name": "Paper-cut Lightbox",
+   "group": "Film looks",
+   "about": "A layered paper-cut shadow box (the paper-carving lamp, *zhidiao deng*) lit from behind: 6–9 sheets of cut card stacked in a shallow box, a warm…",
+   "goodFor": "Journeys and travel, farewells and anniversaries, places and their stories, bedtime stories, gift and product reveals, memorial pieces.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/04-traditional-crafts/paper-lantern",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name paper-lantern (Traditional crafts)",
+   "tags": [
+    "Traditional crafts"
+   ],
+   "colors": [
+    "#0A1330",
+    "#6A86C2",
+    "#3F5A92",
+    "#0E1532"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-red-paper-cut",
+   "num": 79,
+   "name": "Red Paper-cut",
+   "group": "Film looks",
+   "about": "Chinese window-flower paper-cuts brought to life: jointed red cut-outs on paper grounds, where the cut *is* the drawing and the holes are where the…",
+   "goodFor": "Lunar New Year and festive greetings, folk tales, craft and gift brands, \"one becomes many\" stories, family and tradition pieces, holiday promos.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/04-traditional-crafts/papercut-red",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name papercut-red (Traditional crafts)",
+   "tags": [
+    "Traditional crafts"
+   ],
+   "colors": [
+    "#D2201F",
+    "#C8102E",
+    "#D7261E"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-shadow-puppetry",
+   "num": 80,
+   "name": "Shadow Puppetry",
+   "group": "Film looks",
+   "about": "Chinese shadow theatre: translucent dyed-hide puppets, carved like lace, pressed against a cotton screen and lit from behind by oil lamps.",
+   "goodFor": "Myths and folklore, heritage and festival stories, fables with a moral, \"who pulls the strings\" explainers, children's stories.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/04-traditional-crafts/shadow-puppet",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name shadow-puppet (Traditional crafts)",
+   "tags": [
+    "Traditional crafts"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-stained-glass",
+   "num": 81,
+   "name": "Stained Glass",
+   "group": "Film looks",
+   "about": "A medieval stained-glass window seen from inside a dark stone hall, alive only where the sun touches it: light is the clock, the camera and the story.",
+   "goodFor": "Legends and fables, heritage sites, holiday stories, a company history in chapters, a process in stages, a product line laid out as a window.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/04-traditional-crafts/stained-glass",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name stained-glass (Traditional crafts)",
+   "tags": [
+    "Traditional crafts"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-ukiyo-e",
+   "num": 82,
+   "name": "Ukiyo-e",
+   "group": "Film looks",
+   "about": "Edo-period woodblock prints brought to life: flat colour blocks, carved ink lines, bokashi skies, paper you can feel, and a camera that moves over…",
+   "goodFor": "Travel stories, Japanese culture and craft, poetry, one place through the seasons, a product seen in many homes, a history in stations.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/04-traditional-crafts/ukiyoe",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name ukiyoe (Traditional crafts)",
+   "tags": [
+    "Traditional crafts"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-copperplate-engraving",
+   "num": 83,
+   "name": "Copperplate Engraving",
+   "group": "Film looks",
+   "about": "An intaglio plate that engraves itself: a burin cuts swelling lines into copper, a proof is pulled, and the figure builds up — outline, hatching…",
+   "goodFor": "Museum and collection explainers, natural history and science, anatomy lessons, brand heritage, maps and site plans.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/engraving",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name engraving (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [
+    "#F1E8D2",
+    "#1C1510"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-halftone-dossier",
+   "num": 84,
+   "name": "Halftone Dossier",
+   "group": "Film looks",
+   "about": "A retro print case file: cream archive paper, overprinted halftone dots in a few flat inks, huge heavy headlines with misregistered shadows, rubber…",
+   "goodFor": "Humour, pet content, myth-busting \"on trial\", product teardowns, bug reports and postmortems as cases, social shorts.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/halftone-dossier",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name halftone-dossier (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-pop-art",
+   "num": 85,
+   "name": "Pop Art",
+   "group": "Film looks",
+   "about": "A screen-printed world: three process inks and a black key on warm paper, colour only as solid ink or round halftone dots, plates slightly out of…",
+   "goodFor": "Everyday-object explainers, brand and product posters, small data stories, mass production and sameness, consumer history.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/pop-art",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name pop-art (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [
+    "#F8F2E2",
+    "#E4232B",
+    "#FFD21F",
+    "#1E62B0"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-printed-long-take",
+   "num": 86,
+   "name": "Printed Long Take",
+   "group": "Film looks",
+   "about": "A three-dimensional world rendered as a scratchboard print, ink and paper with one red, crossed by one unbroken camera move.",
+   "goodFor": "Journeys and routes, wildlife and conservation counts, landscapes, rivers from source to sea, a place across the years.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/printed-long-take",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name printed-long-take (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [
+    "#16171B",
+    "#EDE5CD",
+    "#C4332B",
+    "#DFA443"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-risograph-print",
+   "num": 87,
+   "name": "Risograph Print",
+   "group": "Film looks",
+   "about": "Animation that looks printed, frame by frame, on a stencil duplicator: two or three translucent spot inks overprinted on warm paper, halftone dots…",
+   "goodFor": "Indie brands, zines and newsletters, lifestyle and city guides, music releases, two data sets whose overlap is the story, event promos.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/risograph",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name risograph (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [
+    "#F4EEE2",
+    "#0078BF",
+    "#FFE800",
+    "#FF48B0"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-silkscreen-travel-poster",
+   "num": 88,
+   "name": "Silkscreen Travel Poster",
+   "group": "Film looks",
+   "about": "Opaque, hard-edged flat inks pulled one colour at a time through a screen: 4–6 inks per poster, stepped colour bands instead of gradients, thin…",
+   "goodFor": "Destination guides and city series, event and festival promos, product drops in colourways, trail guides, seasonal hours notices.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/silkscreen-poster",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name silkscreen-poster (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [
+    "#F6CD98",
+    "#EE9A73",
+    "#9A7FA8",
+    "#3E7079"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-vintage-engraving-collage",
+   "num": 89,
+   "name": "Vintage Engraving Collage",
+   "group": "Film looks",
+   "about": "Old engravings cut out with scissors and slapped onto a tabletop of foxed paper, among torn sheets of teal, ochre and mustard, halftone clippings…",
+   "goodFor": "The history of an object, magazine-style explainers on ideas and society, archive and collecting stories, inventions and patents, money and prices over time…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/vintage-collage",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name vintage-collage (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [
+    "#ECDFC2",
+    "#E6E0D2",
+    "#B49D78",
+    "#E9DFC8"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-woodcut-print",
+   "num": 90,
+   "name": "Woodcut Print",
+   "group": "Film looks",
+   "about": "A relief print that carves itself: every frame is a black wood block, and light only exists where a knife has cut it away.",
+   "goodFor": "Folk tales, craft and maker brands, book trailers, labour and history stories, poems read aloud, origin stories.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/05-print/woodcut",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name woodcut (Print)",
+   "tags": [
+    "Print"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-60s-spy-title-sequence",
+   "num": 91,
+   "name": "60s Spy Title Sequence",
+   "group": "Film looks",
+   "about": "A cut-paper, four-ink opening title sequence for a film that never existed: silhouettes move through sets built out of the credits themselves, every…",
+   "goodFor": "Title sequences and event openers, trailers and launch reveals, conference programmes, award nominees, heist-style product stories, mystery explainers.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/spy-titles",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name spy-titles (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [
+    "#1B1714",
+    "#EFE4C9",
+    "#D23A22",
+    "#E2A52A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-art-deco",
+   "num": 92,
+   "name": "Art Deco",
+   "group": "Film looks",
+   "about": "Black lacquer, engraved gold line and airbrushed geometry: a 1930s poster that moves.",
+   "goodFor": "Luxury and hospitality, galas and award nights, invitations and launches, countdowns, company histories, exhibition guides.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/art-deco",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name art-deco (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-bauhaus-shapes",
+   "num": 93,
+   "name": "Bauhaus Shapes",
+   "group": "Film looks",
+   "about": "An idea explained with nothing but circles, squares, triangles, arcs and straight lines in four flat colours on matte card, set beside big geometric…",
+   "goodFor": "Finance and economics explainers, mechanisms and principles, ratios and proportions, rules of thumb, maths ideas, titles and chapter cards.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/bauhaus-shapes",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name bauhaus-shapes (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [
+    "#F8F7F3",
+    "#F5E8E1",
+    "#0E9F7A",
+    "#E9476B"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-pictogram-motion",
+   "num": 94,
+   "name": "Pictogram Motion",
+   "group": "Film looks",
+   "about": "A beat-locked video built from three things only: a square-grid \"core graphic\" of circles, half-discs and tiny patterned cells whose rows slide past…",
+   "goodFor": "Public services and city guides, brand and event identity, catalogues and menus, how-to steps, sports explainers, year-in-review roundups.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/pictogram-motion",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name pictogram-motion (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-scale-zoom-explainer",
+   "num": 95,
+   "name": "Scale Zoom Explainer",
+   "group": "Film looks",
+   "about": "Flat vector science on a night-blue ground: solid shapes with one shade step, hard-edged halos instead of glows, and a small guide whose eye is a…",
+   "goodFor": "Science explainers, scale and size, space and biology journeys, \"how big / how small / how far\", classroom lessons, product deep-dives that zoom from system…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/flat-space-explainer",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name flat-space-explainer (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [
+    "#252A63",
+    "#30367C",
+    "#1D2052",
+    "#9298D4"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-silhouette-rhythm",
+   "num": 96,
+   "name": "Silhouette Rhythm",
+   "group": "Film looks",
+   "about": "Near-black silhouettes against a burning sunset over still water: every step, turn and wingbeat snaps into place on the beat, the sun and its rays…",
+   "goodFor": "Music videos, sports and team films, nature and festival openers, choreography and dance pieces, \"together\" brand films, wordless intros.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/silhouette-rhythm",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name silhouette-rhythm (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [
+    "#090307",
+    "#FFB247",
+    "#FF801F",
+    "#FC4C2B"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-swiss-motion-graphics",
+   "num": 97,
+   "name": "Swiss Motion Graphics",
+   "group": "Film looks",
+   "about": "International Typographic Style in motion: a modular grid, one typeface, one signal colour, and movement as exact as a printing press.",
+   "goodFor": "Brand identity and design systems, event programmes, design education, product feature lists, timetables and specs, annual reports.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/swiss-motion",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name swiss-motion (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [
+    "#EAE9E5",
+    "#FFFFFF",
+    "#111111",
+    "#E30613"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-text-flash-cuts",
+   "num": 98,
+   "name": "Text Flash Cuts",
+   "group": "Film looks",
+   "about": "A story told in three colours (red, black and off-white) by full-screen words that flash for a few frames, chapter cards with one giant character…",
+   "goodFor": "Suspense and drama trailers, title sequences, manifesto films, launch teasers, \"five rules\" countdowns, poetry and lyric videos.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/06-graphic-type/text-flash-cuts",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name text-flash-cuts (Graphic & type)",
+   "tags": [
+    "Graphic type"
+   ],
+   "colors": [
+    "#D4162B",
+    "#0A0A0C",
+    "#F2EFE8",
+    "#1B1B1F"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-assembly-line-diagram",
+   "num": 99,
+   "name": "Assembly-Line Diagram",
+   "group": "Film looks",
+   "about": "A process drawn as a working factory in cross-section: numbered rooms on floors, conveyors, pipes, hoppers and gauges, tiny workers in caps, all in…",
+   "goodFor": "How a process works, biology and medicine, supply chains and logistics, data pipelines and software systems, manufacturing.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/assembly-line-diagram",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name assembly-line-diagram (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#24345A",
+    "#F2ECE0",
+    "#FBF7EE",
+    "#1D2030"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-blueprint",
+   "num": 100,
+   "name": "Blueprint",
+   "group": "Film looks",
+   "about": "Engineering drawings that come alive on a sheet of cyanotype paper: white technical line work on Prussian blue, drawn in drafting order, with…",
+   "goodFor": "How-it-works explainers, hardware launches, architecture and renovation plans, inventions and patent history, engineering lessons.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/blueprint",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name blueprint (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#18336B",
+    "#2A58A6",
+    "#E7F0F9",
+    "#0D1116"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-color-coded-mechanism",
+   "num": 101,
+   "name": "Color-Coded Mechanism",
+   "group": "Film looks",
+   "about": "A working machine, modelled in code with true gear ratios, shown as a soft cel-shaded illustration on warm paper: each subsystem wears one flat…",
+   "goodFor": "How machines work, mechanical and electromechanical products, engines and drivetrains, physics teaching, engineering explainers.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/precise-mechanism",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name precise-mechanism (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#F3F0EA",
+    "#8C867D",
+    "#DDD8CF",
+    "#E6B94F"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-exploded-teardown",
+   "num": 102,
+   "name": "Exploded Teardown",
+   "group": "Film looks",
+   "about": "A real product, built from its own engineering files (CAD, PCB layout, bill of materials), lit like a studio packshot and taken apart in front of…",
+   "goodFor": "Hardware launches, product pages and spec explainers, open-hardware showcases, repairability stories, \"what's inside\" videos.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/teardown",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name teardown (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#34363A",
+    "#0D0E10",
+    "#F1EFE9",
+    "#FF6B3D"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-instruction-manual-art",
+   "num": 103,
+   "name": "Instruction Manual Art",
+   "group": "Film looks",
+   "about": "A wordless assembly manual brought to life: true-isometric line drawings with flat fills and one ink weight, numbered steps on a single long printed…",
+   "goodFor": "Assembly and set-up guides, safety instructions, product onboarding, repair how-tos, process steps for software or services told as a physical manual.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/instruction-manual",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name instruction-manual (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#F4F1EA",
+    "#FBF9F4",
+    "#FFFFFF",
+    "#ECE8DF"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-isometric-infographic",
+   "num": 104,
+   "name": "Isometric Infographic",
+   "group": "Film looks",
+   "about": "A system diagram comes alive: an isometric diorama of flat three-tone blocks, thin ink labels and Isotype numbers, where things open up to show…",
+   "goodFor": "How-it's-made and process explainers, supply chains, annual reports, city and infrastructure systems, body systems, software architecture.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/iso-infographic",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name iso-infographic (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#231A2C"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-line-art-cutaway",
+   "num": 105,
+   "name": "Line-Art Cutaway",
+   "group": "Film looks",
+   "about": "A real 3D object, built in code to its true dimensions, drawn as engineering line art on graph paper: grey tone, three line weights, hatched cut…",
+   "goodFor": "Hardware teardowns, how a device works, product engineering explainers, repair and design-flaw stories, science and engineering teaching.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/hardcore-info",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name hardcore-info (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#F6F5F0",
+    "#FBFBF9",
+    "#F6F6F3",
+    "#EDEDEA"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-pen-plotter",
+   "num": 106,
+   "name": "Pen Plotter",
+   "group": "Film looks",
+   "about": "A small machine drawing real data onto real paper, filmed like a tabletop miniature: a lamp-lit sheet in a dark room, a carriage that picks up…",
+   "goodFor": "Maps and terrain, measurements and records, data drawings (profiles, charts, routes), generative art, \"what the numbers look like\" explainers.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/07-line-diagrams/pen-plotter",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name pen-plotter (Line diagrams)",
+   "tags": [
+    "Line diagrams"
+   ],
+   "colors": [
+    "#FFC68E",
+    "#FFB878",
+    "#F1ECDF",
+    "#07080B"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-1930s-rubber-hose-cartoon",
+   "num": 107,
+   "name": "1930s Rubber Hose Cartoon",
+   "group": "Film looks",
+   "about": "Black-and-white hand-inked cartoons where every object is alive and swings to a hot jazz band.",
+   "goodFor": "Retro ads, food and drink, jingles and slogans, mascot introductions, kids' lessons, holiday greetings.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/08-cartoons/rubber-hose",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name rubber-hose (Cartoons)",
+   "tags": [
+    "Cartoons"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-80s-cel-anime",
+   "num": 108,
+   "name": "80s Cel Anime",
+   "group": "Film looks",
+   "about": "Hand-painted cel animation from the golden age of Japanese OVAs, re-created in code: flat two-tone cels over airbrushed backgrounds, backlit neon…",
+   "goodFor": "Music videos, game trailers, nostalgia pieces, city and travel stories, launch hype, character introductions.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/08-cartoons/cel-anime-80s",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name cel-anime-80s (Cartoons)",
+   "tags": [
+    "Cartoons"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-comic-history-cartoon",
+   "num": 109,
+   "name": "Comic History Cartoon",
+   "group": "Film looks",
+   "about": "Felt-and-card puppets stand on a printed school-atlas map and fight over a piece of it: a patch of coloured paper is slapped on, torn off, pasted…",
+   "goodFor": "Border and territory history, mergers and turf wars, market-share fights, who-owned-what explainers, rivalries told for laughs.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/08-cartoons/comic-history",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name comic-history (Cartoons)",
+   "tags": [
+    "Cartoons"
+   ],
+   "colors": [
+    "#FFF1BF",
+    "#D9B158",
+    "#7A5A1E",
+    "#BAC2CD"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-manga-panels",
+   "num": 110,
+   "name": "Manga Panels",
+   "group": "Film looks",
+   "about": "A printed black-and-white manga page that plays: solid ink, paper white and dot screentone, one vermilion accent, panels slammed onto the page one…",
+   "goodFor": "Music videos, product launches, anime-style openings, sports and action moments, one-second stories, character introductions.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/08-cartoons/manga-panels",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name manga-panels (Cartoons)",
+   "tags": [
+    "Cartoons"
+   ],
+   "colors": [
+    "#F3F0E8",
+    "#121212",
+    "#F03C1E",
+    "#D9D5CC"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-mid-century-cartoon",
+   "num": 111,
+   "name": "Mid-century Cartoon",
+   "group": "Film looks",
+   "about": "1950s flat colour and limited animation for \"follow along\" videos: colour printed a few pixels off its broken ink line, bodies that hold still while…",
+   "goodFor": "Set-up guides, help-centre how-tos, safety and house rules, recipe cards, app onboarding, store notices.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/08-cartoons/midcentury-toon",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name midcentury-toon (Cartoons)",
+   "tags": [
+    "Cartoons"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-sci-fi-sitcom-toon",
+   "num": 112,
+   "name": "Sci-Fi Sitcom Toon",
+   "group": "Film looks",
+   "about": "Adult-animation sci-fi sitcom: thick boiling outlines, flat colour, a duo whose reactions don't match, a glowing portal, and one palette per world.",
+   "goodFor": "Comedy sketches, tech brands, product versions side by side, \"what if\" explainers, workplace humour.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/08-cartoons/scifi-toon",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name scifi-toon (Cartoons)",
+   "tags": [
+    "Cartoons"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-16-bit-pixel-rpg",
+   "num": 113,
+   "name": "16-bit Pixel RPG",
+   "group": "Film looks",
+   "about": "A short video that looks, sounds and *behaves* like a mid-90s console role-playing game: 320×180 pixels, a limited indexed palette, text boxes that…",
+   "goodFor": "Game trailers, year-in-review recaps, career and product timelines, nostalgia pieces, team stats, learning stories told as levelling up.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/09-games/pixel-rpg",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name pixel-rpg (Games)",
+   "tags": [
+    "Games"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-game-show-flat",
+   "num": 114,
+   "name": "Game Show Flat",
+   "group": "Film looks",
+   "about": "A rhythm-game variety show in flat vector: toy-like mascots with thick ink outlines on candy-coloured stripes and sunbursts, every hit landing on a…",
+   "goodFor": "Tech and product timelines, year-in-review pieces, quizzes and rankings, line-up introductions, processes told as rounds, launch announcements.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/09-games/game-show",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name game-show (Games)",
+   "tags": [
+    "Games"
+   ],
+   "colors": [
+    "#FFB870",
+    "#FFA85A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-hd-2d",
+   "num": 115,
+   "name": "HD-2D",
+   "group": "Film looks",
+   "about": "Hand-made pixel sprites standing like paper cut-outs inside a lit, fogged, fully 3D diorama, shot from a high three-quarter angle through a…",
+   "goodFor": "Game trailers, fantasy stories, a town or company history in chapters, onboarding journeys, launches told as lighting up a map, travel guides.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/09-games/hd-2d",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name hd-2d (Games)",
+   "tags": [
+    "Games"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-microgame-frenzy",
+   "num": 116,
+   "name": "Microgame Frenzy",
+   "group": "Film looks",
+   "about": "A rapid-fire party-game video: one command word, a few seconds, one action.",
+   "goodFor": "Game trailers, onboarding in steps, \"a day in the life\" pieces, feature tours, team role introductions, social shorts.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/09-games/microgame",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name microgame (Games)",
+   "tags": [
+    "Games"
+   ],
+   "colors": [
+    "#2A0F5C",
+    "#FF2E88",
+    "#FFC928",
+    "#1FD1D1"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-1920s-silent-film",
+   "num": 117,
+   "name": "1920s Silent Film",
+   "group": "Film looks",
+   "about": "An engraved-illustration silent film projected in a picture house: ink line and silver wash, a 4:3 print that flickers and weaves between velvet…",
+   "goodFor": "Comedy sketches, retro brand stories, sound-off storytelling, company archives redrawn, \"how it was made\" pieces, anniversaries.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/10-film-tape/silent-film",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name silent-film (Film & tape)",
+   "tags": [
+    "Film tape"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-ascii-crt-terminal",
+   "num": 118,
+   "name": "ASCII / CRT Terminal",
+   "group": "Film looks",
+   "about": "Everything on screen is a real character on a monospace grid, lit by the phosphor of an old monochrome CRT.",
+   "goodFor": "Developer tools, tech brands, sci-fi stories, data and log stories, incident and security explainers, product launches.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/10-film-tape/ascii-crt",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name ascii-crt (Film & tape)",
+   "tags": [
+    "Film tape"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-double-exposure",
+   "num": 119,
+   "name": "Double Exposure",
+   "group": "Film looks",
+   "about": "A silhouette that is a window: the outline of an animal, a person or an object stands in a quiet monochrome world, and inside it a second photograph…",
+   "goodFor": "Brand and city films, documentary and series openings, music video intros, travel and place stories, \"who we are\" pieces, memorials.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/10-film-tape/double-exposure",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name double-exposure (Film & tape)",
+   "tags": [
+    "Film tape"
+   ],
+   "colors": [
+    "#FFA152",
+    "#FFDB9E",
+    "#F5E6CC",
+    "#EDE3D1"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-liminal-found-footage",
+   "num": 120,
+   "name": "Liminal Found Footage",
+   "group": "Film looks",
+   "about": "Camcorder tapes recovered from empty, endless, fluorescent-lit spaces.",
+   "goodFor": "Horror and mystery teasers, ARG and game teasers, safety rules with a twist, eerie brand campaigns, location walkthroughs, Halloween pieces.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/10-film-tape/backrooms",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name backrooms (Film & tape)",
+   "tags": [
+    "Film tape"
+   ],
+   "colors": [
+    "#D5BD66",
+    "#4D3D26",
+    "#8C763C",
+    "#9FC7C0"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-scratch-film",
+   "num": 121,
+   "name": "Scratch Film",
+   "group": "Film looks",
+   "about": "Pictures cut by a needle into black film emulsion and tinted with transparent dye: cream lines of light that boil because every drawing is cut…",
+   "goodFor": "Things that happen in the dark, night and deep-sea nature, one detail opening onto a whole system, light and bioluminescence, small heroic journeys, music-led…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/10-film-tape/scratch-film",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name scratch-film (Film & tape)",
+   "tags": [
+    "Film tape"
+   ],
+   "colors": [
+    "#050403",
+    "#FFF4DC",
+    "#030202",
+    "#1FB39A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-1-bit-dither",
+   "num": 122,
+   "name": "1-bit Dither",
+   "group": "Film looks",
+   "about": "Real 3D scenes rendered in only two inks, warm black and old-paper cream, every grey made of ordered dither dots that stick to the surfaces they…",
+   "goodFor": "History told through a chain of media, printing, scanning and signals, night scenes and space, retro tech, archive stories, data that arrives slowly.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/11-screens/one-bit-dither",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name one-bit-dither (Screens & interfaces)",
+   "tags": [
+    "Screens"
+   ],
+   "colors": [
+    "#16161A",
+    "#E9E6D6"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-dark-tech-keynote",
+   "num": 123,
+   "name": "Dark Tech Keynote",
+   "group": "Film looks",
+   "about": "A software launch video where the interface itself is the star: near-black gradient, hairline grid, soft light, one brand accent, and UI that moves…",
+   "goodFor": "SaaS and feature launches, developer-tool changelogs, pricing reveals, workflow before-and-afters, product keynotes on YouTube.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/11-screens/dark-keynote",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name dark-keynote (Screens & interfaces)",
+   "tags": [
+    "Screens"
+   ],
+   "colors": [
+    "#B7F34A",
+    "#8B7CFF",
+    "#FF7A1A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-desktop-flythrough",
+   "num": 124,
+   "name": "Desktop Flythrough",
+   "group": "Film looks",
+   "about": "App screens and tools lie on a sunlit desk as printed paper cards; small pixel characters, popped up into voxel toys, carry the work from card to…",
+   "goodFor": "App explainers, workflow and integration tours, \"how it works\" pieces, onboarding, data-flow explainers, YouTube product walkthroughs.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/11-screens/desktop-flythrough",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name desktop-flythrough (Screens & interfaces)",
+   "tags": [
+    "Screens"
+   ],
+   "colors": [
+    "#E7E4F3",
+    "#CBC5E2",
+    "#FCFBFF",
+    "#1D1A2E"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-living-screencast",
+   "num": 125,
+   "name": "Living Screencast",
+   "group": "Film looks",
+   "about": "A product walkthrough that looks like a real screen recording, where a low-resolution mascot lives inside a high-resolution interface and acts out…",
+   "goodFor": "Product tutorials, feature launches, onboarding, agent and developer-tool demos, changelog walkthroughs, YouTube how-to series.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/11-screens/living-screencast",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name living-screencast (Screens & interfaces)",
+   "tags": [
+    "Screens"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-sci-fi-hologram-hud",
+   "num": 126,
+   "name": "Sci-fi Hologram HUD",
+   "group": "Film looks",
+   "about": "An object is scanned into a glowing wireframe.",
+   "goodFor": "Spec walkthroughs, teardowns, hardware launches, upgrade comparisons, trade-show loop screens, engineering explainers on YouTube.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/11-screens/hologram-hud",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name hologram-hud (Screens & interfaces)",
+   "tags": [
+    "Screens"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-spreadsheet-film",
+   "num": 127,
+   "name": "Spreadsheet Film",
+   "group": "Film looks",
+   "about": "A whole film inside one spreadsheet: every picture is something a sheet can make (cell fills, values, borders, merged cells, hidden columns…",
+   "goodFor": "Data literacy, finance and costs, analytics explainers, survey results, \"the average lies\" stories, team and sales reports told as a reveal.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/11-screens/spreadsheet",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name spreadsheet (Screens & interfaces)",
+   "tags": [
+    "Screens"
+   ],
+   "colors": [
+    "#F1F0EB",
+    "#F8F7F3",
+    "#E5E4DE",
+    "#DAD9D3"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-circuit-board",
+   "num": 128,
+   "name": "Circuit Board",
+   "group": "Film looks",
+   "about": "The subject is drawn as a printed circuit board seen from straight above: the world is copper under green solder mask, routes are traces, places are…",
+   "goodFor": "Energy and grid explainers, supply chains, latency and networking, how a device works, logistics routes, systems explainers on YouTube.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/12-light-lines/circuit-board",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name circuit-board (Light & lines)",
+   "tags": [
+    "Light lines"
+   ],
+   "colors": [
+    "#05190F",
+    "#1C6A44",
+    "#4AA977",
+    "#D9B25B"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-firefly-pointillism",
+   "num": 129,
+   "name": "Firefly Pointillism",
+   "group": "Film looks",
+   "about": "A night drawn only with points of light.",
+   "goodFor": "Picture-book stories; many becoming one (community, crowds, collective action); night and nature lyric; bioluminescence and wildlife; tributes and memorials…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/12-light-lines/firefly-pointillism",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name firefly-pointillism (Light & lines)",
+   "tags": [
+    "Light lines"
+   ],
+   "colors": [
+    "#000000",
+    "#05070A",
+    "#070907",
+    "#FFBD57"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-flow-field-wind-lines",
+   "num": 130,
+   "name": "Flow-field Wind Lines",
+   "group": "Film looks",
+   "about": "Thousands of fine ink streamlines, computed from real data, cover an engraved paper chart; short strokes run along them at the speed of the flow…",
+   "goodFor": "Storms, monsoons and other weather; ocean currents and floods; any flow measured against a threshold; air quality and smoke plumes; migration or traffic shown…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/12-light-lines/flow-field",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name flow-field (Light & lines)",
+   "tags": [
+    "Light lines"
+   ],
+   "colors": [
+    "#ECE0C4",
+    "#ECDBB8",
+    "#CEBCA0",
+    "#F0E5CB"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-neon-tubes",
+   "num": 131,
+   "name": "Neon Tubes",
+   "group": "Film looks",
+   "about": "Hand-bent glass tubes on a rainy night street: letters and characters made of single glowing lines with black-painted joins and electrode caps…",
+   "goodFor": "Shop openings and mascot stories; nightlife and city-pop music videos; city and festival night idents; menus and opening hours; product reveals with one…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/12-light-lines/neon-tubes",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name neon-tubes (Light & lines)",
+   "tags": [
+    "Light lines"
+   ],
+   "colors": [
+    "#FF1C09",
+    "#3D75FF",
+    "#8C4DD9",
+    "#38FF5C"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-oscilloscope-math",
+   "num": 132,
+   "name": "Oscilloscope Math",
+   "group": "Film looks",
+   "about": "Mathematics written by one green electron beam on the black glass of an analogue oscilloscope: rotating circles, a trace scrolling from a write…",
+   "goodFor": "Maths and physics lessons; signals, audio and electronics; science explainers; \"how does this formula behave\" pieces; engineering intros; data with a waveform…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/12-light-lines/oscilloscope-math",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name oscilloscope-math (Light & lines)",
+   "tags": [
+    "Light lines"
+   ],
+   "colors": [
+    "#010402",
+    "#0B2412",
+    "#4DFF88",
+    "#8DFFB0"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-brick-toy",
+   "num": 133,
+   "name": "Brick Toy",
+   "group": "Film looks",
+   "about": "Stop-motion toy-brick videos shot like macro photography on a real desk: a world built from interlocking plastic bricks with round studs, animated a…",
+   "goodFor": "Toy and kids' content, product builds, step-by-step assembly explainers, space and science stories, playful brand stories, YouTube build series.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/brick-toy",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name brick-toy (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-crayon-world-3d",
+   "num": 134,
+   "name": "Crayon World 3D",
+   "group": "Film looks",
+   "about": "A real 3D world, flown through by a moving camera, but every frame is redrawn as a child's wax-crayon drawing on textured paper: one dark outline…",
+   "goodFor": "Short stories; tributes and memorials; journeys and homecomings; childhood and family memories; gentle charity or community films; children's explainers about…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/crayon-world",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name crayon-world (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-glass-product-render",
+   "num": 135,
+   "name": "Glass Product Render",
+   "group": "Film looks",
+   "about": "Launch-video product rendering in transparent and frosted glass: a dark-field studio, strip-light sweeps, dispersion, caustics, light travelling…",
+   "goodFor": "Product launches, consumer tech and hardware, beauty and fragrance, feature reveals, premium brand teasers, launch videos on YouTube.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/glass-product",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name glass-product (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-isometric-picture-book",
+   "num": 136,
+   "name": "Isometric Picture Book",
+   "group": "Film looks",
+   "about": "A calm explainer of an everyday rule, set in one real place drawn in true isometric with flat colour: small faceless people seen from behind do the…",
+   "goodFor": "Everyday rules and etiquette, queues and boarding, \"why is this order faster\" comparisons, how-a-place-works YouTube explainers, venue or service onboarding.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/isometric-picture-book",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name isometric-picture-book (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-low-poly-isometric-island",
+   "num": 137,
+   "name": "Low-poly Isometric Island",
+   "group": "Film looks",
+   "about": "A tiny faceted world seen through an orthographic isometric lens: everything is a geometric block, and everything that appears arrives with a bounce…",
+   "goodFor": "Game trailers and world building, calm and ambient content, growth stories (a startup's year, a town), seasons and time-of-day explainers, process explainers…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/lowpoly-island",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name lowpoly-island (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-memphis-diorama",
+   "num": 138,
+   "name": "Memphis Diorama",
+   "group": "Film looks",
+   "about": "A place built as a tabletop model: on warm white paper an organic, grainy frame grows open, and inside it a small world in flat Memphis colours, ink…",
+   "goodFor": "Website heroes and ambient loops, seasonal series, how-things-work cutaways, city data maps, calm brand stories, focus and ambient videos on YouTube.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/memphis-diorama",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name memphis-diorama (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-paper-pop-up-book",
+   "num": 139,
+   "name": "Paper Pop-up Book",
+   "group": "Film looks",
+   "about": "A pop-up book on a real desk becomes a stage: flat cut-paper actors with white borders perform in front of paper sets that spring up from the page…",
+   "goodFor": "Children's stories, game trailers, story-led brand videos, step-by-step processes told as spreads, seasonal content, picture-book series on YouTube.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/paper-popup",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name paper-popup (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-tilt-shift-miniature",
+   "num": 140,
+   "name": "Tilt-Shift Miniature",
+   "group": "Film looks",
+   "about": "A real-looking place photographed from high above with a tilted lens and a time-lapse camera, so the whole world reads as a tabletop model.",
+   "goodFor": "City and destination promos, real estate, transport and logistics, event setups, \"a day in\" stories, city explainers on YouTube.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/13-3d-miniature/tilt-shift",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name tilt-shift (3D & miniature)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-archive-light-table",
+   "num": 141,
+   "name": "Archive Light Table",
+   "group": "Film looks",
+   "about": "Real archive objects (glass negatives, slides, letters, telegrams, clippings, drawings) lie on a cool, backlit light table.",
+   "goodFor": "Brand and company history, archive and museum stories, \"what really happened\" history videos, anniversaries, product heritage.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/archive-lighttable",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name archive-lighttable (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [
+    "#F7F9FB",
+    "#15171A",
+    "#FF5A1F"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-engineering-briefing-board",
+   "num": 142,
+   "name": "Engineering Briefing Board",
+   "group": "Film looks",
+   "about": "One real whiteboard wall, filmed: window light on enamel, ghosts of erased marker, frame and tray.",
+   "goodFor": "Engineering and design choices, option comparisons, project briefings, \"why was it built this way\" YouTube videos, roadmaps and budgets.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/briefing-board",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name briefing-board (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-lidar-survey",
+   "num": 143,
+   "name": "LiDAR Survey",
+   "group": "Film looks",
+   "about": "Real airborne laser points of a real place, floating in the dark as a measured cloud; a scan line or a cutting plane passes through them and the…",
+   "goodFor": "Archaeology and heritage, what lies under a forest, construction and site surveys, flood and landslide explainers, \"what lidar sees\" science videos.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/lidar-survey",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name lidar-survey (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [
+    "#05080A",
+    "#1F3F35",
+    "#5C9A7A",
+    "#E2F3DC"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-microscope-story",
+   "num": 144,
+   "name": "Microscope Story",
+   "group": "Film looks",
+   "about": "Real, licence-clean microscopy of a real specimen, seen as it is, and one continuous change of scale that carries the viewer from the glass slide in…",
+   "goodFor": "Biology and medicine explainers, materials science, product-science claims backed by real scans, lab and instrument launches, \"how small is it\" scale videos.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/microscope",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name microscope (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [
+    "#F4F1EC",
+    "#0B0D0F",
+    "#2A3036",
+    "#181B1F"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-radar-sweep-documentary",
+   "num": 145,
+   "name": "Radar Sweep Documentary",
+   "group": "Film looks",
+   "about": "A black world that exists only where a scanning beam has passed: terrain, machines and sites light up in a cold blue as the beam crosses them, then…",
+   "goodFor": "History of science and engineering, archaeology and reconstructions of sites, astronomy and deep-space tracking, survey and mapping stories, \"the night it…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/dark-documentary",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name dark-documentary (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [
+    "#000000",
+    "#B3DBFF",
+    "#80B3FF",
+    "#EEF2F6"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-satellite-briefing",
+   "num": 146,
+   "name": "Satellite Briefing",
+   "group": "Film looks",
+   "about": "Real satellite imagery of a real place, graded down to an analyst's grey, with thin white measurement lines drawn on the ground: a lock-on reticle…",
+   "goodFor": "Climate and geography explainers, \"the map is wrong\" stories, open-source investigations, before-and-after of dams, coasts and cities, site briefings.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/satellite-briefing",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name satellite-briefing (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [
+    "#070B0E",
+    "#A1A7A9",
+    "#F2F5F6",
+    "#FFBE55"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-security-x-ray",
+   "num": 147,
+   "name": "Security X-ray",
+   "group": "Film looks",
+   "about": "The picture is a screening console: objects ride a belt through a scanner and come out as glowing density maps, orange where they are organic, green…",
+   "goodFor": "Airport and customs rules, parcel and cargo inspection, what is inside a product, teardown comparisons, packing tips, \"can you take this on a plane?\" series.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/security-xray",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name security-xray (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [
+    "#1B1E23",
+    "#0C0D10",
+    "#03070C",
+    "#8CA1BF"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-thermal-camera",
+   "num": 148,
+   "name": "Thermal Camera",
+   "group": "Film looks",
+   "about": "A handheld infrared camera surveys an ordinary scene and shows where the heat is: the world is rendered twice, once as a dark night picture and once…",
+   "goodFor": "Building and energy inspection, wildlife at night, machines and electrics, cooking and kitchen science, sport and the body, \"where does the heat go\" explainers.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/14-instruments/thermal-camera",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name thermal-camera (Instruments & evidence)",
+   "tags": [
+    "Instruments"
+   ],
+   "colors": [
+    "#000008",
+    "#120554",
+    "#4D0894",
+    "#991294"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-3d-map-explainer",
+   "num": 149,
+   "name": "3D Map Explainer",
+   "group": "Film looks",
+   "about": "Real terrain and satellite imagery under a low, warm sun, flown by a camera that dives from the globe into one place, slices the ground open, flies…",
+   "goodFor": "News and geopolitics, energy, trade and shipping, rivers, borders and terrain, infrastructure and megaprojects, history of a place, natural hazards.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/15-data-maps/map-explainer",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name map-explainer (Data & maps)",
+   "tags": [
+    "Data maps"
+   ],
+   "colors": [
+    "#FFE2B8",
+    "#5F6872",
+    "#FFA63D",
+    "#FFC36B"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-blob-simulation",
+   "num": 150,
+   "name": "Blob Simulation",
+   "group": "Film looks",
+   "about": "A crowd of soft, flocked blob creatures runs a real simulation on a paper lab board: they hop, eat, tire, vanish and multiply by the rules…",
+   "goodFor": "Evolution and natural selection, game theory and agent-based models, epidemics, queues and markets, traffic and crowds, \"what happens if everyone does X\".",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/15-data-maps/pip-simulation",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name pip-simulation (Data & maps)",
+   "tags": [
+    "Data maps"
+   ],
+   "colors": [
+    "#4A6FE3",
+    "#8B67D6",
+    "#E0607E",
+    "#F2604A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-data-physicalization",
+   "num": 151,
+   "name": "Data Physicalization",
+   "group": "Film looks",
+   "about": "Real statistics built as real objects: every unit is a countable piece of material (a plate, a block, a coin, a bar) stacked to exact scale on a…",
+   "goodFor": "Annual reports and investor updates, energy and economics explainers, ESG data, \"how big is a billion\" scale videos, company milestones.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/15-data-maps/data-physical",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name data-physical (Data & maps)",
+   "tags": [
+    "Data maps"
+   ],
+   "colors": [
+    "#C4BEB4",
+    "#C8CCD1",
+    "#9FD3D6",
+    "#D2B07A"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-data-storytelling",
+   "num": 152,
+   "name": "Data Storytelling",
+   "group": "Film looks",
+   "about": "A chart that tells a story: real data, drawn mark by mark on cream paper by a red–blue pencil, with handwritten notes pinned to the numbers.",
+   "goodFor": "Data journalism, climate and science explainers, annual reports, \"the chart that explains…\" YouTube videos, one-number reels, sports and economics stories.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/15-data-maps/dataviz",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name dataviz (Data & maps)",
+   "tags": [
+    "Data maps"
+   ],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-projection-on-white-model",
+   "num": 153,
+   "name": "Projection on White Model",
+   "group": "Film looks",
+   "about": "A pure white massing model of a real place stands on a plinth in a dark room, and a projector paints data onto it as light: one layer at a time…",
+   "goodFor": "Urban planning and city history, development and real-estate pitches, flood, sun and shadow studies, exhibition and gallery videos.",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/15-data-maps/white-model",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name white-model (Data & maps)",
+   "tags": [
+    "Data maps"
+   ],
+   "colors": [
+    "#F3F3F1"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-transit-map",
+   "num": 154,
+   "name": "Transit Map",
+   "group": "Film looks",
+   "about": "A metro schematic printed on a physical sheet: lines held to eight directions, white stops, black-outlined interchange capsules, water as a flat…",
+   "goodFor": "Transport and city growth, any network growing over time (store openings, routes, cables), roadmaps and careers drawn as lines, two systems compared, \"how it…",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/film-styles/styles/15-data-maps/transit-map",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + film-styles, name transit-map (Data & maps)",
+   "tags": [
+    "Data maps"
+   ],
+   "colors": [
+    "#1B1918",
+    "#F2EEE5",
+    "#1B1C1E",
+    "#4A4740"
+   ],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-animated-explainer",
+   "num": 155,
+   "name": "FavStash animated explainer",
+   "group": "Animated formats",
+   "about": "Fully animated reel: locked voice, one lit colour field, one big hero card per spoken beat, spoken line word-lit at the top, optional cartoon cursor…",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/animated-explainer/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + animated-explainer (voice must be Andrew's real voice for his pages)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-product-motion-ads",
+   "num": 156,
+   "name": "FavStash product motion ads",
+   "group": "Animated formats",
+   "about": "Vertical motion-graphics ad built from the product itself (app, site, screenshots), every sound on its frame.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-animated/product-motion-ads/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + product-motion-ads",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-herk-motion-showreel",
+   "num": 157,
+   "name": "Herk motion showreel",
+   "group": "Animated formats",
+   "about": "10-30 s brand reel: one motif through labelled craft chapters, persistent HUD, cuts on a 120-130 BPM grid, held logo lockup (16:9 by default).",
+   "goodFor": "",
+   "source": "vendor/herk-edit-kit/skills/motion-showreel/",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "skill motion-showreel",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-concept-explainer-short",
+   "num": 158,
+   "name": "Concept explainer short",
+   "group": "Animated formats",
+   "about": "9:16 hook → explanation → payoff → CTA, big burned karaoke captions, one visual per scene from scenes.json; Python build, no Remotion.",
+   "goodFor": "",
+   "source": "vendor/agent-video-toolkit/templates/concept-explainer-short/",
+   "license": "Agent Video Toolkit (MIT)",
+   "runsOn": "YSA / code (ffmpeg)",
+   "how": "gen_vo.py → gen_captions.py → build.py; use real recorded voice for Andrew's pages",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-cartoon-character",
+   "num": 159,
+   "name": "FavStash cartoon character",
+   "group": "Presenters",
+   "about": "Lip-synced 2D cartoon presenter (blinks, poses on the beat).",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-characters/cartoon-character/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + cartoon-character (bring your own character art)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-3d-character",
+   "num": 160,
+   "name": "FavStash 3D character",
+   "group": "Presenters",
+   "about": "Chibi 3D kid talking on a pastel stage, cuts on words (Three.js, no Blender).",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-characters/3d-character/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "edit-video + 3d-character",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "sf-favstash-blender-director",
+   "num": 161,
+   "name": "FavStash Blender director",
+   "group": "Presenters",
+   "about": "Narrated two-character 3D episode directed in Blender from a script.",
+   "goodFor": "",
+   "source": "vendor/favstash-skills/skills/3-styles-characters/blender-director/",
+   "license": "FavStash (Apache-2.0)",
+   "runsOn": "YSA / code (Blender)",
+   "how": "needs Blender (headless blender -b works)",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "cap-herk-boxed",
+   "name": "Herk boxed captions",
+   "group": "Captions",
+   "about": "1-3 word ALL CAPS captions in a dark box with a thin light edge; key words in colour or a serif accent.",
+   "source": "vendor/herk-edit-kit/docs/EDITING-PLAYBOOK.md",
+   "license": "Herk Edit Kit (MIT)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "skill short-form-edit (caption layer)",
+   "tags": [],
+   "colors": [
+    "#111111",
+    "#FFFFFF",
+    "#E5484D",
+    "#2BB3A3"
+   ],
+   "house": false,
+   "preview": "previews/cap-herk-boxed.jpg",
+   "video": "previews/cap-herk-boxed.mp4"
+  },
+  {
+   "id": "cap-video-use",
+   "name": "Outlined 2-word subtitles",
+   "group": "Captions",
+   "about": "2-word UPPERCASE subtitles, Helvetica Bold white with a thin black outline in the bottom safe zone.",
+   "source": "vendor/video-use/helpers/render.py",
+   "license": "video-use (MIT)",
+   "runsOn": "YSA / code (ffmpeg)",
+   "how": "video-use helpers/render.py with an EDL",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/cap-video-use.jpg",
+   "video": "previews/cap-video-use.mp4"
+  },
+  {
+   "id": "cap-andrew-white",
+   "name": "Andrew's clean white captions",
+   "house": true,
+   "group": "Captions",
+   "about": "Inter Display Bold white, soft shadow, no box, sentence case; the spoken word full white.",
+   "source": "docs/edit-style-lock.md",
+   "license": "House style",
+   "runsOn": "Engine (tools/house_captions.py)",
+   "how": "tools/house_captions.py",
+   "tags": [],
+   "colors": [],
+   "preview": "previews/cap-andrew-white.jpg",
+   "video": "previews/cap-andrew-white.mp4"
+  },
+  {
+   "id": "hf-biennale-yellow",
+   "name": "Frame look: Biennale Yellow",
+   "group": "Cards",
+   "about": "Warm parchment grounds, a single deep indigo ink, solar yellow deployed as bloom / panel / tile underprint, Instrument Serif display + Archivo sans…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/biennale-yellow/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#E9E5DB",
+    "#DCD6C4",
+    "#F1EE2E",
+    "#F8F39B"
+   ],
+   "house": false,
+   "preview": "previews/hf-biennale-yellow.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-blockframe",
+   "name": "Frame look: BlockFrame",
+   "group": "Cards",
+   "about": "4px black borders + 8px hard offset shadows, the five-pastel candy palette (pink/blue/green/yellow/cream) plus black/white/off-white, Inter 800–900…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/blockframe/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#000000",
+    "#FFFFFF",
+    "#FFFDF5",
+    "#FE90E8"
+   ],
+   "house": false,
+   "preview": "previews/hf-blockframe.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-blue-professional",
+   "name": "Frame look: Blue Professional",
+   "group": "Cards",
+   "about": "Warm cream canvas, a single saturated cobalt (#1e2bfa) as the only accent, the three-step gray text ladder, Space Grotesk (display/numerals/chrome)…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/blue-professional/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#1E2BFA",
+    "#FDFAE7",
+    "#111111",
+    "#6B6B6B"
+   ],
+   "house": false,
+   "preview": "previews/hf-blue-professional.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-bold-poster",
+   "name": "Frame look: Bold Poster",
+   "group": "Cards",
+   "about": "Four-color palette (white / brown-black ink / tomato red / off-white), the three-face stack (Shrikhand display tilted at poster scale, Libre…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/bold-poster/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#FFFFFF",
+    "#1C1410",
+    "#D8000F",
+    "#F5F2EF"
+   ],
+   "house": false,
+   "preview": "previews/hf-bold-poster.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-broadside",
+   "name": "Frame look: Broadside",
+   "group": "Cards",
+   "about": "Two-register surface system (dark ink-black / fire-orange), massive Barlow in lowercase weight 900 treated as graphic primitive, IBM Plex Mono…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/broadside/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#111111",
+    "#1A1A18",
+    "#E85D26",
+    "#F0ECE5"
+   ],
+   "house": false,
+   "preview": "previews/hf-broadside.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-capsule",
+   "name": "Frame look: Capsule",
+   "group": "Cards",
+   "about": "Pill geometry (9999px small / 2rem cards) with a 2px ink outline on everything, the sun-bleached cream canvas, the nine-color candy palette, Bodoni…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/capsule/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#F5F5F0",
+    "#1A1A1A",
+    "#1E1E1E",
+    "#FFFFFF"
+   ],
+   "house": false,
+   "preview": "previews/hf-capsule.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-cartesian",
+   "name": "Frame look: Cartesian",
+   "group": "Cards",
+   "about": "Five-tone warm-stone palette, Playfair Display 400 + Inter, the universal 1px taupe hairline as the only structural device, compass-drafted…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/cartesian/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#EDE8E0",
+    "#E2DBD1",
+    "#1A1A1A",
+    "#5A5A5A"
+   ],
+   "house": false,
+   "preview": "previews/hf-cartesian.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-cobalt-grid",
+   "name": "Frame look: Cobalt Grid",
+   "group": "Cards",
+   "about": "Warm cream paper, electric cobalt ink (the only ink), the permanent graph-paper grid, Newsreader serif 400 + Hanken Grotesk + DM Mono, the…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/cobalt-grid/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#F0EBDE",
+    "#E6E0CE",
+    "#1F2BE0",
+    "#5560E5"
+   ],
+   "house": false,
+   "preview": "previews/hf-cobalt-grid.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-code-editorial",
+   "name": "Frame look: Code editorial",
+   "group": "Cards",
+   "about": "Warm cream paper (never pure white, never cool), a single terracotta coral as scarce \"voltage\", hairline ink elevation (no heavy shadow), EB…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/code-editorial/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#141413",
+    "#FAF9F5",
+    "#EFE9DE",
+    "#ECE3D4"
+   ],
+   "house": false,
+   "preview": "previews/hf-code-editorial.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-coral",
+   "name": "Frame look: Coral",
+   "group": "Cards",
+   "about": "Three-surface system (coral fire / ink black / warm cream), Bebas Neue uppercase tracked + Inter body, the 45° diagonal hatch, decorative wallpaper…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/coral/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#E85D5D",
+    "#D44A4A",
+    "#F5F0E8",
+    "#E8E0D4"
+   ],
+   "house": false,
+   "preview": "previews/hf-coral.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-creative-mode",
+   "name": "Frame look: Creative Mode",
+   "group": "Cards",
+   "about": "Warm cream canvas, 4px ink borders, hard offset shadows (no blur), Archivo Black uppercase at 0.92 line-height, JetBrains Mono taxonomy, Space…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/creative-mode/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#EFE9D9",
+    "#E4DCC4",
+    "#0F0F0F",
+    "#2A2A2A"
+   ],
+   "house": false,
+   "preview": "previews/hf-creative-mode.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-daisy-days",
+   "name": "Frame look: Daisy Days",
+   "group": "Cards",
+   "about": "Sunny-garden pastel palette (cream + turquoise/pink/butter/mint/ lavender/peach/sky + coral accent), charcoal 3px outlines, hard offset shadows…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/daisy-days/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#F5F0E6",
+    "#7ECDC0",
+    "#F7C8D4",
+    "#FDE68A"
+   ],
+   "house": false,
+   "preview": "previews/hf-daisy-days.jpg",
+   "video": null
+  },
+  {
+   "id": "hf-editorial-forest",
+   "name": "Frame look: Editorial Forest",
+   "group": "Cards",
+   "about": "Green/pink/cream editorial triad, Source Serif 4 at weight 500 (optical-size axis) for all display + JetBrains Mono 500 uppercase chrome, flat paper…",
+   "source": "vendor/video-skills/hyperframes/hyperframes/assets/frame-presets/editorial-forest/frame-showcase.html",
+   "license": "HyperFrames (Apache-2.0)",
+   "runsOn": "YSA / code (HyperFrames)",
+   "how": "HyperFrames preset: copy FRAME.md into the project's frame.md",
+   "tags": [
+    "Frame look"
+   ],
+   "colors": [
+    "#2E4A2A",
+    "#243A21",
+    "#3A5A36",
+    "#E89CB1"
+   ],
+   "house": false,
+   "preview": "previews/hf-editorial-forest.jpg",
+   "video": null
+  },
+  {
+   "id": "mg-explainer-default",
+   "name": "Product demo explainer",
+   "group": "Animated formats",
+   "about": "A clean 45-90 s product demo: airy light canvas, the product's own UI rebuilt and used up close.",
+   "source": "vendor/motion-graphics/docs/explainer-default.gif",
+   "license": "Bart's motion-graphics (MIT)",
+   "runsOn": "Claude Code skill",
+   "how": "skill explainer-default",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/mg-explainer-default.jpg",
+   "video": "previews/mg-explainer-default.mp4"
+  },
+  {
+   "id": "mg-explainer-engaging",
+   "name": "One-take journey explainer",
+   "group": "Animated formats",
+   "about": "One hero element travels through the product's workflow on one big canvas; the camera follows it.",
+   "source": "vendor/motion-graphics/docs/explainer-engaging.gif",
+   "license": "Bart's motion-graphics (MIT)",
+   "runsOn": "Claude Code skill",
+   "how": "skill explainer-engaging",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/mg-explainer-engaging.jpg",
+   "video": "previews/mg-explainer-engaging.mp4"
+  },
+  {
+   "id": "mg-explainer-high-energy",
+   "name": "High-energy promo",
+   "group": "Animated formats",
+   "about": "12-20 s hype reel: beat-locked scene changes, kinetic type, a shape that carries across every cut.",
+   "source": "vendor/motion-graphics/docs/explainer-high-energy.gif",
+   "license": "Bart's motion-graphics (MIT)",
+   "runsOn": "Claude Code skill",
+   "how": "skill explainer-high-energy",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/mg-explainer-high-energy.jpg",
+   "video": "previews/mg-explainer-high-energy.mp4"
+  },
+  {
+   "id": "mg-demo-cutaway",
+   "name": "Motion B-roll cutaway",
+   "group": "Animated formats",
+   "about": "Motion-graphic cutaways timed to the speaker's words, one shape that morphs and never cuts.",
+   "source": "vendor/motion-graphics/docs/demo-cutaway.gif",
+   "license": "Bart's motion-graphics (MIT)",
+   "runsOn": "Claude Code skill",
+   "how": "skill motion-broll",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/mg-demo-cutaway.jpg",
+   "video": "previews/mg-demo-cutaway.mp4"
+  },
+  {
+   "id": "mg-demo-panel",
+   "name": "Motion B-roll panel",
+   "group": "Animated formats",
+   "about": "A motion-graphic panel beside the talking head, driven by a cursor, spring motion.",
+   "source": "vendor/motion-graphics/docs/demo-panel.gif",
+   "license": "Bart's motion-graphics (MIT)",
+   "runsOn": "Claude Code skill",
+   "how": "skill motion-broll",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/mg-demo-panel.jpg",
+   "video": "previews/mg-demo-panel.mp4"
+  },
+  {
+   "id": "house-s1",
+   "name": "S1 Split Explainer",
+   "group": "Talking head",
+   "house": true,
+   "about": "Light background (white, or soft pale-blue/beige gradient).",
+   "goodFor": "Screen walkthroughs with a face cam (SwitchYard-type), tool lists, news.",
+   "source": "docs/editing-styles.md",
+   "license": "House style (reference reel: copy the grammar only)",
+   "runsOn": "Engine (tools/stylekit.py)",
+   "how": "tools/stylekit.py --style s1",
+   "tags": [
+    "Andrew's style"
+   ],
+   "colors": [],
+   "preview": "previews/house-s1.jpg",
+   "video": null
+  },
+  {
+   "id": "house-s2",
+   "name": "S2 Editorial",
+   "group": "Talking head",
+   "house": true,
+   "about": "Warm beige paper (#E6DCCB-ish). Top: screen recordings/UI on a floating card with soft shadow; sometimes full-bleed B-roll (him at the monitor…",
+   "goodFor": "Taste/design-y explainers, \"my workflow\", premium feel.",
+   "source": "docs/editing-styles.md",
+   "license": "House style (reference reel: copy the grammar only)",
+   "runsOn": "Engine (tools/stylekit.py)",
+   "how": "tools/stylekit.py --style s2",
+   "tags": [
+    "Andrew's style"
+   ],
+   "colors": [],
+   "preview": "previews/house-s2.jpg",
+   "video": null
+  },
+  {
+   "id": "house-s3",
+   "name": "S3 Motion Header",
+   "group": "Talking head",
+   "house": true,
+   "about": "Dark. Variant green: black/deep-green glass + lime accent (#B6F36A).",
+   "goodFor": "Talking-head explainers where the visual can be built from screenshots/text (voice-note scripts, opinion pieces).",
+   "source": "docs/editing-styles.md",
+   "license": "House style (reference reel: copy the grammar only)",
+   "runsOn": "Engine (tools/stylekit.py)",
+   "how": "tools/stylekit.py --style s3",
+   "tags": [
+    "Andrew's style"
+   ],
+   "colors": [],
+   "preview": "previews/house-s3.jpg",
+   "video": null
+  },
+  {
+   "id": "house-s4",
+   "name": "S4 Podcast Letterbox",
+   "group": "Talking head",
+   "house": true,
+   "about": "Black 9:16. 16:9 footage full-width in the middle (~y 600–1210).",
+   "goodFor": "Podcast and interview clips (Get Real, One Feature Teardown).",
+   "source": "docs/editing-styles.md",
+   "license": "House style (reference reel: copy the grammar only)",
+   "runsOn": "Engine (tools/stylekit.py)",
+   "how": "tools/stylekit.py --style s4",
+   "tags": [
+    "Andrew's style"
+   ],
+   "colors": [],
+   "preview": "previews/house-s4.jpg",
+   "video": null
+  },
+  {
+   "id": "house-s5",
+   "name": "S5 POV text",
+   "group": "Talking head",
+   "house": true,
+   "about": "Screenshot/dashboard on top, 3 short lines of white text on black boxes in the middle (\"POV: you used X to …\", \"a → b → c\", \"find → copy → win\")…",
+   "goodFor": "Building-in-public / tool demos, Trial Reels, Stories.",
+   "source": "docs/editing-styles.md",
+   "license": "House style (reference reel: copy the grammar only)",
+   "runsOn": "Engine (tools/stylekit.py)",
+   "how": "tools/stylekit.py --style s5",
+   "tags": [
+    "Andrew's style"
+   ],
+   "colors": [],
+   "preview": "previews/house-s5.jpg",
+   "video": null
+  },
+  {
+   "id": "house-s6",
+   "name": "S6 Raw vs Edited",
+   "group": "Talking head",
+   "house": true,
+   "about": "Textured warm-brown background, tracked uppercase title (\"HOW CLAUDE EDITS MY VIDEOS\"), date line above.",
+   "goodFor": "*The Engine* series — show raw footage vs our edit.",
+   "source": "docs/editing-styles.md",
+   "license": "House style (reference reel: copy the grammar only)",
+   "runsOn": "Engine (tools/stylekit.py)",
+   "how": "tools/stylekit.py --style s6",
+   "tags": [
+    "Andrew's style"
+   ],
+   "colors": [],
+   "preview": "previews/house-s6.jpg",
+   "video": null
+  },
+  {
+   "id": "car-split-screen",
+   "name": "Split screen",
+   "group": "Carousels",
+   "about": "Two stacked frames per slide with subtitle-style white captions; frames from the person's own video.",
+   "goodFor": "talking head video",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style split-screen",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/car-split-screen.jpg",
+   "video": null,
+   "images": [
+    "previews/car-split-screen-2.jpg",
+    "previews/car-split-screen-3.jpg",
+    "previews/car-split-screen-4.jpg"
+   ]
+  },
+  {
+   "id": "car-illustrated",
+   "name": "Illustrated",
+   "group": "Carousels",
+   "about": "Full-bleed illustration per slide, headline inside the art.",
+   "goodFor": "ideas, metaphors",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style illustrated",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/car-illustrated.jpg",
+   "video": null,
+   "images": [
+    "previews/car-illustrated-2.jpg",
+    "previews/car-illustrated-3.jpg",
+    "previews/car-illustrated-4.jpg"
+   ]
+  },
+  {
+   "id": "car-this-vs-that",
+   "name": "This vs that",
+   "group": "Carousels",
+   "about": "Comparison on every slide: vs, strike-through, arrows, before/after.",
+   "goodFor": "myths, mistakes, upgrades",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style this-vs-that",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/car-this-vs-that.jpg",
+   "video": null,
+   "images": [
+    "previews/car-this-vs-that-2.jpg",
+    "previews/car-this-vs-that-3.jpg",
+    "previews/car-this-vs-that-4.jpg"
+   ]
+  },
+  {
+   "id": "car-minimal-text",
+   "name": "Minimal text",
+   "group": "Carousels",
+   "about": "Plain background, one short serif/typewriter statement, lots of space.",
+   "goodFor": "opinions, confessions, lessons",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style minimal-text",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/car-minimal-text.jpg",
+   "video": null,
+   "images": [
+    "previews/car-minimal-text-2.jpg",
+    "previews/car-minimal-text-3.jpg",
+    "previews/car-minimal-text-4.jpg"
+   ]
+  },
+  {
+   "id": "car-text-on-photo",
+   "name": "Text on photo",
+   "group": "Carousels",
+   "about": "Casual real photo of the person, one white line of text over it.",
+   "goodFor": "personal stories",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style text-on-photo",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": "previews/car-text-on-photo.jpg",
+   "video": null,
+   "images": [
+    "previews/car-text-on-photo-2.jpg",
+    "previews/car-text-on-photo-3.jpg",
+    "previews/car-text-on-photo-4.jpg"
+   ]
+  },
+  {
+   "id": "car-cutout-objects",
+   "name": "Cutout objects",
+   "group": "Carousels",
+   "about": "Cut-out objects around a bold headline on a light background; rankings, stacks.",
+   "goodFor": "lists, rankings, tools",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style cutout-objects",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "car-magazine-cover",
+   "name": "Magazine cover",
+   "group": "Carousels",
+   "about": "Editorial portrait, kicker + serif/condensed headline in the lower third.",
+   "goodFor": "stories, news, quotes",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style magazine-cover",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  },
+  {
+   "id": "car-youtube-thumbnail",
+   "name": "YouTube thumbnail",
+   "group": "Carousels",
+   "about": "Dramatic photo, dark gradient, huge condensed caps headline with one accent word, SWIPE FOR MORE.",
+   "goodFor": "numbered lists, big claims",
+   "source": "docs/carousel-styles/README.md",
+   "license": "House format (refs: copy the grammar only)",
+   "runsOn": "Engine (1 → 20 runs)",
+   "how": "carousel_style youtube-thumbnail",
+   "tags": [],
+   "colors": [],
+   "house": false,
+   "preview": null,
+   "video": null
+  }
+ ]
+}

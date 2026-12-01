@@ -8,6 +8,10 @@ What the platform can do today: `docs/platform-features.md`. Every outside repo 
 
 ---
 
+## Dec 1, 2026: Styles gallery (see every style, pick the ones you like)
+- `tools/styles_catalog.py` builds `styles/catalog.json` (196 styles: 161 short-form imports, 13 HyperFrames frame looks, 5 motion-graphics demos, 3 caption looks, Andrew's S1-S6 (house only), 8 carousel styles) + `styles/previews/` (480 px stills, short muted MP4s for moving ones; HTML rendered by `tools/styles_previews.mjs`). `--upload` publishes to Storage `library/style-catalog/`.
+- App: Styles → Gallery (`/style-gallery`), picks saved as brand setting `style_picks`; MCP `list_style_gallery`, `pick_style`.
+
 ## Nov 30, 2026: open-source imports, batch 2 (short-form styles, editing, audio)
 PR https://github.com/andrewpreneur/content-management/pull/3 (branch `imports/short-form-styles`). Andrew reviewed and said it looks good.
 - **161 short-form styles and style pieces** cataloged in `docs/short-form-styles.md`:
