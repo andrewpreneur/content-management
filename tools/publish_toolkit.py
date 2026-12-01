@@ -9,13 +9,13 @@ import importlib.util, io, tarfile, requests
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('ycs', R / 'tools/ycs_sync.py'); ycs = importlib.util.module_from_spec(spec); spec.loader.exec_module(ycs)
-FILES = ['docs/content-value.md', 'tools/carousel_formats.py', 'tools/story_ytpromo.py', 'tools/shoot.js', 'docs/carousel-formats.md', 'research/brand/pfp_andrew.png', 'tools/recipe_run.py', 'tools/longform_layout.py', 'tools/montage_intro.py', 'tools/intro_edit.py', 'tools/remix.py', 'styles/saassuite/tokens.json', 'tools/drive_range_proxy.py', 'tools/drive_upload.py', 'tools/transcribe.py',
+FILES = ['docs/short-form-styles.md', 'docs/content-value.md', 'tools/carousel_formats.py', 'tools/story_ytpromo.py', 'tools/shoot.js', 'docs/carousel-formats.md', 'research/brand/pfp_andrew.png', 'tools/recipe_run.py', 'tools/longform_layout.py', 'tools/montage_intro.py', 'tools/intro_edit.py', 'tools/remix.py', 'styles/saassuite/tokens.json', 'tools/drive_range_proxy.py', 'tools/drive_upload.py', 'tools/transcribe.py',
          'tools/sound_mix.py', 'tools/drive_fetch.py', 'tools/yt_push.py', 'tools/explainer_render.mjs', 'tools/explainer_setup.sh', 'docs/ai-video-rules.md',
          'docs/sops/12-longform-edits.md', 'docs/sops/14-video-projects.md', 'docs/sops/15-produce-for-youtube.md', 'docs/sops/16-engine-edit.md', 'docs/edit-style-lock.md', 'docs/brand-video/reference/instagram-basic.png', 'docs/templates.md',
          'docs/brand-video/reference/template-instagram-basic-ad.jpg', 'docs/brand-video/reference/template-podcast-montage.jpg', 'tools/house_captions.py', 'tools/style_check.py',
          'tools/fonts/InterDisplay-Bold.ttf', 'tools/thumb_compose.py', 'docs/thumbnail-hosts.json',
          'docs/sops/02-multiplier-run.md', 'docs/brand.md', 'tools/reel.py', 'tools/variants.py', 'tools/brand_look.py', 'tools/prompts/text-pack.md', 'vendor/motion-graphics/skills/sound-effects/MUSIC.md', 'tools/reel_variants.py', 'tools/hmc_split.py', 'docs/sops/17-reel-variants.md', 'tools/longform_review.py', 'docs/sops/09-longform-review.md']
-DIRS = ['tools/fonts', 'tools/thumb_examples', 'styles/saassuite/fonts', 'vendor/motion-graphics/skills/sound-effects/sfx/kit']
+DIRS = ['vendor/favstash-skills', 'tools/fonts', 'tools/thumb_examples', 'styles/saassuite/fonts', 'vendor/motion-graphics/skills/sound-effects/sfx/kit']
 
 PACKS = {
     'longform.tar.gz': (FILES, DIRS, b"Your Content System job toolkit. Follow docs/sops/12-longform-edits.md (intro/outro/montage) or docs/sops/15-produce-for-youtube.md (ready for YouTube) or docs/sops/16-engine-edit.md (drop-folder edits) or docs/sops/17-reel-variants.md (reel test versions). Needs ffmpeg, python3, numpy, requests, faster-whisper.\n"),
