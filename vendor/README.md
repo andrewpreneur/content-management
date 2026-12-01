@@ -24,3 +24,5 @@ Credit the source in the app wherever its style is offered.
 | `motion-graphics/` | Bart's motion-graphics skills (motion-broll, explainers, sound-effects, object-separation) |
 | `instagram-agent-skill/` | ig-* skills + hook scorer |
 | `video-skills/` | ghost-editor, claude-shorts, ffmpeg-skill, HyperFrames (+craft), routing |
+| [blader/humanizer](https://github.com/blader/humanizer) | MIT | Writing skill: 26 AI-writing tells + rewrite method. Every caption/post goes through it (engine skill `.claude/skills/humanizer`, app `_shared/humanize.ts`) | `humanizer/` |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | Coding-process skills for agents (plans, TDD, debugging, verification, reviews, worktrees) | `superpowers/` (+ `.claude/skills/` links) |

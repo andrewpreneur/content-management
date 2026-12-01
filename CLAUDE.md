@@ -63,3 +63,7 @@ Never publish a 100% AI talking-head video. Allowed: extra angles for a visual h
 - `outputs/` — one folder per multiplier run (text, carousel, stories, manifest). Videos live in Drive/review page, not git.
 - `docs/sops/` — step-by-step SOPs (intake → multiplier → stories → review → posting → agents).
 - `logs/` — daily logs.
+
+## Superpowers + humanizer (Dec 2026, Andrew)
+- **Superpowers** coding skills (obra/superpowers, MIT, in `.claude/skills/`: brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, requesting/receiving-code-review, subagent-driven-development, using-git-worktrees, finishing-a-development-branch …). Use them for coding work. Andrew's rules still win: do the work, only bring him what is risky or truly needs him, no long Q&A before building.
+- **humanizer** (blader/humanizer, MIT): every caption, post, title and on-screen line we write goes through it before anyone sees it.
