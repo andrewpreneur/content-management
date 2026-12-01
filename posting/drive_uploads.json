@@ -1016,10 +1016,10 @@
   "status": "uploaded"
  },
  "/home/user/work/formats/pod3-04/pod3-04-v3.mp4": {
-  "driveId": "1DbXw9O_ZznZckESO0DLP7CA_DdVhFleq",
+  "driveId": "1dupMiBqkYM6BxZA1awnZUQoAMS7t86mW",
   "name": "pod3-04-v3.mp4",
   "folder": "Podcast clips V1-V7/pod3-04",
-  "sizeBytes": 13798405,
+  "sizeBytes": 50344353,
   "mimeType": "video/mp4",
   "status": "uploaded"
  },
@@ -2368,10 +2368,10 @@
   "status": "uploaded"
  },
  "/home/user/work/formats/pod3-04/pod3-04-v4.mp4": {
-  "driveId": "1ZN2bNcrACIQdYJrjNr84oKBc69xnylIh",
+  "driveId": "1YNacp-daoUdYfBBKne_YKaHAT_2Sg8UO",
   "name": "pod3-04-v4.mp4",
   "folder": "Podcast clips V1-V7/pod3-04",
-  "sizeBytes": 13560316,
+  "sizeBytes": 53820323,
   "mimeType": "video/mp4",
   "status": "uploaded"
  },
@@ -2944,10 +2944,10 @@
   "status": "uploaded"
  },
  "/home/user/work/formats/pod3-04/pod3-04-v5.mp4": {
-  "driveId": "195x8VAbgGpdH4DnlvVugaQlGnw-gsuYV",
+  "driveId": "1iVOIsnmt4axHqskEyOW-uH5LBgBOqOoz",
   "name": "pod3-04-v5.mp4",
   "folder": "Podcast clips V1-V7/pod3-04",
-  "sizeBytes": 13476919,
+  "sizeBytes": 46214637,
   "mimeType": "video/mp4",
   "status": "uploaded"
  },
@@ -3304,10 +3304,10 @@
   "status": "uploaded"
  },
  "/home/user/work/formats/pod3-04/pod3-04-v6.mp4": {
-  "driveId": "1n0jlG0UxSKYjmXMkkXFcYSoS0ZDb11L7",
+  "driveId": "1DcE2zEr1cTa6tcTZH685eDt04RdDA2ln",
   "name": "pod3-04-v6.mp4",
   "folder": "Podcast clips V1-V7/pod3-04",
-  "sizeBytes": 7469439,
+  "sizeBytes": 26503027,
   "mimeType": "video/mp4",
   "status": "uploaded"
  },
@@ -3728,10 +3728,10 @@
   "status": "uploaded"
  },
  "/home/user/work/formats/pod3-04/pod3-04-v7.mp4": {
-  "driveId": "1G14rd8LZ-J2zdJ_TDExPnkr029XBbzlZ",
+  "driveId": "1rpLyHBj-0kNHBez9L0WrTGlPmnY8oOk8",
   "name": "pod3-04-v7.mp4",
   "folder": "Podcast clips V1-V7/pod3-04",
-  "sizeBytes": 13508048,
+  "sizeBytes": 51667056,
   "mimeType": "video/mp4",
   "status": "uploaded"
  },
@@ -4120,10 +4120,10 @@
   "status": "uploaded"
  },
  "/home/user/work/formats/pod3-04/pod3-04-v1.mp4": {
-  "driveId": "1zjR56qZWB8ryBZArPvl80Q1Kagg1BwPy",
+  "driveId": "1-2DaeOSTE5md1e8v2e_Df7j6laAqVFD8",
   "name": "pod3-04-v1.mp4",
   "folder": "Podcast clips V1-V7/pod3-04",
-  "sizeBytes": 12692291,
+  "sizeBytes": 43963119,
   "mimeType": "video/mp4",
   "status": "uploaded"
  },
@@ -4512,10 +4512,10 @@
   "status": "uploaded"
  },
  "/home/user/work/formats/pod3-04/pod3-04-v2.mp4": {
-  "driveId": "1lQnfer3x86fVHvcuU8g-BEFx3Ia4MTtP",
+  "driveId": "14zu47HcwrFRK4Af4OhjGbrJpUgyMNLUk",
   "name": "pod3-04-v2.mp4",
   "folder": "Podcast clips V1-V7/pod3-04",
-  "sizeBytes": 5883854,
+  "sizeBytes": 20053023,
   "mimeType": "video/mp4",
   "status": "uploaded"
  },
@@ -6140,6 +6140,14 @@
   "name": "pod1-05-v6.mp4",
   "folder": "Podcast clips V1-V7/pod1-05",
   "sizeBytes": 24275015,
+  "mimeType": "video/mp4",
+  "status": "uploaded"
+ },
+ "/home/user/work/formats/pod3-04/pod3-04-v8.mp4": {
+  "driveId": "1Pf0AKElSS15WVSst5LVH32YcRuHVjCy-",
+  "name": "pod3-04-v8.mp4",
+  "folder": "Podcast clips V1-V7/pod3-04",
+  "sizeBytes": 42740583,
   "mimeType": "video/mp4",
   "status": "uploaded"
  }
