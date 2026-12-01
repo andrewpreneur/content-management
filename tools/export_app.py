@@ -554,6 +554,12 @@ def build_episodes(clips):
         files = {k: {'driveId': v[0], 'name': v[1], 'mimeType': v[2]} for k, v in EP_FILES[ep].items()}
         eps.append({'episodeId': ep, 'title': f"{ep.capitalize()}: full episode", 'month': '2026-10', 'durationS': RAW_DURATION[ep], **files, 'clips': 0,
                     'summary': 'Edited episode (V+S). No clips mined yet.'})
+    # Solo episodes: long-form YouTube videos that score as a podcast (content-hq podcastfitpure: Fail = 96/100, Dec 1)
+    eps.append({'episodeId': 'fail-vs', 'title': 'The #1 Reason People Fail Selling GoHighLevel', 'month': '2026-12', 'durationS': 1642.98,
+                'video': {'driveId': '1yK8Oh_u_DYVVCkxcLvDe3yLpp7TvsDu9', 'name': 'Fail V+S - ready for YouTube (retakes cut).mp4', 'mimeType': 'video/mp4'},
+                'audio': {'driveId': '1H_o--s7j1Y7bqLGSQ9RmKHa3N0tWfjwg', 'name': 'Fail - podcast.mp3', 'mimeType': 'audio/mpeg'},
+                'audioWav': {'driveId': '1e_bKspvO4jherpgJt59Ho4VKsBMNnZe0', 'name': 'Fail - podcast.wav', 'mimeType': 'audio/wav'}, 'clips': 0,
+                'summary': 'Solo episode from the YouTube video (youtu.be/6jPKSeuSUSo). Podcast check: 96/100, 6 screen references in 7,610 words. Audio at -16 LUFS.'})
     # Get Real ep. 3 (2026-11-04-podcast-ep3) is a different show from pod3 (interns panel)
     m = json.load(open(os.path.join(OUTS, '2026-11-04-podcast-ep3', 'manifest.json')))
     s = m['source']
