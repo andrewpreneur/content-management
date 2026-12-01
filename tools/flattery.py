@@ -33,6 +33,7 @@ GATES = {"blink": 0.28, "asym": 0.12, "squint": 0.65, "look": 0.6, "jaw": 0.22, 
 
 
 def landmarker(video=True):
+    from frame_map import _preload_egl; _preload_egl()
     from mediapipe.tasks import python as mpt
     from mediapipe.tasks.python import vision as v
     mode = v.RunningMode.VIDEO if video else v.RunningMode.IMAGE

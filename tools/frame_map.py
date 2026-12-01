@@ -40,8 +40,21 @@ def _model(name):
     return str(p)
 
 
+def _preload_egl():
+    """MediaPipe needs libEGL / libGLESv2. Without root, one_to_fifty_setup.sh unpacks them into ~/.local/ycs-egl: load them first."""
+    import ctypes, ctypes.util, glob
+    if ctypes.util.find_library("EGL"): return
+    base = Path.home() / ".local/ycs-egl"
+    for name in ("libGLdispatch.so.0", "libgbm.so.1", "libglapi.so.0", "libEGL_mesa.so.0", "libEGL.so.1", "libGLESv2.so.2"):
+        for f in glob.glob(str(base / "**" / name), recursive=True):
+            try: ctypes.CDLL(f, mode=ctypes.RTLD_GLOBAL)
+            except OSError: pass
+            break
+
+
 class Mapper:
     def __init__(self, video=True):
+        _preload_egl()
         from mediapipe.tasks import python as mpt
         from mediapipe.tasks.python import vision as v
         mode = v.RunningMode.VIDEO if video else v.RunningMode.IMAGE
