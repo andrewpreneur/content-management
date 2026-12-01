@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* Montage intro graphics (transparent, drawn over the graded footage). White captions, a few colour words, no brand colours. */
+@font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'MX'; src: url('fonts/Montserrat-ExtraBold.ttf'); font-weight: 800; }
+@font-face { font-family: 'IT'; src: url('fonts/InterTight-ExtraBold.ttf'); font-weight: 800; }
+* { margin: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+.a { position: absolute; }
+.cap { left: 0; right: 0; bottom: 150px; text-align: center; font: 800 68px/1.1 'MX'; color: #fff; letter-spacing: -0.01em;
+  text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.65); }
+.cap span { display: inline-block; margin: 0 .13em; }
+.slam { left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 36px; font: 260px/0.9 'Anton'; color: #fff; text-transform: uppercase; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.slam span { display: inline-block; }
+.low { left: 110px; top: 175px; display: flex; gap: 20px; align-items: stretch; }
+.low .bar { width: 8px; background: #fff; border-radius: 4px; }
+.low .n { font: 64px/1 'Anton'; color: #fff; text-transform: uppercase; letter-spacing: .01em; text-shadow: 0 4px 20px rgba(0,0,0,.6); }
+.low .r { font: 800 26px 'IT'; color: rgba(255,255,255,.85); margin-top: 8px; letter-spacing: .06em; text-transform: uppercase; }
+.bars div { left: 0; right: 0; height: 0; background: #000; }
+.title { left: 0; right: 0; top: 0; bottom: 0; }
+.tw { left: 120px; font: 250px/0.86 'Anton'; color: #fff; text-transform: uppercase; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.ghl { left: 120px; padding: 6px 34px 0; background: #ffd60a; color: #000; font: 230px/0.95 'Anton'; text-transform: uppercase; }
+.pill { left: 120px; top: 900px; display: flex; align-items: center; gap: 26px; border: 3px solid rgba(110,170,255,.9); border-radius: 999px; padding: 14px 18px 14px 36px;
+  background: rgba(8,14,30,.72); font: 800 36px 'IT'; color: #fff; box-shadow: 0 0 40px rgba(60,130,255,.35); }
+.pill i { width: 2px; height: 40px; background: rgba(255,255,255,.6); }
+.pill b { font: 800 26px 'IT'; letter-spacing: .08em; color: #9cc3ff; border: 2px solid #5e9bff; border-radius: 999px; padding: 8px 22px; }
+.arrow { width: 70px; }
+</style></head>
+<body>
+<div id="root" class="a" style="left:0;top:0;width:1920px;height:1080px"></div>
+<script src="plan.js"></script>
+<script>
+const P = window.PLAN, R = document.getElementById('root');
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const out = (k) => 1 - Math.pow(1 - cl(k), 3), back = (k) => { k = cl(k); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function el(cls, css = '', html = '', p = R) { const d = document.createElement('div'); d.className = 'a ' + cls; d.style.cssText = css; d.innerHTML = html; p.appendChild(d); return d; }
+const COLORS = ['#ffd60a', '#35e36b', '#4d9bff'];
+const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+
+// cinematic bars, a dark wash for slams/title, flashes
+const bars = el('bars', 'left:0;top:0;width:1920px;height:1080px'); const bt = el('', 'top:0', '', bars), bb = el('', 'bottom:0', '', bars);
+const wash = el('', 'left:0;top:0;width:1920px;height:1080px;background:#000;opacity:0');
+const flash = el('', 'left:0;top:0;width:1920px;height:1080px;background:#fff;opacity:0');
+
+// captions: chunks of ≤ 4 words (≤ 26 characters), each word pops in when it's said
+const chunks = [];
+P.bites.forEach((b, bi) => {
+  let cur = [];
+  const push = () => { if (cur.length) chunks.push({ bi, words: cur }); cur = []; };
+  b.words.forEach((w) => {
+    const len = cur.reduce((n, x) => n + x[0].length + 1, 0);
+    if (cur.length >= 4 || (cur.length && len + w[0].length > 26)) push();
+    cur.push(w);
+    if (/[.,?!]$/.test(w[0]) && cur.length >= 2) push();
+  });
+  push();
+});
+chunks.forEach((c, i) => { c.a = c.words[0][1] - 0.05; const nx = chunks[i + 1]; c.b = nx && nx.bi === c.bi ? nx.words[0][1] - 0.05 : P.bites[c.bi].at + P.bites[c.bi].dur + 0.1; });
+const cap = el('cap');
+// slams + lower thirds
+const slam = el('slam', 'opacity:0'); const low = el('low', 'opacity:0', '<div class="bar"></div><div><div class="n"></div><div class="r"></div></div>');
+P.bites.forEach((b) => { if (b.slam) b.slamT = b.slam_at ? b.words.find((w) => norm(w[0]).startsWith(norm(b.slam_at)))[1] : b.words[0][1]; });
+
+// title card
+const T = P.title0, S = P.slam, END = P.total;
+const title = el('title', 'opacity:0');
+const pill = el('pill', '', 'Andrew George + Blake Coker<i></i><b>PODCAST</b>', title);
+const w1 = el('tw', 'top:120px', 'Managing', title), w2 = el('tw', 'top:372px', 'Tasks', title);
+const ghl = el('ghl', 'top:618px', 'In GHL', title);
+const arrows = el('', 'left:740px;top:420px;display:flex;gap:10px;align-items:flex-end', ['#ffd60a', '#4d9bff', '#35e36b'].map((c, i) =>
+  `<svg class="arrow" style="height:${[150, 120, 175][i]}px" viewBox="0 0 70 175" preserveAspectRatio="none"><path d="M35 0 L70 45 L48 45 L48 175 L22 175 L22 45 L0 45 Z" fill="${c}"/></svg>`).join(''), title);
+
+function render(t) {
+  // bars ease in at the start, open up for the title
+  const bh = 120 * out(t / 0.6) * (1 - out((t - T) / 0.5));
+  bt.style.height = bb.style.height = bh + 'px';
+  // which bite / chunk
+  const b = P.bites.find((x) => t >= x.at - 0.02 && t < x.at + x.dur + 0.16);
+  // flash on every cut after the first (short, soft)
+  const cutAt = P.bites.map((x) => x.at).filter((x) => x > 0.1);
+  const lastCut = cutAt.filter((x) => x <= t).pop();
+  let fl = lastCut !== undefined ? Math.max(0, 0.28 * (1 - (t - lastCut) / 0.12)) : 0;
+  // slams
+  let inSlam = false;
+  if (b && b.slam && t >= b.slamT - 0.05) {
+    inSlam = true; const k = t - b.slamT;
+    if (slam.dataset.k !== b.slam) { slam.dataset.k = b.slam; const ws = b.slam.split(' '); slam.innerHTML = ws.map((w, i) => `<span style="color:${i === ws.length - 1 ? COLORS[P.bites.indexOf(b) % 3] : '#fff'}">${w}</span>`).join(''); }
+    [...slam.children].forEach((s, i) => { const e = cl((k - i * 0.09) / 0.22); s.style.opacity = e > 0 ? 1 : 0; s.style.transform = `scale(${lerp(1.7, 1, out(e))})`; });
+    slam.style.opacity = 1 - cl((t - (b.at + b.dur + 0.05)) / 0.12);
+    wash.style.opacity = 0.62 * cl(k / 0.15) * slam.style.opacity;
+    fl = Math.max(fl, 0.45 * (1 - cl(k / 0.14)));
+    const sh = Math.exp(-k * 9) * 14; slam.style.transform = `translate(${Math.sin(k * 90) * sh}px,${Math.cos(k * 70) * sh}px)`;
+  } else { slam.style.opacity = 0; wash.style.opacity = 0; }
+  // captions (hidden under a slam and on the title card)
+  const c = !inSlam && t < T ? chunks.find((x) => t >= x.a && t < x.b) : null;
+  if (c) {
+    const bb_ = P.bites[c.bi], key = c.bi + ':' + c.a;
+    if (cap.dataset.k !== key) {
+      cap.dataset.k = key; const em = (bb_.em || []).map(norm);
+      cap.innerHTML = c.words.map((w) => `<span data-s="${w[1]}" style="color:${em.includes(norm(w[0])) ? COLORS[c.bi % 3] : '#fff'}">${w[0].replace(/[.,]$/, '')}</span>`).join('');
+    }
+    [...cap.children].forEach((s) => { const e = cl((t - +s.dataset.s + 0.04) / 0.14); s.style.opacity = e > 0 ? 1 : 0; s.style.transform = `translateY(${(1 - out(e)) * 18}px) scale(${lerp(1.18, 1, out(e))})`; });
+    cap.style.opacity = 1 - cl((t - (c.b - 0.06)) / 0.06);
+  } else cap.style.opacity = 0;
+  // lower third
+  const lb = P.bites.find((x) => x.lower && t >= x.at && t < x.at + Math.min(3.0, x.dur));
+  if (lb) {
+    const k = t - lb.at, d = Math.min(3.0, lb.dur);
+    low.querySelector('.n').textContent = lb.lower[0]; low.querySelector('.r').textContent = lb.lower[1];
+    const e = out(k / 0.35) * (1 - out((k - d + 0.3) / 0.3)); low.style.opacity = e; low.style.transform = `translateX(${(1 - e) * -40}px)`;
+  } else low.style.opacity = 0;
+  // title card: pill, MANAGING, TASKS, then IN GHL slams on the music's lift, arrows rise, a white dip into the episode
+  if (t >= T - 0.05) {
+    title.style.opacity = 1; wash.style.opacity = Math.max(+wash.style.opacity, 0.5 * out((t - T) / 0.5));
+    const pe = out((t - T - 0.15) / 0.5); pill.style.opacity = pe; pill.style.transform = `translateY(${(1 - pe) * 30}px)`;
+    [[w1, S - 1.15], [w2, S - 0.6]].forEach(([w, at]) => { const e = cl((t - at) / 0.2); w.style.opacity = e > 0 ? 1 : 0; w.style.transform = `scale(${lerp(1.5, 1, out(e))})`; w.style.transformOrigin = 'left center'; });
+    const ge = cl((t - S) / 0.2); ghl.style.opacity = ge > 0 ? 1 : 0; ghl.style.transform = `scale(${lerp(1.6, 1, out(ge))})`; ghl.style.transformOrigin = 'left center';
+    [...arrows.children].forEach((a, i) => { const e = cl((t - S - 0.12 - i * 0.08) / 0.35); a.style.opacity = e; a.style.transform = `translateY(${(1 - back(e)) * 120}px)`; });
+    const k = t - S, sh = k > 0 ? Math.exp(-k * 7) * 16 : 0; title.style.transform = `translate(${Math.sin(k * 80) * sh}px,${Math.cos(k * 60) * sh}px)`;
+    if (k > 0) fl = Math.max(fl, 0.6 * (1 - cl(k / 0.16)));
+    fl = Math.max(fl, cl((t - (END - 0.35)) / 0.3));            // white dip into the first frame of the episode
+  } else title.style.opacity = 0;
+  flash.style.opacity = fl;
+}
+window.VIDEO = { w: 1920, h: 1080, fps: 30, duration: P.total };
+window.seek = async (t) => render(t);
+render(0);
+</script>
+</body></html>
