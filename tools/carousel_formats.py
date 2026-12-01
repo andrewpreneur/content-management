@@ -54,20 +54,26 @@ def slide_html(s, prof):
                 + (f"<div class='lbl' style='bottom:28px'>{esc(s['bot_label'])}</div>" if s.get('bot_label') else ''))
     if f == 'single':
         return (f"<div class='bg' style='background-image:url({U(s['img'])})'></div>"
-                f"<div class='cap' style='position:absolute;left:60px;right:60px;bottom:90px;color:{s.get('color', '#fff')}'>{esc(s['text'])}</div>")
+                f"<div class='cap' style='position:absolute;left:60px;right:60px;bottom:90px;color:{s.get('color', '#FFE14D')};font-style:italic;font-weight:800'>{esc(s['text'])}</div>")
     if f == 'hero':  # breaking-news cover: both people + headline
         return (f"<div class='bg' style='background-image:url({U(s['img'])})'></div><div class='bg' style='background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.88) 74%)'></div>"
                 f"<div style='position:absolute;left:56px;right:56px;bottom:84px;color:#fff'>"
                 f"<span style='display:inline-block;background:{s.get('tag_bg', '#E32B2B')};color:#fff;font:600 34px Oswald;letter-spacing:.06em;padding:4px 16px;margin-bottom:22px'>{esc(s.get('tag', 'NEW EPISODE'))}</span>"
                 f"<div style='font:600 {s.get('size', 98)}px/1.02 Oswald;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.5)'>{esc(s['title'])}</div>"
                 f"<div style='font:600 38px/1.3 Inter;margin-top:18px;color:#E8E8E8'>{esc(s.get('sub', ''))}</div></div>")
-    if f == 'tweet':
-        big = s.get('size', 58 if len(s['text']) < 200 else 46)
-        foot = f"<div style='font:400 30px/1.35 Inter;color:#8B98A5;margin-top:40px'>{esc(s['foot'])}</div>" if s.get('foot') else ''
-        return (f"<div class='bg' style='background:#000'></div><div style='position:absolute;left:84px;right:84px;top:50%;transform:translateY(-50%);color:#fff'>"
-                f"<div style='display:flex;gap:26px;align-items:center;margin-bottom:44px'>{av(128)}<div><div style='font:700 52px Inter'>{esc(prof['name'])}</div>"
-                f"<div style='font:400 40px Inter;color:#8B98A5'>{esc(prof['handle'])}</div></div></div>"
-                f"<div style='font:400 {big}px/1.24 Inter;letter-spacing:-.01em'>{esc(s['text'])}</div>{foot}</div>")
+    if f == 'tweet':  # looks like a real post on X (Andrew, Dec 1: "no custom format, the approved profile picture"); no fake counts or badge
+        big = s.get('size', 52 if len(s['text']) < 200 else 42)
+        foot = f"<div style='font:400 30px/1.35 Inter;color:#536471;margin-top:34px'>{esc(s['foot'])}</div>" if s.get('foot') else ''
+        ico = lambda d: f"<svg width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='#536471' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>{d}</svg>"
+        icons = ''.join(ico(d) for d in ("<path d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/>",
+                                          "<path d='M7 7h10v10M17 7 7 17'/><path d='M4 12V7a3 3 0 0 1 3-3h5M20 12v5a3 3 0 0 1-3 3h-5'/>",
+                                          "<path d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/>",
+                                          "<path d='M4 20V10M10 20V4M16 20v-7M22 20H2'/>"))
+        return (f"<div class='bg' style='background:#fff'></div><div style='position:absolute;left:72px;right:72px;top:50%;transform:translateY(-50%);color:#0F1419'>"
+                f"<div style='display:flex;gap:24px;align-items:center;margin-bottom:34px'>{av(112)}<div><div style='font:700 44px Inter'>{esc(prof['name'])}</div>"
+                f"<div style='font:400 36px Inter;color:#536471'>{esc(prof['handle'])}</div></div></div>"
+                f"<div style='font:400 {big}px/1.3 Inter;white-space:pre-line'>{esc(s['text'])}</div>{foot}"
+                f"<div style='display:flex;justify-content:space-between;border-top:1px solid #EFF3F4;margin-top:40px;padding-top:26px;max-width:760px'>{icons}</div></div>")
     if f == 'textcard':
         return (f"<div class='bg' style='background:{s.get('bg', '#F4F1EA')}'></div><div style='position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%);color:#151515'>"
                 f"<div style='font:600 34px Inter;letter-spacing:.04em;text-transform:uppercase;color:#7A6F5D;margin-bottom:34px'>{esc(s['label'])}</div>"
@@ -202,6 +208,21 @@ def context(bank, cid):
                 where=f"From my podcast with {g}{', ' + org if org else ''}")
 
 
+def picked(X):
+    """Lines worth a slide (Andrew, Dec 1: "a random quote that's the end of someone's sentence is not useful"). An agent writes
+    <work>/<clip id>.quotes.json = ["line", ...] after checking each one stands alone with a hook, the value and a payoff (HOOK, RETAIN,
+    REWARD in docs/content-value.md). Without it: the clip finder's own hook / quote, then only full, self-contained sentences."""
+    c = X['c']; S = X['S']; f = Path(S['work']) / f"{c['id']}.quotes.json"
+    if f.exists():
+        want = [re.sub(r'\W+', ' ', l).strip().lower() for l in json.loads(f.read_text())]
+        hits = [s for s in X['sents'] if any(w and (w in re.sub(r'\W+', ' ', s['text']).lower() or re.sub(r'\W+', ' ', s['text']).lower() in w) for w in want)]
+        if hits: return hits
+    own = [x for x in (c.get('quote'), c.get('hook_plain')) if x]
+    keep = [s for s in X['sents'] if len(s['text'].split()) >= 8 and re.search(r'[.!?]$', s['text'])]
+    first = [s for s in keep if any(o and o.lower()[:30] in s['text'].lower() for o in own)]
+    return first + [s for s in keep if s not in first]
+
+
 def quote_text(X, s):
     return s['text'] if X['by_host'] else f"“{s['text']}”\n— {X['who']}"
 
@@ -217,11 +238,11 @@ def from_clip(bank, cid, out):
     sl = [dict(format='split', top=single(r0, X['host'], W, 600, str(fr / 'host_top.jpg'), 4.6), bot=single(r0, other, W, 600, str(fr / 'other_bot.jpg'), 4.6),
                text=hook, top_label='Andrew George', bot_label=bot_label)]
     for k, s in enumerate(sents[:5]):
-        sl.append(dict(format='single', img=single(raw(t_of(s)), X['main'], W, H, str(fr / f'one_{k}.jpg'), 3.8), text=s['text'], color='#FFE14D' if k % 2 == 0 else '#FFFFFF'))
+        sl.append(dict(format='single', img=single(raw(t_of(s)), X['main'], W, H, str(fr / f'one_{k}.jpg'), 3.8), text=s['text'], color='#FFE14D'))
     made['convo'] = render(sl, out / 'convo')
     # 2) quote cards: hero (both people + title + where it's from), then attributed quotes
     hero_img = duo(r0, X['host'], X['guest'], W, H, str(fr / 'duo_hero.jpg'))
-    quotes = sorted(sorted(sents, key=lambda s: -len(re.findall(r'\b(\d+|never|always|best|worst|fail\w*|money|clients?|customers?|simple|hard|learn\w*|paid)\b', s['text'], re.I)))[:4], key=lambda s: s['s'])
+    quotes = sorted(picked(X)[:4], key=lambda s: s['s'])
     q = [dict(format='hero', img=hero_img, tag='FROM THE PODCAST', title=c['title'].replace('\n', ' '), sub=X['where'], size=92)]
     q += [dict(format='tweet', text=quote_text(X, s), foot=X['where']) for s in quotes]
     q.append(dict(format='tweet', text=f"Full conversation with {X['g']} is on my page.\n\nWhich line hit hardest?", size=50))

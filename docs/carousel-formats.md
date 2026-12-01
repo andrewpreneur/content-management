@@ -1,3 +1,5 @@
+Every slide's words must pass **hook, retain, reward** first: `docs/content-value.md`.
+
 # Carousel formats (from Andrew's 18 competitor references, Nov 5)
 References: `research/carousels/` (first 2 slides × 3 carousels from @danmartell, @garyvee, @hormozi, @joshsnow, @milamarksonofficial, @niksetting).
 Renderer: `tools/carousel_formats.py` (1080×1350, HTML → PNG via `tools/shoot.js`). One video becomes several carousels.
@@ -5,7 +7,7 @@ Renderer: `tools/carousel_formats.py` (1080×1350, HTML → PNG via `tools/shoot
 | Format | Ref | Look | Built from |
 |---|---|---|---|
 | `convo` | Hormozi podcast stack | two video frames stacked, yellow caption on top, white on bottom, each caption on the person who says it | any podcast clip (frames + transcript) |
-| `tweet` | Hormozi / Martell | black card, avatar + Andrew George + @andrewpreneurship, big plain text; guest quotes in “quotes” with “— Name” (never put a guest's words under Andrew's name; no fake verified badge) | clip lines, ideas, text bank |
+| `tweet` | Hormozi / Martell | looks like a real X post (Dec 1): white card, approved avatar + Andrew George + @andrewpreneurship, plain text, action icons, no counts; guest quotes in “quotes” with “— Name” (never put a guest's words under Andrew's name; no fake verified badge) | clip lines, ideas, text bank |
 | `notes` | Josh Snow | white card, small avatar row, plain step-by-step text | how-tos, lists |
 | `lesson` | GaryVee "LESSON #N" | still on top, white panel, yellow label, bold title, quote, "N lessons from …" | one per podcast (guest's clips only) |
 | `sticker` | Mila Markson | photo with white rounded sticker lines + "Here's what … 👉" | clip cover + beats |
