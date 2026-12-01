@@ -83,3 +83,14 @@ PR https://github.com/andrewpreneur/content-management/pull/2 (branch `imports/c
 - **Nov 4:** 1 → 20 multiplier tested end to end; first tools (transcribe, reel, variants, carousel, story, review page).
 - **Nov 5–9:** clip mining, cloud render workers (280 reels), planner.
 - **Nov 9–13:** VSLs, Meta and GHL motion ads, testimonial ads, Skool onboarding assets, and the components library (andrewpreneur/andrews-components).
+
+## 2026-12-01 — 1 → 50 system (Andrew: "one video → 30-50 versions, different formats, not just captions")
+- `tools/frame_map.py` (face, eyes, mouth, hands, person per frame), `tools/safezone.py` (Reels dead zones), `tools/textlayer.py`
+  (exact brand fonts + soft shadows, placed off the face), `tools/retention_pass.py` (cold open, interrupts every ~5 s),
+  `tools/format_engine.py` (zooms, brand cards, B-roll inset / split / quick cuts, drawn animation, story mode, CTA / follow end card),
+  `tools/broll_scan.py`, `tools/one_to_fifty.py` (matrix → render → upload → variants.json), `tools/flattery.py` + skill `flattery`
+  (no half-closed eyes, mid-word mouths, awkward poses or blur in any still), `montage_quote.py` brand text box (covers old text, no blur),
+  `carousel_styles.py` variants (cream / tan / night, face-aware text). Brand kit measured from her reels: `styles/brands/leadgetter.json`.
+- App: music by video type (`music.make`, ElevenLabs Music, faith → worship), Trial reels replace Split testing (Main + Trial Reel tags,
+  hourly 48 h trial watch, 24 h / 48 h texts), Long form shows only long videos, Styles gallery previews for all 196 styles.
+- SOP: `docs/sops/18-one-to-fifty.md`.
