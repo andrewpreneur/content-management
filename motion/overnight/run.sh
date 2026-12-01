@@ -54,8 +54,8 @@ fi
 
 # ---------- 3. Susan ----------
 if [ ! -s $O/susan.done ]; then
-  cd $H/motion/explainers/susan-walkthrough
-  for i in 1 2 3 4 5 6; do for try in 1 2 3; do
+  cd $H/motion/explainers/susan-walkthrough; mkdir -p $SU/out; [ -e out ] || ln -s $SU/out out
+  for i in 0 1 2 3 4 5; do for try in 1 2 3; do
     [ -s $SU/parts/part$i.mp4 ] && break
     node $H/tools/explainer_render.mjs index.html $SU/parts/tmp$i.mp4 30 1 3 --slice $i/6 > $SU/r$i.log 2>&1 && mv $SU/parts/tmp$i.mp4 $SU/parts/part$i.mp4
   done; log "susan slice $i: $(du -h $SU/parts/part$i.mp4 2>&1 | cut -f1)"; done
