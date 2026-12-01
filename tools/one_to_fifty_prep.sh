@@ -56,9 +56,8 @@ music = []
 for k, m in enumerate((i.get("music") or [])[:3]):
     url = m.get("url") or (f"https://assets.mixkit.co/music/{m['mixkit']}/{m['mixkit']}.mp3" if m.get("mixkit") else None)
     if not url: continue
-    f = f"music/{m.get('id', 'm%d' % k)}.mp3"; urllib.request.urlretrieve(url, os.path.join(P, f)); music.append({"id": m.get("id", f"m{k}"), "file": f})
-if not music:
-    urllib.request.urlretrieve("https://assets.mixkit.co/music/525/525.mp3", os.path.join(P, "music/m525.mp3")); music = [{"id": "m525", "file": "music/m525.mp3"}]
+    music.append({"id": m.get("id", f"m{k}"), "url": url})
+if not music: music = [{"id": "m525", "url": "https://assets.mixkit.co/music/525/525.mp3"}]
 kit = i.get("brand_kit") or {}
 style = "style.json"
 if kit.get("caption"): json.dump(kit, open(os.path.join(P, style), "w"))
@@ -82,8 +81,19 @@ PY
 [ -f "$P/base.json" ] || fail "base.json"
 
 step "7/7 pack"
+if [ -n "${DRIVE_UPLOAD_URL:-}" ]; then
+  UP="$(python3 "$T/drive_upload.py" put "1-to-50 prep" "$CLEAN" 2>&1 | grep -oE 'file/d/[A-Za-z0-9_-]+' | head -1 | cut -d/ -f3)" || true
+  [ -n "$UP" ] || fail "upload clean cut to Drive"
+  python3 - "$P/base.json" "$UP" <<'PY'
+import json, sys
+b = json.load(open(sys.argv[1])); b["video_drive"] = sys.argv[2]; json.dump(b, open(sys.argv[1], "w"), indent=1)
+PY
+  mv "$CLEAN" "$OUT/clean.mp4.local"
+fi
 (cd "$P" && python3 "$T/one_to_fifty.py" --base base.json --out /tmp/_o2f_list --list > "$OUT/versions.json") || fail "version list"
 tar czf "$OUT/prep.tar.gz" -C "$P" . || fail "tar"
+[ -f "$OUT/clean.mp4.local" ] && mv "$OUT/clean.mp4.local" "$P/cut/clean.mp4"
+MB=$(( $(stat -c %s "$OUT/prep.tar.gz") / 1048576 )); [ "$MB" -lt 48 ] || fail "prep.tar.gz is $MB MB (over the 48 MB result limit)"
 python3 - "$OUT" <<'PY'
 import json, os, sys
 o = sys.argv[1]; v = json.load(open(os.path.join(o, "versions.json")))
