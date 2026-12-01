@@ -1,12 +1,5 @@
 {
- "c1a": "Hi, and welcome. I'm so glad you're here. In the next few minutes I'll walk you through Susan's account, one screen at a time.",
- "c1b": "Nothing we look at today is going live. Everything new is a draft, and Brooke checks it before it goes anywhere.",
- "c1c": "Let's start where Susan starts every morning. I click Dashboard in the left menu.",
- "c1d": "You can see the cards across the top. This one shows how many open leads we have.",
- "c1e": "This one shows their value.",
- "c1f": "And this one shows how many turned into customers.",
- "c1g": "At the top, I can click Last 30 days to change the range.",
- "c1h": "I only need a quick look here. If a number surprises me, I dig in. That's the whole idea of the dashboard. It tells me where to look next.",
- "c1i": "Before we go on, a tip. If a page ever looks blank, don't worry. Just wait ten seconds and refresh. Or click the same item again in the left menu. That fixes it almost every time.",
- "c1j": "I also keep the browser a little zoomed out so more fits on the screen. You can do the same. Press the control key and the minus key once. Now you can see more cards at once, and it's easier to read along."
+ "c1a": "This is a quick tour of Susan's account: where everything lives, what's done, what's left for Susan, and what still needs approval.",
+ "c1b": "One rule first. Everything new is a draft. Nothing goes live until Brooke approves it.",
+ "c1c": "The dashboard shows open leads, their value, and how many became customers. It reads straight from the pipeline."
 }

@@ -1,10 +1,5 @@
 {
- "c10a": "Let's talk payments. I click Payments, then Products.",
- "c10b": "We have about forty products.",
- "c10c": "Before we test any purchase, we switch to test mode. We use a test card. We check the confirmation email and the access. Then we write down pass or fail.",
- "c10d": "We never use a real card, and nothing goes live until the team confirms every test passed.",
- "c10e": "A test purchase takes about five minutes. Open the payment link in a private window.",
- "c10f": "Pay with the test card. Check the email. Check the access. Then write pass or fail with the date.",
- "c10g": "We do this for every offer, including the yearly community option and the retreat payment plans.",
- "c10h": "When every row says pass, the team confirms, and only then do we talk about going live. Not before."
+ "c10a": "Payments, then Products. About forty products are set up, with their payment links.",
+ "c10b": "Every offer gets a test purchase before launch, including the yearly community option and the retreat payment plans.",
+ "c10c": "Nothing goes live until every test passes and the team signs off."
 }

@@ -1,11 +1,5 @@
 {
- "c5a": "Now Opportunities. I click it in the left menu.",
- "c5b": "Each column is a stage: New Lead, Follow-Up Needed, Call Booked, and so on.",
- "c5c": "Each card is one person.",
- "c5d": "When something happens, like a booked call, I drag their card to the next column. It takes a second, and it keeps the dashboard honest.",
- "c5e": "Once a week, Brooke and Susan move any cards that changed.",
- "c5f": "Here is why this matters. A tidy board shows who needs a follow-up today.",
- "c5g": "If a card sits in New Lead for a week, send a kind note.",
- "c5h": "If a card is in Call Booked, prepare for the call.",
- "c5i": "The board is the to-do list. And because the dashboard reads it, the numbers stay true. It takes five minutes a week, and it saves hours."
+ "c5a": "The pipeline in Opportunities runs New Lead, Follow-Up Needed, Call Booked, and on to customer.",
+ "c5b": "Drag a card when something changes. The dashboard numbers come from this board, so keep it current.",
+ "c5c": "Brooke and Susan review the board once a week. A card sitting in New Lead for a week gets a follow-up."
 }

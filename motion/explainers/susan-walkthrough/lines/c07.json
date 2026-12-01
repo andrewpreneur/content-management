@@ -1,11 +1,6 @@
 {
- "c7a": "Now emails. I click Marketing, then Emails, then Templates.",
- "c7b": "In the search box I type Nurture.",
- "c7c": "And here are our twenty nurture emails, Nurture one through twenty. Every one is a draft. That means none can send by itself.",
- "c7d": "I click one to open it. Here's an example, our Quiz Day nine email. I read the subject, the preview line, the body, and the button.",
- "c7e": "Then I read it out loud. If it sounds like Susan, warm and simple, it passes.",
- "c7f": "Brooke does this for all twenty. When she approves them, she tells Susan. Only after that do we place them in a workflow.",
- "c7g": "When you review, ask three questions. Does it sound like Susan? Is there one clear next step? Do all the links work?",
- "c7h": "The old community link was broken, and we fixed it, so check any link that says community. It should go to The Rooted Community's real page.",
- "c7i": "If something is off, write the template's name and what's wrong, and send it to Brooke. Please don't edit it on the spot unless she says so."
+ "c7a": "The emails are under Marketing, Emails, Templates. Search Nurture to see all twenty.",
+ "c7b": "All twenty are written and saved as drafts, so none can send. They need Brooke's review before they go into a workflow.",
+ "c7c": "The broken community link is fixed. Every community link now goes to The Rooted Community's real page.",
+ "c7d": "If an email needs a change, send Brooke the template name and the fix. Don't edit in place."
 }

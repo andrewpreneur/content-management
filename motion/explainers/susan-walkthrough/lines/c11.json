@@ -1,12 +1,6 @@
 {
- "c11a": "Last, Settings and Reporting. In Settings, Phone Numbers shows our number",
- "c11b": "and the validated address bundle.",
- "c11c": "Email Services shows our mail domain.",
- "c11d": "Domains shows our website addresses.",
- "c11e": "Then I click Reporting. Here I can build a report, or open the Appointment and Attribution reports.",
- "c11f": "Once a week I look at those and note anything for Brooke.",
- "c11g": "A few things are still Susan's: the DKIM and DMARC settings, the podcast, and the longevity offer. Everything else is ready for review.",
- "c11h": "A last word on settings. The email domain proves our emails really come from us, and two small records called DKIM and DMARC finish that job.",
- "c11i": "They live in Susan's domain provider, so that part is hers. The same goes for the last website redirects. She'll do those.",
- "c11j": "The podcast and the longevity offer are her decisions too. Everything else, we've built together, and it's ready for your review."
+ "c11a": "In Settings, the phone number and its address bundle are validated, and the mail domain and website domains are connected.",
+ "c11b": "Reporting has the Appointment and Attribution reports. Check them weekly and send Brooke anything odd.",
+ "c11c": "What's left for Susan: the DKIM and DMARC records and the last redirects at her domain provider, the podcast, and the longevity offer.",
+ "c11d": "Waiting on approval: the twenty nurture emails, the workflows, and publishing the quiz. Everything else is built and ready for review."
 }

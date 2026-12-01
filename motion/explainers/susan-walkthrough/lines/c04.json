@@ -1,10 +1,5 @@
 {
- "c4a": "Let's look at Calendars. I click Calendars in the left menu.",
- "c4b": "This is the week view. Today is highlighted at the top.",
- "c4c": "On the right, the Manage view panel lets me pick whose calendar I'm looking at. I can choose Brooke, Kristen, Vanessa or Susan.",
- "c4d": "I click Calendar settings to see each booking calendar. But I won't change anything there, because the hours are set.",
- "c4e": "Each morning, I just check today and tomorrow, so nobody is surprised.",
- "c4f": "If you need to book someone, always use the booking link, not a manual entry. That way the reminders go out the way we set them.",
- "c4g": "And if a time looks wrong, check the time zone at the top left of the grid. It says GMT minus seven for us. If you see a different one, tell Brooke.",
- "c4h": "Small things like this can cause missed calls, and nobody likes that."
+ "c4a": "Calendars are set up for Brooke, Kristen, Vanessa and Susan. Switch between them in the Manage view panel.",
+ "c4b": "Booking hours are done, so don't change Calendar settings. Book through the booking link so the reminders fire.",
+ "c4c": "The account runs on GMT minus seven. If you see another time zone, tell Brooke."
 }

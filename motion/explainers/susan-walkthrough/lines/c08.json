@@ -1,13 +1,5 @@
 {
- "c8a": "Next, Automation, then Workflows. A workflow is a set of steps that runs on its own.",
- "c8b": "We have about sixty-two of them. Most are drafts for now.",
- "c8c": "I click one, the Arizona guest details workflow, and the builder opens.",
- "c8d": "At the top is the trigger, the thing that starts it.",
- "c8e": "Below are the steps: wait, send an email, add a tag.",
- "c8f": "I check that each email step names a real template.",
- "c8g": "And I never press Publish. Brooke approves first. That's our rule.",
- "c8h": "Let me explain the steps a little more. A wait step just pauses the workflow, for example for two days.",
- "c8i": "An email step sends a template. A tag step adds a label to the person.",
- "c8j": "Together they make a little journey. When you open a workflow, read it from top to bottom like a story.",
- "c8k": "If the story makes sense and the emails are right, it's ready for Brooke's review. And again, we only look. We don't turn it on today."
+ "c8a": "Automation, then Workflows. About sixty-two are built, and most are drafts.",
+ "c8b": "The Arizona guest details workflow is a good example. Its email steps point at real templates and it's ready for review.",
+ "c8c": "Nobody presses Publish on a workflow. Brooke approves each one first."
 }
