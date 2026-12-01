@@ -91,6 +91,9 @@ thumbnails Andrew picked. Never again: **no video frames, no AI image model, no 
    high contrast; the look and scale of that top performer.
 5. **Side-by-side check** against that top performer (step 3 below) and redo until it belongs to the family.
 Worked example: tools/thumb_examples/fail_vs_2026-12-01.py.
+In the app, jobs now hand you all of this in input.json `thumbKit`: `recent` (ranked top performers), `liked` (follow these:
+Andrew's thumbs up / 4-5 stars), `avoid` (his thumbs down / 1-2 stars, with notes), plus `intro` (the video's opening beats).
+Cite `ref: "yt:<videoId>"` for a recent one or the liked thumbnail's id.
 
 `input.json thumbKit` = `references` (his proven thumbnails, with ids), `headshots` (real photos of him, transparent cutouts
 first), `logos` (approved only). Use exactly these.
