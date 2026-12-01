@@ -199,7 +199,7 @@ def render(src, ranges, ass, out, R, sw, sh):
         lst.append(f"file '{part}'")
     (tmp / "list.txt").write_text("\n".join(lst) + "\n")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
-                    "-vf", f"ass={ass}:fontsdir={FONTS}", "-af", f"loudnorm=I={R['audio']['lufs']}:TP=-1.5:LRA=11",
+                    *(["-vf", f"ass={ass}:fontsdir={FONTS}"] if ass else []), "-af", f"loudnorm=I={R['audio']['lufs']}:TP=-1.5:LRA=11",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
     for f in tmp.glob("*"): f.unlink()
@@ -207,7 +207,8 @@ def render(src, ranges, ass, out, R, sw, sh):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--video", required=True); ap.add_argument("--job", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--plan-json", help="use this plan instead of asking (tests)")
+    ap.add_argument("--plan-json", help="use this plan instead of asking (tests, or to re-cut the same edit)")
+    ap.add_argument("--clean", action="store_true", help="also write the same cut with no captions or headline (input for reel_variants.py)")
     a = ap.parse_args()
     t0 = time.time(); T = {}
     job = json.loads(Path(a.job).read_text()); o = job.get("options") or {}
@@ -237,8 +238,12 @@ def main():
     t2 = time.time(); log("rendering", len(ranges), "pieces,", round(total, 1), "s"); render(a.video, ranges, ass, out, R, sw, sh); T["render_s"] = round(time.time() - t2, 1)
     _, _, got = probe(out)
     if abs(got - total) > 1.0: raise SystemExit(f"length check failed: expected {total:.1f}s, got {got:.1f}s")
+    Path(a.out, "plan.json").write_text(json.dumps(plan))
+    if a.clean:
+        clean_out = os.path.join(a.out, f"{name} - clean 9x16.mp4"); render(a.video, ranges, None, clean_out, R, sw, sh)
+        Path(a.out, "transcript.json").write_text(json.dumps({"segments": [{"words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in new_words]}]}))
     T["total_s"] = round(time.time() - t0, 1)
-    print(json.dumps({"files": [os.path.basename(out)], "title": plan.get("title") or name, "caption": plan.get("caption") or "",
+    print(json.dumps({"files": [os.path.basename(out)] + ([os.path.basename(clean_out)] if a.clean else []), "title": plan.get("title") or name, "caption": plan.get("caption") or "",
                       "hook": plan.get("hook_text"), "seconds": round(total, 1), "pieces": len(ranges), "plan_by": plan_by, "timings": T,
                       "plan": {"kept_sentences": len(plan["keep"]), "of_sentences": len(sents), "kept_s": round(planned, 1), "speech_s": round(speech, 1)},
                       "recipe": R["kind"]}))
