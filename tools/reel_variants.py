@@ -291,6 +291,8 @@ def make_audio(src, out_m4a, info, music=None, music_db=-12.0, duck_db=6.0, word
     dur = info['duration']; tmp = str(out_m4a) + '.wav'
     if music:
         sr = 48000; v = _pcm(src); n = len(v)
+        if n / sr < dur - 0.25:   # Dec 2026: a short voice file once cut her last line on every music version
+            raise SystemExit(f'voice is {n / sr:.2f}s but the video is {dur:.2f}s: refusing a soundtrack that ends early')
         m = _pcm(music, dur + 0.1, loop=True)[:n]
         if len(m) < n: m = np.vstack([m, np.zeros((n - len(m), 2), np.float32)])
         _write_wav(tmp, m); mI, _ = loudness(tmp); vI, _ = loudness(src)

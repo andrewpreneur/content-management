@@ -58,6 +58,13 @@ def main():
         elif n and centred < 0.7 * seen: fails.append(f"subject: B-roll {ins['kind']} at {t0:.1f}s doesn't keep the subject centred ({centred}/{seen})")
         if ins.get("maxZoom", 1) > 1.36: fails.append(f"zoom: B-roll at {t0:.1f}s is zoomed {ins['maxZoom']:.2f}×")
     # audio
+    def _dur(kind):
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", f"{kind}:0", "-show_entries", "stream=duration", "-of", "csv=p=0", a.video], capture_output=True, text=True).stdout.strip()
+        try: return float(r)
+        except ValueError: return None
+    vd, ad = _dur("v"), _dur("a")
+    if ad is None: fails.append("audio: no sound track")
+    elif vd and ad < vd - 0.25: fails.append(f"audio: sound ends at {ad:.1f}s but the picture runs {vd:.1f}s")
     st = audio_stats(a.video); notes.append(f"audio {st}")
     if st["noise_floor"] is not None and st["noise_floor"] > (-40 if a.music else -48): fails.append(f"audio: noise floor {st['noise_floor']:.1f} dB (voice not denoised)")
     if st["lufs"] is not None and not (-18 <= st["lufs"] <= -10): fails.append(f"audio: loudness {st['lufs']:.1f} LUFS")
