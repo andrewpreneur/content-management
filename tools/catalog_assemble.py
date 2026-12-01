@@ -81,7 +81,8 @@ def main():
     for it in load('youtube'):
         vid = it['id']; v = YT[vid]; src = f"YouTube: {v['title']} ({v['url']})"; d = W / 'out/yt' / vid
         sd = OUT / 'stories' / vid; sd.mkdir(parents=True); [shutil.copy(f, sd / f.name) for f in sorted((d / 'story').glob('*.jpg'))]
-        rows.append(dict(id=f'{vid}-story', type='story sequence', format='4 frames: hook, why, poll, link sticker', platforms='instagram;facebook', source=src, hook=it['hook'], length='4 frames', file=f'stories/{vid}/'))
+        # Andrew, Dec 1: no more catalog stories (they looked bad)
+        if False: rows.append(dict(id=f'{vid}-story', type='story sequence', format='4 frames: hook, why, poll, link sticker', platforms='instagram;facebook', source=src, hook=it['hook'], length='4 frames', file=f'stories/{vid}/'))
         add_singles(d / 'single', vid, it['img'], src)
         text['substack-notes'].append(f"### {vid}\n_Video: {v['title']} · {v['url']}_\n\n{it['note']}\n\n{v['url']}\n")
         rows.append(dict(id=f'{vid}-substack', type='text', format='substack note', platforms='substack', source=src, hook=it['note'][:90], length=f"{len(it['note'])} chars", file='text/substack-notes.md'))
