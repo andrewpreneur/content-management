@@ -1,12 +1,12 @@
 0:00 Intro
 0:04 Welcome
-1:25 Contacts
-2:42 Conversations
-3:55 Calendars
-4:55 Opportunities
-5:50 Forms and the quiz
-6:58 Emails and the nurture drafts
-8:14 Workflows
-9:26 Community, AI Studio and the apps
-10:38 Payments and test purchases
-11:37 Settings, reporting and what's left
+0:29 Contacts
+0:53 Conversations
+1:12 Calendars
+1:34 Opportunities
+1:56 Forms and the quiz
+2:26 Emails and the nurture drafts
+2:55 Workflows
+3:17 Community, AI Studio and the apps
+3:53 Payments and test purchases
+4:14 Settings, reporting and what's left
