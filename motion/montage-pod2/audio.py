@@ -1,11 +1,11 @@
-"""plan.json → /dev/shm/pod2/m/montage.wav: the voice bites at their places, music 871 (drop on 'left behind', lift on the
+"""plan.json → /dev/shm/pod2/m/montage.wav: the voice bites at their places, music 677 Epical Drums 02 (its hit on the
 title slam) ducked under the voice, whooshes on cuts, hits on slams, riser + boom on the title, a whoosh into the episode. −14 LUFS."""
 import json, subprocess, re
 P = json.load(open('plan.json')); SRC = '/dev/shm/pod2/pod2.mp4'; M = '/dev/shm/pod2/m'; TOT = P['total']
 SFX = '/home/user/content-management/vendor/motion-graphics/skills/sound-effects/sfx'
 WH = [f'{SFX}/whoosh/fs-683101-quick-woosh.ogg', f'{SFX}/whoosh/fs-169867-swoosh.ogg', f'{SFX}/whoosh/fs-264777-swoosh.ogg']
 HIT = f'{SFX}/impact/fs-222517-dramatic-hit.ogg'; BOOM = f'{SFX}/impact/fs-347561-micheal-bay-hit.ogg'
-SUB = f'{SFX}/impact/kenney-sci-lowfrequency-explosion-000.ogg'; RISER = f'{SFX}/riser/fs-396161-scary-hits-risers-001.ogg'
+SUB = f'{SFX}/impact/kenney-sci-lowfrequency-explosion-000.ogg'; RISER = f'{SFX}/riser/fs-685256-riser-sound-effect-short-wav.ogg'
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 ins, fl, mix = [], [], []
 def add(path, at, vol, extra='', ss=None, t=None):
@@ -31,8 +31,10 @@ sfx.append(add(RISER, max(P['title0'], S - rd), 0.45, f',afade=t=in:d=0.6'))
 sfx.append(add(BOOM, S - 0.02, 0.7)); sfx.append(add(SUB, S - 0.02, 0.5))
 sfx.append(add(WH[1], TOT - 0.42, 0.45))
 # music: track time = montage time + offset; ends with the montage (the episode starts clean)
-off = P['musicOff']
-mus = add('/dev/shm/pod2/music/871.mp3', max(0, -off), 1.0, f',afade=t=in:d=0.8,afade=t=out:st={TOT - 0.6 + off:.2f}:d=0.6', ss=max(0, off), t=TOT + max(0, off))
+# Dec 1 (Andrew: 871 was too spooky): Mixkit 677 'Epical Drums 02', its big hit at 58.007 s lands on the title slam
+MUSIC, HITAT = '/dev/shm/pod2/music/677.mp3', 58.007
+off = HITAT - P['slam']
+mus = add(MUSIC, max(0, -off), 1.0, f',afade=t=in:d=0.8,afade=t=out:st={TOT - 0.6 + off:.2f}:d=0.6', ss=max(0, off), t=TOT + max(0, off))
 g = ';'.join(fl)
 g += f";{''.join('[' + v + ']' for v in voice)}amix=inputs={len(voice)}:normalize=0,apad=whole_dur={TOT}[vox]"
 g += ';[vox]asplit=2[vk][vm]'

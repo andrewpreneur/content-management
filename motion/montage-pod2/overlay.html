@@ -68,8 +68,6 @@ const title = el('title', 'opacity:0');
 const pill = el('pill', '', 'Andrew George + Blake Coker<i></i><b>PODCAST</b>', title);
 const w1 = el('tw', 'top:120px', 'Managing', title), w2 = el('tw', 'top:372px', 'Tasks', title);
 const ghl = el('ghl', 'top:618px', 'In GHL', title);
-const arrows = el('', 'left:740px;top:420px;display:flex;gap:10px;align-items:flex-end', ['#ffd60a', '#4d9bff', '#35e36b'].map((c, i) =>
-  `<svg class="arrow" style="height:${[150, 120, 175][i]}px" viewBox="0 0 70 175" preserveAspectRatio="none"><path d="M35 0 L70 45 L48 45 L48 175 L22 175 L22 45 L0 45 Z" fill="${c}"/></svg>`).join(''), title);
 
 function render(t) {
   // bars ease in at the start, open up for the title
@@ -110,13 +108,12 @@ function render(t) {
     low.querySelector('.n').textContent = lb.lower[0]; low.querySelector('.r').textContent = lb.lower[1];
     const e = out(k / 0.35) * (1 - out((k - d + 0.3) / 0.3)); low.style.opacity = e; low.style.transform = `translateX(${(1 - e) * -40}px)`;
   } else low.style.opacity = 0;
-  // title card: pill, MANAGING, TASKS, then IN GHL slams on the music's lift, arrows rise, a white dip into the episode
+  // title card: pill, MANAGING, TASKS, then IN GHL slams on the music's hit (no logo: we don't have the real GHL mark), a white dip into the episode
   if (t >= T - 0.05) {
     title.style.opacity = 1; wash.style.opacity = Math.max(+wash.style.opacity, 0.5 * out((t - T) / 0.5));
     const pe = out((t - T - 0.15) / 0.5); pill.style.opacity = pe; pill.style.transform = `translateY(${(1 - pe) * 30}px)`;
     [[w1, S - 1.15], [w2, S - 0.6]].forEach(([w, at]) => { const e = cl((t - at) / 0.2); w.style.opacity = e > 0 ? 1 : 0; w.style.transform = `scale(${lerp(1.5, 1, out(e))})`; w.style.transformOrigin = 'left center'; });
     const ge = cl((t - S) / 0.2); ghl.style.opacity = ge > 0 ? 1 : 0; ghl.style.transform = `scale(${lerp(1.6, 1, out(ge))})`; ghl.style.transformOrigin = 'left center';
-    [...arrows.children].forEach((a, i) => { const e = cl((t - S - 0.12 - i * 0.08) / 0.35); a.style.opacity = e; a.style.transform = `translateY(${(1 - back(e)) * 120}px)`; });
     const k = t - S, sh = k > 0 ? Math.exp(-k * 7) * 16 : 0; title.style.transform = `translate(${Math.sin(k * 80) * sh}px,${Math.cos(k * 60) * sh}px)`;
     if (k > 0) fl = Math.max(fl, 0.6 * (1 - cl(k / 0.16)));
     fl = Math.max(fl, cl((t - (END - 0.35)) / 0.3));            // white dip into the first frame of the episode

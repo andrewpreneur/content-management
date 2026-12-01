@@ -15,7 +15,7 @@ P=/dev/shm/pod2; F=/dev/shm/fail; SU=/dev/shm/susan; mkdir -p $P/m $F $SU/parts
 # ---------- 1. Pod2 ----------
 if [ ! -s $O/pod2.done ]; then
   [ -s $P/pod2.mp4 ] || python3 $H/tools/drive_fetch.py 19oDJJJ-NDbI9FCOE6XBZTuyPGvXiEln0 $P/pod2.mp4 --workers 16 | tail -1
-  [ -s $P/music/871.mp3 ] || { mkdir -p $P/music && curl -sL -m 120 -o $P/music/871.mp3 https://assets.mixkit.co/music/871/871.mp3; }
+  [ -s $P/music/677.mp3 ] || { mkdir -p $P/music && curl -sL -m 120 -o $P/music/677.mp3 https://assets.mixkit.co/music/677/677.mp3; }
   cd $H/motion/montage-pod2
   if [ ! -s $P/m/montage_v.mp4 ]; then
     [ -s $P/m/base.mp4 ] || nice -n 2 python3 base.py --redo | tail -1
@@ -23,7 +23,7 @@ if [ ! -s $O/pod2.done ]; then
   fi
   [ -s $P/m/montage.wav ] || nice -n 2 python3 audio.py
   log "pod2 intro ready: $(ffprobe -v error -show_entries format=duration -of csv=p=0 $P/m/montage_v.mp4)"
-  NAME="Andrewpreneurship - Pod2 Blake Coker (Task Engine) - montage intro + full episode - 2026-12-01.mp4"
+  NAME="Andrewpreneurship - Pod2 Blake Coker (Task Engine) - montage intro + full episode - 2026-12-01 v2.mp4"
   if [ ! -s "$P/$NAME" ]; then
     E=52.60
     ffmpeg -v error -y -i $P/m/montage_v.mp4 -i $P/m/montage.wav -i $P/pod2.mp4 -filter_complex \
