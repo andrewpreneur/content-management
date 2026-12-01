@@ -43,6 +43,7 @@ def matrix(hooks, music):
 
 def music_spec(m, work):
     """format_engine takes {"mixkit": id}; a URL (app music library) is downloaded and passed as a file."""
+    if m.get("file"): return {"file": str(Path(m["file"]).resolve())}
     if m.get("url"):
         p = work / f"music_{m['id']}.mp3"
         if not p.exists(): urllib.request.urlretrieve(m["url"], p)

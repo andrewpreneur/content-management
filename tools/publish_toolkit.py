@@ -23,7 +23,7 @@ PACKS = {
                          [], b"Your Content System explainer kit. Follow docs/sops/13-explainer-from-zip.md. Needs node 18+, ffmpeg, python3 + numpy/scipy/pillow (bash tools/explainer_setup.sh installs Playwright + Chromium).\n"),
 }
 # 1 → 50 kit (Dec 1, SOP 18): one talking-head video → ~50 differently edited versions + montage + carousels, split across machines.
-O2F_FILES = ['tools/one_to_fifty.py', 'tools/one_to_fifty_setup.sh', 'tools/format_engine.py', 'tools/textlayer.py', 'tools/frame_map.py', 'tools/safezone.py',
+O2F_FILES = ['tools/one_to_fifty.py', 'tools/one_to_fifty_setup.sh', 'tools/one_to_fifty_prep.sh', 'tools/one_to_fifty_render.sh', 'tools/format_engine.py', 'tools/textlayer.py', 'tools/frame_map.py', 'tools/safezone.py',
              'tools/retention_pass.py', 'tools/broll_scan.py', 'tools/flattery.py', 'tools/frame_picker.py', 'tools/ref_analyze.py', 'tools/montage_quote.py',
              'tools/carousel_styles.py', 'tools/carousel_compare.py', 'tools/recipe_run.py', 'tools/transcribe.py', 'tools/drive_fetch.py', 'tools/drive_upload.py',
              'docs/sops/18-one-to-fifty.md', 'docs/ai-video-rules.md', '.claude/skills/flattery/SKILL.md']

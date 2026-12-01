@@ -49,6 +49,11 @@ line (e.g. "worship the gifter, not the gift"), never an AI likeness of the pers
 `"anim_clips"`; the `anim` and `mix` formats cut to them.
 
 ## 6c. Supercomputers (YSA): 2 hours → ~10 minutes
+**Two fixed commands, no improvising** (tested Dec 1: prep 7 min, one version 2 min per machine):
+- RUN 1, one machine: `bash tools/one_to_fifty_setup.sh && bash tools/one_to_fifty_prep.sh source.mp4 input.json $OUT_DIR [anim_dir] [broll_dir]`
+  → `$OUT_DIR/prep.tar.gz` (~90 MB) + `frame_map_sheet.jpg` + `flattery_sheet.jpg` (LOOK at both).
+- RUN 2, N machines: `bash tools/one_to_fifty_setup.sh && bash tools/one_to_fifty_render.sh $IN_DIR/prep.tar.gz $((MACHINE_INDEX+1)) $MACHINE_COUNT "<Drive folder>" $OUT_DIR`
+  → each machine writes `variants_KofN.json`; join: `python3 tools/one_to_fifty.py --merge $IN_DIR/**/variants_*.json`.
 - App: Trial reels → Reel versions → **1 → 50 (every format)** → `variants.make {recipe:"oneToFifty", machines:8}` → agent job
   `shortform.variants` with `input.recipe = "oneToFifty"`, toolkit `onetofifty.tar.gz` (publish with `tools/publish_toolkit.py
   onetofifty.tar.gz` after changing any tool), Drive access, brand_kit, music library, handle.
