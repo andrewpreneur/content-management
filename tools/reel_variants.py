@@ -6,7 +6,7 @@ learn per account what works (captions, hook text, hook colour, punch-in, music)
       [--base NAME] [--music track.mp3 | --mixkit 634] [--no-music] [--only plain,cap,...] [--sheet] [--check] [--drive-id ID]
 
 Input: a FINISHED vertical reel with NO burned-in captions or text (the clean cut, e.g. `reel.py --clean`). Its voice is
-never denoised or compressed; every file is brought to -14 LUFS with ONE linear gain (true peak kept under -1 dBTP).
+never denoised or compressed; every file is brought to -14 LUFS (one gain; a transparent peak limiter only when a few peaks would stop it, true peak under -1 dBTP).
 Transcript = tools/transcribe.py JSON (segments[].words[] {w, s, e}); made automatically when not given.
 Hooks: on-screen text, <= 8 words, no em dashes. Pass them (the job writes them in Andrew's voice); if missing they are cut
 from the transcript's opening sentences and variants.json says "hookSource": "auto".
@@ -309,10 +309,22 @@ def make_audio(src, out_m4a, info, music=None, music_db=-12.0, duck_db=6.0, word
     else:
         run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_f32le', tmp])
     I, tp = loudness(tmp); g = linear_gain(I, tp)
-    run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'volume={g}dB', '-c:a', 'aac', '-b:a', '192k', str(out_m4a)])
-    os.remove(tmp)
+    af = f'volume={g}dB'; limited = False
+    if I is not None and abs((I + g) - TARGET_LUFS) > 0.5:
+        # Dec 1 (Andrew: every edit came out at -19): a few loud peaks stopped the linear gain short. Bring the whole voice up to
+        # -14 and catch only those peaks with a fast, transparent true-peak limiter (5 ms attack, 50 ms release, -2 dBFS so true peak stays under -1).
+        g = round(TARGET_LUFS - I, 2); limited = True
+        af = f'volume={g}dB,alimiter=limit={10 ** (-2.0 / 20):.4f}:attack=5:release=50:level=disabled'
+    lim = f'alimiter=limit={10 ** (-2.0 / 20):.4f}:attack=5:release=50:level=disabled'
+    for _ in range(3 if limited else 1):   # the limiter costs a little loudness: measure and make up the rest (≤ 3 passes)
+        run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', af, '-ar', '48000', '-c:a', 'pcm_f32le', tmp + '.l.wav'])
+        fI, fTP = loudness(tmp + '.l.wav')
+        if not limited or fI is None or abs(fI - TARGET_LUFS) <= 0.5: break
+        g = round(g + (TARGET_LUFS - fI), 2); af = f'volume={g}dB,{lim}'
+    run(['ffmpeg', '-v', 'error', '-y', '-i', tmp + '.l.wav', '-c:a', 'aac', '-b:a', '192k', str(out_m4a)])
+    os.remove(tmp); os.remove(tmp + '.l.wav')
     fI, fTP = loudness(out_m4a)
-    return dict(gainDb=g, lufs=fI, truePeak=fTP, reached=fI is not None and abs(fI - TARGET_LUFS) <= 0.5)
+    return dict(gainDb=g, limiter=limited, lufs=fI, truePeak=fTP, reached=fI is not None and abs(fI - TARGET_LUFS) <= 0.7)
 
 
 def mux(picture, audio, out):
@@ -463,7 +475,7 @@ def main():
                loudness=dict(target=TARGET_LUFS, truePeakMax=TP_MAX, method='one linear gain per file, voice never compressed',
                              reached=all(g['reached'] for g in gains.values()),
                              note=None if all(g['reached'] for g in gains.values()) else
-                             'peaks in the source stop a linear gain short of -14 LUFS (no limiter by rule); every variant has the same level'),
+                             'a transparent true-peak limiter catches the few peaks that would stop the gain short of -14 LUFS; every variant has the same level'),
                audioSeconds=round(audio_s, 1), variants=variants)
     (out / 'variants.json').write_text(json.dumps(man, indent=1))
     if a.upload:

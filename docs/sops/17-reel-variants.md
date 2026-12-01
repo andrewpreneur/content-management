@@ -34,7 +34,7 @@ Makes `plain, cap, cap_hookW, cap_hookB, cap_hook2, cap_hook3, cap_zoom`, each a
 picture for a 30 s reel on a busy 4-CPU box, the +music twin is a remux),
 `variants.json` and `contact.jpg`. Open `contact.jpg` and look: hook readable and above the face, captions in the lower
 area and never on the face, zoom keeps the head in frame. Every `styleCheck` must pass. All files share one level:
--14 LUFS, or lower when the voice's own peaks stop a linear gain at -1 dBTP (`loudness.reached: false`; no limiter, by rule).
+-14 LUFS for every reel (Dec 1: one gain, plus a fast transparent true-peak limiter (true peak under -1 dBTP) only when a few peaks would stop the gain short; no compression of the voice otherwise).
 
 ## 4. Optional: hook / meat / CTA mixes (`mix` in input)
 ```
