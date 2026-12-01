@@ -126,7 +126,7 @@ def main():
         ins.extend(['-i', str(path)]); ms = int(max(0, t) * 1000)
         fl.append(f'[{n}:a]aresample=48000,volume={vol:.3f},adelay={ms}|{ms}[{tag}{n}]'); n += 1
         return f'[{tag}{n - 1}]'
-    voice = [add(fetch(l['file'], urls, base, work), l['t'], float(l.get('volume', 1)), 'v') for l in m['lines'] if not l.get('muted')]
+    voice = [add(fetch(l['file'], urls, base, work), l['t'], float(l.get('volume', 1)), 'v') for l in m['lines'] if not l.get('muted') and l['file'] != m['video']]  # lines read from a finished video: their sound is already in the picture
     fx = [add(fetch(s['file'], urls, base, work), s['t'], float(s['volume']), 'x') for s in m.get('sfx', [])]
     mu = m.get('music')
     lufs = float(m.get('mix', {}).get('lufs', -16))
