@@ -8,6 +8,11 @@ What the platform can do today: `docs/platform-features.md`. Every outside repo 
 
 ---
 
+## Dec 1, 2026: Styles gallery, every style visible + picks feed agents
+- `tools/style_previews/` (new): one canvas recipe per style, applied to ONE neutral sample (Mixkit free stock: a presenter on chroma, an open office, a skyscraper; downloaded at run time by `prep.py`, never committed). Draws all 99 film looks (read from each STYLE.md), the 33 FavStash on-camera effects, 7 Remotion transitions, 9 talking-head layouts, 4 animated formats and 3 presenters → 480 px JPG + 3.5 s muted MP4. `styles_catalog.py` renders any missing ones in batches of 20 and records `aspect`; MP4s stay out of git (`styles/uploaded_videos.json` remembers which are in Storage).
+- Carousels: catalog `examples` = every reference slide (45); previews made for cutout-objects, magazine-cover (`tools/carousel_styles.py`) and youtube-thumbnail on neutral stills. Result: 196/196 styles have a picture, 166 a moving clip.
+- App (content-hq 1721158, 29321f3): portrait previews shown whole over a blurred copy; carousel pop-up = swipe / arrow-key gallery; sidebar Styles opens the Gallery (first tab); `connectors.dispatch` puts the brand's `style_picks` (id, name, group, how, source) in input.json for content jobs (short-form versions, chat, explainers, long-form, video remix/revise).
+
 ## Dec 1, 2026: Styles gallery (see every style, pick the ones you like)
 - `tools/styles_catalog.py` builds `styles/catalog.json` (196 styles: 161 short-form imports, 13 HyperFrames frame looks, 5 motion-graphics demos, 3 caption looks, Andrew's S1-S6 (house only), 8 carousel styles) + `styles/previews/` (480 px stills, short muted MP4s for moving ones; HTML rendered by `tools/styles_previews.mjs`). `--upload` publishes to Storage `library/style-catalog/`.
 - App: Styles → Gallery (`/style-gallery`), picks saved as brand setting `style_picks`; MCP `list_style_gallery`, `pick_style`.

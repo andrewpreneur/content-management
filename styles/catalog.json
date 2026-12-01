@@ -25,8 +25,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-herk-house-reel.jpg",
+   "video": "previews/sf-herk-house-reel.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-herk-may-shorts-legacy",
@@ -42,8 +43,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-herk-may-shorts-legacy.jpg",
+   "video": "previews/sf-herk-may-shorts-legacy.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-herk-left-glass-popout",
@@ -63,8 +65,9 @@
     "#7DD3FC"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-herk-left-glass-popout.jpg",
+   "video": "previews/sf-herk-left-glass-popout.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-adaptive-glass",
@@ -80,8 +83,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-adaptive-glass.jpg",
+   "video": "previews/sf-favstash-adaptive-glass.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-breakout-card",
@@ -97,8 +101,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-breakout-card.jpg",
+   "video": "previews/sf-favstash-breakout-card.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-paper-grid",
@@ -114,8 +119,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-paper-grid.jpg",
+   "video": "previews/sf-favstash-paper-grid.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-text-over-footage",
@@ -131,8 +137,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-text-over-footage.jpg",
+   "video": "previews/sf-favstash-text-over-footage.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-video-use-default",
@@ -148,8 +155,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-video-use-default.jpg",
+   "video": "previews/sf-video-use-default.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-narrator-picture-in-picture-remotion",
@@ -165,8 +173,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-narrator-picture-in-picture-remotion.jpg",
+   "video": "previews/sf-narrator-picture-in-picture-remotion.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-kinetic-hook",
@@ -182,8 +191,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-kinetic-hook.jpg",
+   "video": "previews/sf-kinetic-hook.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-gravity-drop",
@@ -199,8 +209,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-gravity-drop.jpg",
+   "video": "previews/sf-gravity-drop.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-giant-captions",
@@ -216,8 +227,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-giant-captions.jpg",
+   "video": "previews/sf-giant-captions.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-prompt-bar",
@@ -233,8 +245,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-prompt-bar.jpg",
+   "video": "previews/sf-prompt-bar.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-storyboard-deck",
@@ -250,8 +263,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-storyboard-deck.jpg",
+   "video": "previews/sf-storyboard-deck.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-file-drop",
@@ -267,8 +281,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-file-drop.jpg",
+   "video": "previews/sf-file-drop.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-timeline",
@@ -284,8 +299,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-timeline.jpg",
+   "video": "previews/sf-timeline.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-grade-slider",
@@ -301,8 +317,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-grade-slider.jpg",
+   "video": "previews/sf-grade-slider.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-eyedropper",
@@ -318,8 +335,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-eyedropper.jpg",
+   "video": "previews/sf-eyedropper.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-film-look",
@@ -335,8 +353,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-film-look.jpg",
+   "video": "previews/sf-film-look.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-title-card",
@@ -352,8 +371,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-title-card.jpg",
+   "video": "previews/sf-title-card.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-phone-frame",
@@ -369,8 +389,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-phone-frame.jpg",
+   "video": "previews/sf-phone-frame.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-post-grid",
@@ -386,8 +407,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-post-grid.jpg",
+   "video": "previews/sf-post-grid.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-real-feed",
@@ -403,8 +425,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-real-feed.jpg",
+   "video": "previews/sf-real-feed.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-video-card",
@@ -420,8 +443,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-video-card.jpg",
+   "video": "previews/sf-video-card.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-comment-drop",
@@ -437,8 +461,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-comment-drop.jpg",
+   "video": "previews/sf-comment-drop.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-orbit",
@@ -454,8 +479,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-orbit.jpg",
+   "video": "previews/sf-orbit.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-frame-break",
@@ -471,8 +497,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-frame-break.jpg",
+   "video": "previews/sf-frame-break.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-ui-world",
@@ -488,8 +515,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-ui-world.jpg",
+   "video": "previews/sf-ui-world.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-digital-zoom",
@@ -505,8 +533,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-digital-zoom.jpg",
+   "video": "previews/sf-digital-zoom.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-checklist",
@@ -522,8 +551,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-checklist.jpg",
+   "video": "previews/sf-checklist.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-headline-wall",
@@ -539,8 +569,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-headline-wall.jpg",
+   "video": "previews/sf-headline-wall.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-zoom-through-cut",
@@ -556,8 +587,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-zoom-through-cut.jpg",
+   "video": "previews/sf-zoom-through-cut.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-spotlight",
@@ -573,8 +605,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-spotlight.jpg",
+   "video": "previews/sf-spotlight.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-pull-back-reveal",
@@ -590,8 +623,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-pull-back-reveal.jpg",
+   "video": "previews/sf-pull-back-reveal.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-green-screen",
@@ -607,8 +641,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-green-screen.jpg",
+   "video": "previews/sf-green-screen.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-paper-cut",
@@ -624,8 +659,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-paper-cut.jpg",
+   "video": "previews/sf-paper-cut.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-doodle-boil",
@@ -641,8 +677,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-doodle-boil.jpg",
+   "video": "previews/sf-doodle-boil.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-vertigo",
@@ -658,8 +695,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-vertigo.jpg",
+   "video": "previews/sf-vertigo.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-cover-story",
@@ -675,8 +713,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-cover-story.jpg",
+   "video": "previews/sf-cover-story.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-glass-type",
@@ -692,8 +731,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-glass-type.jpg",
+   "video": "previews/sf-glass-type.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-rewind",
@@ -709,8 +749,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-rewind.jpg",
+   "video": "previews/sf-rewind.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-light-leak",
@@ -726,8 +767,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-light-leak.jpg",
+   "video": "previews/sf-light-leak.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-transition-checkerboard",
@@ -743,8 +785,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transition-checkerboard.jpg",
+   "video": "previews/sf-transition-checkerboard.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-transition-clock-wipe",
@@ -760,8 +803,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transition-clock-wipe.jpg",
+   "video": "previews/sf-transition-clock-wipe.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-transition-glitch",
@@ -777,8 +821,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transition-glitch.jpg",
+   "video": "previews/sf-transition-glitch.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-transition-light-leak",
@@ -794,8 +839,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transition-light-leak.jpg",
+   "video": "previews/sf-transition-light-leak.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-transition-pixelate",
@@ -811,8 +857,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transition-pixelate.jpg",
+   "video": "previews/sf-transition-pixelate.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-transition-rgb-split",
@@ -828,8 +875,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transition-rgb-split.jpg",
+   "video": "previews/sf-transition-rgb-split.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-transition-zoom-blur",
@@ -845,8 +893,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transition-zoom-blur.jpg",
+   "video": "previews/sf-transition-zoom-blur.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-grade-subtle",
@@ -863,7 +912,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/sf-grade-subtle.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "sf-grade-neutral-punch",
@@ -880,7 +930,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/sf-grade-neutral-punch.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "sf-grade-warm-cinematic",
@@ -897,7 +948,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/sf-grade-warm-cinematic.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "sf-herk-vox-explainer-cards-106",
@@ -919,7 +971,8 @@
    ],
    "house": false,
    "preview": "previews/sf-herk-vox-explainer-cards-106.jpg",
-   "video": "previews/sf-herk-vox-explainer-cards-106.mp4"
+   "video": "previews/sf-herk-vox-explainer-cards-106.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-herk-kallaway-glass-cards-300",
@@ -941,7 +994,8 @@
    ],
    "house": false,
    "preview": "previews/sf-herk-kallaway-glass-cards-300.jpg",
-   "video": "previews/sf-herk-kallaway-glass-cards-300.mp4"
+   "video": "previews/sf-herk-kallaway-glass-cards-300.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-herk-dark-graph-paper",
@@ -961,7 +1015,8 @@
    ],
    "house": false,
    "preview": "previews/sf-herk-dark-graph-paper.jpg",
-   "video": "previews/sf-herk-dark-graph-paper.mp4"
+   "video": "previews/sf-herk-dark-graph-paper.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-1920s-newsreel",
@@ -984,8 +1039,9 @@
     "#D6CFC0"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-1920s-newsreel.jpg",
+   "video": "previews/sf-1920s-newsreel.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-broadcast-news-package",
@@ -1008,8 +1064,9 @@
     "#F2CF1D"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-broadcast-news-package.jpg",
+   "video": "previews/sf-broadcast-news-package.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-caption-news",
@@ -1032,8 +1089,9 @@
     "#151512"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-caption-news.jpg",
+   "video": "previews/sf-caption-news.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-constructivist-montage",
@@ -1055,8 +1113,9 @@
     "#EDE4D0"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-constructivist-montage.jpg",
+   "video": "previews/sf-constructivist-montage.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-live-countdown-split-screen",
@@ -1079,8 +1138,9 @@
     "#7C878D"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-live-countdown-split-screen.jpg",
+   "video": "previews/sf-live-countdown-split-screen.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-sports-telestrator",
@@ -1103,8 +1163,9 @@
     "#FF3B30"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-sports-telestrator.jpg",
+   "video": "previews/sf-sports-telestrator.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-time-lapse-symphony",
@@ -1127,8 +1188,9 @@
     "#000000"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-time-lapse-symphony.jpg",
+   "video": "previews/sf-time-lapse-symphony.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-visual-investigation",
@@ -1151,8 +1213,9 @@
     "#ECEAE4"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-visual-investigation.jpg",
+   "video": "previews/sf-visual-investigation.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-colored-pencil-science-illustration",
@@ -1175,8 +1238,9 @@
     "#382B24"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-colored-pencil-science-illustration.jpg",
+   "video": "previews/sf-colored-pencil-science-illustration.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-crayon-picture-book",
@@ -1196,8 +1260,9 @@
     "#F4EFE3"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-crayon-picture-book.jpg",
+   "video": "previews/sf-crayon-picture-book.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-impasto-oil-painting",
@@ -1215,8 +1280,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-impasto-oil-painting.jpg",
+   "video": "previews/sf-impasto-oil-painting.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-urban-sketch-pen-wash",
@@ -1239,8 +1305,9 @@
     "#D8C6A0"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-urban-sketch-pen-wash.jpg",
+   "video": "previews/sf-urban-sketch-pen-wash.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-watercolor-brush",
@@ -1263,8 +1330,9 @@
     "#C8442A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-watercolor-brush.jpg",
+   "video": "previews/sf-watercolor-brush.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-chalkboard",
@@ -1282,8 +1350,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-chalkboard.jpg",
+   "video": "previews/sf-chalkboard.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-marker-on-paper",
@@ -1306,8 +1375,9 @@
     "#2456D6"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-marker-on-paper.jpg",
+   "video": "previews/sf-marker-on-paper.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-one-line-drawing",
@@ -1328,8 +1398,9 @@
     "#1D1A17"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-one-line-drawing.jpg",
+   "video": "previews/sf-one-line-drawing.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-sketchnote",
@@ -1352,8 +1423,9 @@
     "#5B5852"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-sketchnote.jpg",
+   "video": "previews/sf-sketchnote.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-stick-figure-explainer",
@@ -1376,8 +1448,9 @@
     "#E2DDD2"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-stick-figure-explainer.jpg",
+   "video": "previews/sf-stick-figure-explainer.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-tablet-sketch-explainer",
@@ -1400,8 +1473,9 @@
     "#DC6A4C"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-tablet-sketch-explainer.jpg",
+   "video": "previews/sf-tablet-sketch-explainer.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-whiteboard-explainer",
@@ -1424,8 +1498,9 @@
     "#2E8B57"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-whiteboard-explainer.jpg",
+   "video": "previews/sf-whiteboard-explainer.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-chinese-ink-wash",
@@ -1446,8 +1521,9 @@
     "#B02E22"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-chinese-ink-wash.jpg",
+   "video": "previews/sf-chinese-ink-wash.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-gilded-illumination",
@@ -1470,8 +1546,9 @@
     "#22379A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-gilded-illumination.jpg",
+   "video": "previews/sf-gilded-illumination.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-paper-cut-lightbox",
@@ -1494,8 +1571,9 @@
     "#0E1532"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-paper-cut-lightbox.jpg",
+   "video": "previews/sf-paper-cut-lightbox.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-red-paper-cut",
@@ -1517,8 +1595,9 @@
     "#D7261E"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-red-paper-cut.jpg",
+   "video": "previews/sf-red-paper-cut.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-shadow-puppetry",
@@ -1536,8 +1615,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-shadow-puppetry.jpg",
+   "video": "previews/sf-shadow-puppetry.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-stained-glass",
@@ -1555,8 +1635,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-stained-glass.jpg",
+   "video": "previews/sf-stained-glass.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-ukiyo-e",
@@ -1574,8 +1655,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-ukiyo-e.jpg",
+   "video": "previews/sf-ukiyo-e.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-copperplate-engraving",
@@ -1596,8 +1678,9 @@
     "#1C1510"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-copperplate-engraving.jpg",
+   "video": "previews/sf-copperplate-engraving.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-halftone-dossier",
@@ -1615,8 +1698,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-halftone-dossier.jpg",
+   "video": "previews/sf-halftone-dossier.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-pop-art",
@@ -1639,8 +1723,9 @@
     "#1E62B0"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-pop-art.jpg",
+   "video": "previews/sf-pop-art.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-printed-long-take",
@@ -1663,8 +1748,9 @@
     "#DFA443"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-printed-long-take.jpg",
+   "video": "previews/sf-printed-long-take.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-risograph-print",
@@ -1687,8 +1773,9 @@
     "#FF48B0"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-risograph-print.jpg",
+   "video": "previews/sf-risograph-print.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-silkscreen-travel-poster",
@@ -1711,8 +1798,9 @@
     "#3E7079"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-silkscreen-travel-poster.jpg",
+   "video": "previews/sf-silkscreen-travel-poster.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-vintage-engraving-collage",
@@ -1735,8 +1823,9 @@
     "#E9DFC8"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-vintage-engraving-collage.jpg",
+   "video": "previews/sf-vintage-engraving-collage.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-woodcut-print",
@@ -1754,8 +1843,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-woodcut-print.jpg",
+   "video": "previews/sf-woodcut-print.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-60s-spy-title-sequence",
@@ -1778,8 +1868,9 @@
     "#E2A52A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-60s-spy-title-sequence.jpg",
+   "video": "previews/sf-60s-spy-title-sequence.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-art-deco",
@@ -1797,8 +1888,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-art-deco.jpg",
+   "video": "previews/sf-art-deco.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-bauhaus-shapes",
@@ -1821,8 +1913,9 @@
     "#E9476B"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-bauhaus-shapes.jpg",
+   "video": "previews/sf-bauhaus-shapes.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-pictogram-motion",
@@ -1840,8 +1933,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-pictogram-motion.jpg",
+   "video": "previews/sf-pictogram-motion.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-scale-zoom-explainer",
@@ -1864,8 +1958,9 @@
     "#9298D4"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-scale-zoom-explainer.jpg",
+   "video": "previews/sf-scale-zoom-explainer.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-silhouette-rhythm",
@@ -1888,8 +1983,9 @@
     "#FC4C2B"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-silhouette-rhythm.jpg",
+   "video": "previews/sf-silhouette-rhythm.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-swiss-motion-graphics",
@@ -1912,8 +2008,9 @@
     "#E30613"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-swiss-motion-graphics.jpg",
+   "video": "previews/sf-swiss-motion-graphics.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-text-flash-cuts",
@@ -1936,8 +2033,9 @@
     "#1B1B1F"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-text-flash-cuts.jpg",
+   "video": "previews/sf-text-flash-cuts.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-assembly-line-diagram",
@@ -1960,8 +2058,9 @@
     "#1D2030"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-assembly-line-diagram.jpg",
+   "video": "previews/sf-assembly-line-diagram.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-blueprint",
@@ -1984,8 +2083,9 @@
     "#0D1116"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-blueprint.jpg",
+   "video": "previews/sf-blueprint.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-color-coded-mechanism",
@@ -2008,8 +2108,9 @@
     "#E6B94F"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-color-coded-mechanism.jpg",
+   "video": "previews/sf-color-coded-mechanism.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-exploded-teardown",
@@ -2032,8 +2133,9 @@
     "#FF6B3D"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-exploded-teardown.jpg",
+   "video": "previews/sf-exploded-teardown.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-instruction-manual-art",
@@ -2056,8 +2158,9 @@
     "#ECE8DF"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-instruction-manual-art.jpg",
+   "video": "previews/sf-instruction-manual-art.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-isometric-infographic",
@@ -2077,8 +2180,9 @@
     "#231A2C"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-isometric-infographic.jpg",
+   "video": "previews/sf-isometric-infographic.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-line-art-cutaway",
@@ -2101,8 +2205,9 @@
     "#EDEDEA"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-line-art-cutaway.jpg",
+   "video": "previews/sf-line-art-cutaway.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-pen-plotter",
@@ -2125,8 +2230,9 @@
     "#07080B"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-pen-plotter.jpg",
+   "video": "previews/sf-pen-plotter.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-1930s-rubber-hose-cartoon",
@@ -2144,8 +2250,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-1930s-rubber-hose-cartoon.jpg",
+   "video": "previews/sf-1930s-rubber-hose-cartoon.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-80s-cel-anime",
@@ -2163,8 +2270,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-80s-cel-anime.jpg",
+   "video": "previews/sf-80s-cel-anime.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-comic-history-cartoon",
@@ -2187,8 +2295,9 @@
     "#BAC2CD"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-comic-history-cartoon.jpg",
+   "video": "previews/sf-comic-history-cartoon.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-manga-panels",
@@ -2211,8 +2320,9 @@
     "#D9D5CC"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-manga-panels.jpg",
+   "video": "previews/sf-manga-panels.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-mid-century-cartoon",
@@ -2230,8 +2340,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-mid-century-cartoon.jpg",
+   "video": "previews/sf-mid-century-cartoon.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-sci-fi-sitcom-toon",
@@ -2249,8 +2360,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-sci-fi-sitcom-toon.jpg",
+   "video": "previews/sf-sci-fi-sitcom-toon.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-16-bit-pixel-rpg",
@@ -2268,8 +2380,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-16-bit-pixel-rpg.jpg",
+   "video": "previews/sf-16-bit-pixel-rpg.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-game-show-flat",
@@ -2290,8 +2403,9 @@
     "#FFA85A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-game-show-flat.jpg",
+   "video": "previews/sf-game-show-flat.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-hd-2d",
@@ -2309,8 +2423,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-hd-2d.jpg",
+   "video": "previews/sf-hd-2d.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-microgame-frenzy",
@@ -2333,8 +2448,9 @@
     "#1FD1D1"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-microgame-frenzy.jpg",
+   "video": "previews/sf-microgame-frenzy.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-1920s-silent-film",
@@ -2352,8 +2468,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-1920s-silent-film.jpg",
+   "video": "previews/sf-1920s-silent-film.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-ascii-crt-terminal",
@@ -2371,8 +2488,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-ascii-crt-terminal.jpg",
+   "video": "previews/sf-ascii-crt-terminal.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-double-exposure",
@@ -2395,8 +2513,9 @@
     "#EDE3D1"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-double-exposure.jpg",
+   "video": "previews/sf-double-exposure.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-liminal-found-footage",
@@ -2419,8 +2538,9 @@
     "#9FC7C0"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-liminal-found-footage.jpg",
+   "video": "previews/sf-liminal-found-footage.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-scratch-film",
@@ -2443,8 +2563,9 @@
     "#1FB39A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-scratch-film.jpg",
+   "video": "previews/sf-scratch-film.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-1-bit-dither",
@@ -2465,8 +2586,9 @@
     "#E9E6D6"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-1-bit-dither.jpg",
+   "video": "previews/sf-1-bit-dither.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-dark-tech-keynote",
@@ -2488,8 +2610,9 @@
     "#FF7A1A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-dark-tech-keynote.jpg",
+   "video": "previews/sf-dark-tech-keynote.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-desktop-flythrough",
@@ -2512,8 +2635,9 @@
     "#1D1A2E"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-desktop-flythrough.jpg",
+   "video": "previews/sf-desktop-flythrough.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-living-screencast",
@@ -2531,8 +2655,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-living-screencast.jpg",
+   "video": "previews/sf-living-screencast.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-sci-fi-hologram-hud",
@@ -2550,8 +2675,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-sci-fi-hologram-hud.jpg",
+   "video": "previews/sf-sci-fi-hologram-hud.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-spreadsheet-film",
@@ -2574,8 +2700,9 @@
     "#DAD9D3"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-spreadsheet-film.jpg",
+   "video": "previews/sf-spreadsheet-film.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-circuit-board",
@@ -2598,8 +2725,9 @@
     "#D9B25B"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-circuit-board.jpg",
+   "video": "previews/sf-circuit-board.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-firefly-pointillism",
@@ -2622,8 +2750,9 @@
     "#FFBD57"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-firefly-pointillism.jpg",
+   "video": "previews/sf-firefly-pointillism.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-flow-field-wind-lines",
@@ -2646,8 +2775,9 @@
     "#F0E5CB"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-flow-field-wind-lines.jpg",
+   "video": "previews/sf-flow-field-wind-lines.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-neon-tubes",
@@ -2670,8 +2800,9 @@
     "#38FF5C"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-neon-tubes.jpg",
+   "video": "previews/sf-neon-tubes.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-oscilloscope-math",
@@ -2694,8 +2825,9 @@
     "#8DFFB0"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-oscilloscope-math.jpg",
+   "video": "previews/sf-oscilloscope-math.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-brick-toy",
@@ -2711,8 +2843,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-brick-toy.jpg",
+   "video": "previews/sf-brick-toy.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-crayon-world-3d",
@@ -2728,8 +2861,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-crayon-world-3d.jpg",
+   "video": "previews/sf-crayon-world-3d.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-glass-product-render",
@@ -2745,8 +2879,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-glass-product-render.jpg",
+   "video": "previews/sf-glass-product-render.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-isometric-picture-book",
@@ -2762,8 +2897,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-isometric-picture-book.jpg",
+   "video": "previews/sf-isometric-picture-book.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-low-poly-isometric-island",
@@ -2779,8 +2915,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-low-poly-isometric-island.jpg",
+   "video": "previews/sf-low-poly-isometric-island.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-memphis-diorama",
@@ -2796,8 +2933,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-memphis-diorama.jpg",
+   "video": "previews/sf-memphis-diorama.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-paper-pop-up-book",
@@ -2813,8 +2951,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-paper-pop-up-book.jpg",
+   "video": "previews/sf-paper-pop-up-book.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-tilt-shift-miniature",
@@ -2830,8 +2969,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-tilt-shift-miniature.jpg",
+   "video": "previews/sf-tilt-shift-miniature.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-archive-light-table",
@@ -2853,8 +2993,9 @@
     "#FF5A1F"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-archive-light-table.jpg",
+   "video": "previews/sf-archive-light-table.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-engineering-briefing-board",
@@ -2872,8 +3013,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-engineering-briefing-board.jpg",
+   "video": "previews/sf-engineering-briefing-board.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-lidar-survey",
@@ -2896,8 +3038,9 @@
     "#E2F3DC"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-lidar-survey.jpg",
+   "video": "previews/sf-lidar-survey.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-microscope-story",
@@ -2920,8 +3063,9 @@
     "#181B1F"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-microscope-story.jpg",
+   "video": "previews/sf-microscope-story.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-radar-sweep-documentary",
@@ -2944,8 +3088,9 @@
     "#EEF2F6"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-radar-sweep-documentary.jpg",
+   "video": "previews/sf-radar-sweep-documentary.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-satellite-briefing",
@@ -2968,8 +3113,9 @@
     "#FFBE55"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-satellite-briefing.jpg",
+   "video": "previews/sf-satellite-briefing.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-security-x-ray",
@@ -2992,8 +3138,9 @@
     "#8CA1BF"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-security-x-ray.jpg",
+   "video": "previews/sf-security-x-ray.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-thermal-camera",
@@ -3016,8 +3163,9 @@
     "#991294"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-thermal-camera.jpg",
+   "video": "previews/sf-thermal-camera.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-3d-map-explainer",
@@ -3040,8 +3188,9 @@
     "#FFC36B"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-3d-map-explainer.jpg",
+   "video": "previews/sf-3d-map-explainer.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-blob-simulation",
@@ -3064,8 +3213,9 @@
     "#F2604A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-blob-simulation.jpg",
+   "video": "previews/sf-blob-simulation.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-data-physicalization",
@@ -3088,8 +3238,9 @@
     "#D2B07A"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-data-physicalization.jpg",
+   "video": "previews/sf-data-physicalization.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-data-storytelling",
@@ -3107,8 +3258,9 @@
    ],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-data-storytelling.jpg",
+   "video": "previews/sf-data-storytelling.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-projection-on-white-model",
@@ -3128,8 +3280,9 @@
     "#F3F3F1"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-projection-on-white-model.jpg",
+   "video": "previews/sf-projection-on-white-model.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-transit-map",
@@ -3152,8 +3305,9 @@
     "#4A4740"
    ],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-transit-map.jpg",
+   "video": "previews/sf-transit-map.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-favstash-animated-explainer",
@@ -3169,8 +3323,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-animated-explainer.jpg",
+   "video": "previews/sf-favstash-animated-explainer.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-product-motion-ads",
@@ -3186,8 +3341,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-product-motion-ads.jpg",
+   "video": "previews/sf-favstash-product-motion-ads.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-herk-motion-showreel",
@@ -3203,8 +3359,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-herk-motion-showreel.jpg",
+   "video": "previews/sf-herk-motion-showreel.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "sf-concept-explainer-short",
@@ -3220,8 +3377,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-concept-explainer-short.jpg",
+   "video": "previews/sf-concept-explainer-short.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-cartoon-character",
@@ -3237,8 +3395,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-cartoon-character.jpg",
+   "video": "previews/sf-favstash-cartoon-character.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-3d-character",
@@ -3254,8 +3413,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-3d-character.jpg",
+   "video": "previews/sf-favstash-3d-character.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "sf-favstash-blender-director",
@@ -3271,8 +3431,9 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/sf-favstash-blender-director.jpg",
+   "video": "previews/sf-favstash-blender-director.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "cap-herk-boxed",
@@ -3292,7 +3453,8 @@
    ],
    "house": false,
    "preview": "previews/cap-herk-boxed.jpg",
-   "video": "previews/cap-herk-boxed.mp4"
+   "video": "previews/cap-herk-boxed.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "cap-video-use",
@@ -3307,7 +3469,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/cap-video-use.jpg",
-   "video": "previews/cap-video-use.mp4"
+   "video": "previews/cap-video-use.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "cap-andrew-white",
@@ -3322,7 +3485,8 @@
    "tags": [],
    "colors": [],
    "preview": "previews/cap-andrew-white.jpg",
-   "video": "previews/cap-andrew-white.mp4"
+   "video": "previews/cap-andrew-white.mp4",
+   "aspect": "9:16"
   },
   {
    "id": "hf-biennale-yellow",
@@ -3344,7 +3508,8 @@
    ],
    "house": false,
    "preview": "previews/hf-biennale-yellow.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-blockframe",
@@ -3366,7 +3531,8 @@
    ],
    "house": false,
    "preview": "previews/hf-blockframe.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-blue-professional",
@@ -3388,7 +3554,8 @@
    ],
    "house": false,
    "preview": "previews/hf-blue-professional.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-bold-poster",
@@ -3410,7 +3577,8 @@
    ],
    "house": false,
    "preview": "previews/hf-bold-poster.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-broadside",
@@ -3432,7 +3600,8 @@
    ],
    "house": false,
    "preview": "previews/hf-broadside.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-capsule",
@@ -3454,7 +3623,8 @@
    ],
    "house": false,
    "preview": "previews/hf-capsule.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-cartesian",
@@ -3476,7 +3646,8 @@
    ],
    "house": false,
    "preview": "previews/hf-cartesian.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-cobalt-grid",
@@ -3498,7 +3669,8 @@
    ],
    "house": false,
    "preview": "previews/hf-cobalt-grid.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-code-editorial",
@@ -3520,7 +3692,8 @@
    ],
    "house": false,
    "preview": "previews/hf-code-editorial.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-coral",
@@ -3542,7 +3715,8 @@
    ],
    "house": false,
    "preview": "previews/hf-coral.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-creative-mode",
@@ -3564,7 +3738,8 @@
    ],
    "house": false,
    "preview": "previews/hf-creative-mode.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-daisy-days",
@@ -3586,7 +3761,8 @@
    ],
    "house": false,
    "preview": "previews/hf-daisy-days.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "hf-editorial-forest",
@@ -3608,7 +3784,8 @@
    ],
    "house": false,
    "preview": "previews/hf-editorial-forest.jpg",
-   "video": null
+   "video": null,
+   "aspect": "16:9"
   },
   {
    "id": "mg-explainer-default",
@@ -3623,7 +3800,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/mg-explainer-default.jpg",
-   "video": "previews/mg-explainer-default.mp4"
+   "video": "previews/mg-explainer-default.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "mg-explainer-engaging",
@@ -3638,7 +3816,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/mg-explainer-engaging.jpg",
-   "video": "previews/mg-explainer-engaging.mp4"
+   "video": "previews/mg-explainer-engaging.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "mg-explainer-high-energy",
@@ -3653,7 +3832,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/mg-explainer-high-energy.jpg",
-   "video": "previews/mg-explainer-high-energy.mp4"
+   "video": "previews/mg-explainer-high-energy.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "mg-demo-cutaway",
@@ -3668,7 +3848,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/mg-demo-cutaway.jpg",
-   "video": "previews/mg-demo-cutaway.mp4"
+   "video": "previews/mg-demo-cutaway.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "mg-demo-panel",
@@ -3683,7 +3864,8 @@
    "colors": [],
    "house": false,
    "preview": "previews/mg-demo-panel.jpg",
-   "video": "previews/mg-demo-panel.mp4"
+   "video": "previews/mg-demo-panel.mp4",
+   "aspect": "16:9"
   },
   {
    "id": "house-s1",
@@ -3701,7 +3883,8 @@
    ],
    "colors": [],
    "preview": "previews/house-s1.jpg",
-   "video": null
+   "video": null,
+   "aspect": "9:16"
   },
   {
    "id": "house-s2",
@@ -3719,7 +3902,8 @@
    ],
    "colors": [],
    "preview": "previews/house-s2.jpg",
-   "video": null
+   "video": null,
+   "aspect": "9:16"
   },
   {
    "id": "house-s3",
@@ -3737,7 +3921,8 @@
    ],
    "colors": [],
    "preview": "previews/house-s3.jpg",
-   "video": null
+   "video": null,
+   "aspect": "9:16"
   },
   {
    "id": "house-s4",
@@ -3755,7 +3940,8 @@
    ],
    "colors": [],
    "preview": "previews/house-s4.jpg",
-   "video": null
+   "video": null,
+   "aspect": "9:16"
   },
   {
    "id": "house-s5",
@@ -3773,7 +3959,8 @@
    ],
    "colors": [],
    "preview": "previews/house-s5.jpg",
-   "video": null
+   "video": null,
+   "aspect": "9:16"
   },
   {
    "id": "house-s6",
@@ -3791,7 +3978,8 @@
    ],
    "colors": [],
    "preview": "previews/house-s6.jpg",
-   "video": null
+   "video": null,
+   "aspect": "9:16"
   },
   {
    "id": "car-split-screen",
@@ -3808,10 +3996,17 @@
    "house": false,
    "preview": "previews/car-split-screen.jpg",
    "video": null,
-   "images": [
-    "previews/car-split-screen-2.jpg",
-    "previews/car-split-screen-3.jpg",
-    "previews/car-split-screen-4.jpg"
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-split-screen-ex-1.jpg",
+    "previews/car-split-screen-ex-2.jpg",
+    "previews/car-split-screen-ex-3.jpg",
+    "previews/car-split-screen-ex-4.jpg",
+    "previews/car-split-screen-ex-5.jpg",
+    "previews/car-split-screen-ex-6.jpg",
+    "previews/car-split-screen-ex-7.jpg",
+    "previews/car-split-screen-ex-8.jpg",
+    "previews/car-split-screen-ex-9.jpg"
    ]
   },
   {
@@ -3829,10 +4024,17 @@
    "house": false,
    "preview": "previews/car-illustrated.jpg",
    "video": null,
-   "images": [
-    "previews/car-illustrated-2.jpg",
-    "previews/car-illustrated-3.jpg",
-    "previews/car-illustrated-4.jpg"
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-illustrated-ex-1.jpg",
+    "previews/car-illustrated-ex-2.jpg",
+    "previews/car-illustrated-ex-3.jpg",
+    "previews/car-illustrated-ex-4.jpg",
+    "previews/car-illustrated-ex-5.jpg",
+    "previews/car-illustrated-ex-6.jpg",
+    "previews/car-illustrated-ex-7.jpg",
+    "previews/car-illustrated-ex-8.jpg",
+    "previews/car-illustrated-ex-9.jpg"
    ]
   },
   {
@@ -3850,10 +4052,17 @@
    "house": false,
    "preview": "previews/car-this-vs-that.jpg",
    "video": null,
-   "images": [
-    "previews/car-this-vs-that-2.jpg",
-    "previews/car-this-vs-that-3.jpg",
-    "previews/car-this-vs-that-4.jpg"
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-this-vs-that-ex-1.jpg",
+    "previews/car-this-vs-that-ex-2.jpg",
+    "previews/car-this-vs-that-ex-3.jpg",
+    "previews/car-this-vs-that-ex-4.jpg",
+    "previews/car-this-vs-that-ex-5.jpg",
+    "previews/car-this-vs-that-ex-6.jpg",
+    "previews/car-this-vs-that-ex-7.jpg",
+    "previews/car-this-vs-that-ex-8.jpg",
+    "previews/car-this-vs-that-ex-9.jpg"
    ]
   },
   {
@@ -3871,10 +4080,17 @@
    "house": false,
    "preview": "previews/car-minimal-text.jpg",
    "video": null,
-   "images": [
-    "previews/car-minimal-text-2.jpg",
-    "previews/car-minimal-text-3.jpg",
-    "previews/car-minimal-text-4.jpg"
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-minimal-text-ex-1.jpg",
+    "previews/car-minimal-text-ex-2.jpg",
+    "previews/car-minimal-text-ex-3.jpg",
+    "previews/car-minimal-text-ex-4.jpg",
+    "previews/car-minimal-text-ex-5.jpg",
+    "previews/car-minimal-text-ex-6.jpg",
+    "previews/car-minimal-text-ex-7.jpg",
+    "previews/car-minimal-text-ex-8.jpg",
+    "previews/car-minimal-text-ex-9.jpg"
    ]
   },
   {
@@ -3892,10 +4108,17 @@
    "house": false,
    "preview": "previews/car-text-on-photo.jpg",
    "video": null,
-   "images": [
-    "previews/car-text-on-photo-2.jpg",
-    "previews/car-text-on-photo-3.jpg",
-    "previews/car-text-on-photo-4.jpg"
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-text-on-photo-ex-1.jpg",
+    "previews/car-text-on-photo-ex-2.jpg",
+    "previews/car-text-on-photo-ex-3.jpg",
+    "previews/car-text-on-photo-ex-4.jpg",
+    "previews/car-text-on-photo-ex-5.jpg",
+    "previews/car-text-on-photo-ex-6.jpg",
+    "previews/car-text-on-photo-ex-7.jpg",
+    "previews/car-text-on-photo-ex-8.jpg",
+    "previews/car-text-on-photo-ex-9.jpg"
    ]
   },
   {
@@ -3911,8 +4134,12 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/car-cutout-objects.jpg",
+   "video": null,
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-cutout-objects-ex-1.jpg"
+   ]
   },
   {
    "id": "car-magazine-cover",
@@ -3927,8 +4154,14 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/car-magazine-cover.jpg",
+   "video": null,
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-magazine-cover-ex-1.jpg",
+    "previews/car-magazine-cover-ex-2.jpg",
+    "previews/car-magazine-cover-ex-3.jpg"
+   ]
   },
   {
    "id": "car-youtube-thumbnail",
@@ -3943,8 +4176,14 @@
    "tags": [],
    "colors": [],
    "house": false,
-   "preview": null,
-   "video": null
+   "preview": "previews/car-youtube-thumbnail.jpg",
+   "video": null,
+   "aspect": "4:5",
+   "examples": [
+    "previews/car-youtube-thumbnail-ex-1.jpg",
+    "previews/car-youtube-thumbnail-ex-2.jpg",
+    "previews/car-youtube-thumbnail-ex-3.jpg"
+   ]
   }
  ]
 }

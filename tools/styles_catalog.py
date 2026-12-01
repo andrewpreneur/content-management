@@ -11,7 +11,10 @@ each one and pick the ones they like (brand setting `style_picks` in Your Conten
   - caption looks (Herk boxed ALL CAPS for anyone; Andrew's locked white captions, house only)
 
 Previews (<= 1.5 MB each, <= 60 MB total) go to styles/previews/<id>.jpg (480 px wide) and, where something moves,
-<id>.mp4 (480 px, muted, a few seconds). HTML styles are rendered with tools/styles_previews.mjs (Playwright);
+<id>.mp4 (480 px, muted, a few seconds). HTML styles are rendered with tools/styles_previews.mjs (Playwright); film looks,
+effects, transitions, talking-head layouts, animated formats and presenters are drawn by tools/style_previews/ (one canvas
+recipe per style, applied to ONE neutral Mixkit sample downloaded at run time); carousels list every reference image as
+`examples`;
 existing preview files are kept unless --force, so re-running only adds what is new.
 
 Usage:
@@ -36,7 +39,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "styles"
 PREV = OUT / "previews"
 MAX_FILE = 1_500_000
-MAX_TOTAL = 60_000_000
+MAX_TOTAL = 90_000_000
+UPLOADED = OUT / "uploaded_videos.json"  # MP4s are not in git (.gitignore): remember which ones are in Storage
 REF = "rchfmtgkfnnyzpbmyxrm"
 
 SECTION_GROUP = {
@@ -256,7 +260,7 @@ def carousels() -> list[dict]:
             "goodFor": s.get("best_for", ""), "source": "docs/carousel-styles/README.md",
             "license": "House format (refs: copy the grammar only)", "runsOn": "Engine (1 → 20 runs)",
             "how": f"carousel_style {s['id']}", "tags": [], "colors": [],
-            "_img": refs[0] if refs else None, "_more": refs[1:4],
+            "_img": refs[0] if refs else None, "_examples": refs,
         })
     return out
 
@@ -296,7 +300,7 @@ MOCKS = {
 def make_previews(items: list[dict], force: bool, render: bool) -> None:
     PREV.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="stylecat-"))
-    jobs = []
+    jobs, looks = [], []
     grade_frame = None
     clip = ROOT / "outputs/style-quiz/pod1-02-saassuite-style.mp4"
     bg = tmp / "bg.jpg"
@@ -311,8 +315,10 @@ def make_previews(items: list[dict], force: bool, render: bool) -> None:
                 continue
             if it.get("_img"):
                 jpg480(it["_img"], jp)
-                for k, extra in enumerate(it.get("_more") or []):
-                    jpg480(extra, PREV / f"{iid}-{k + 2}.jpg")
+            elif not it.get("_img") and (PREV / f"{iid}-ex-1.jpg").exists():
+                jpg480(PREV / f"{iid}-ex-1.jpg", jp)  # made example (carousel styles without reference images)
+            elif it.get("_look") and render:
+                looks.append(it)
             elif it.get("_tile"):
                 # reference sheets are 8 x 2 tiles of 270 x 480: take the second frame of the hook
                 ff("-i", str(it["_tile"]), "-vf", "crop=270:480:270:0", "-frames:v", "1", "-q:v", "3", str(jp))
@@ -352,6 +358,8 @@ def make_previews(items: list[dict], force: bool, render: bool) -> None:
                    f"[0]split[a][b];[b]{filt}[g];[a]crop=iw/2:ih:0:0[l];[g]crop=iw/2:ih:iw/2:0[r];"
                    f"[l][r]hstack,drawbox=x=iw/2-1:y=0:w=2:h=ih:color=white@0.9:t=fill",
                    "-frames:v", "1", "-q:v", "4", str(jp))
+        if looks:
+            render_looks(looks, tmp)
         if jobs:
             jf = tmp / "jobs.json"
             jf.write_text(json.dumps(jobs))
@@ -365,6 +373,11 @@ def make_previews(items: list[dict], force: bool, render: bool) -> None:
                    "-movflags", "+faststart", j["_mp4"])
                 Path(j["video"]).unlink(missing_ok=True)
                 Path(j["video"] + ".json").unlink(missing_ok=True)
+        for it in items:  # carousel examples: every reference image, 640 px wide
+            for k, ref in enumerate(it.get("_examples") or [], 1):
+                ex = PREV / f"{it['id']}-ex-{k}.jpg"
+                if force or not ex.exists():
+                    ff("-i", str(ref), "-vf", "scale=640:-2", "-frames:v", "1", "-q:v", "4", str(ex))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     # size limits
@@ -374,7 +387,46 @@ def make_previews(items: list[dict], force: bool, render: bool) -> None:
             f.unlink()
 
 
+LOOKS_DIR = ROOT / "tools/style_previews"
+
+
+def look_keys() -> dict:
+    """Looks the canvas renderer can draw (tools/style_previews): {key: "h" | "v"}."""
+    r = subprocess.run(["node", str(LOOKS_DIR / "render.mjs"), "--frames", "/tmp", "--list"], capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception:
+        print("style_previews --list failed:", r.stderr[-300:])
+        return {}
+
+
+def render_looks(looks: list[dict], tmp: Path) -> None:
+    """Film looks, effects, talking-head layouts, presenters: applied to ONE neutral sample (Mixkit free stock, downloaded
+    now, never committed) by tools/style_previews (canvas, Playwright). Batches of 20, temp files deleted as we go."""
+    src, frames, out = tmp / "clips", tmp / "frames", tmp / "looks"
+    subprocess.run([sys.executable, str(LOOKS_DIR / "prep.py"), str(src), str(frames)], check=True)
+    shutil.rmtree(src, ignore_errors=True)
+    for b in range(0, len(looks), 20):
+        batch = looks[b:b + 20]
+        subprocess.run(["node", str(LOOKS_DIR / "render.mjs"), "--frames", str(frames), "--out", str(out),
+                        *[it["_look"] for it in batch]], check=False)
+        for it in batch:
+            for ext in ("jpg", "mp4"):
+                f = out / f"{it['_look']}.{ext}"
+                if f.exists():
+                    shutil.move(str(f), PREV / f"{it['id']}.{ext}")
+    shutil.rmtree(frames, ignore_errors=True)
+
+
 def attach_preview_specs(items: list[dict]) -> None:
+    keys = look_keys()
+    for it in items:
+        if it["group"] == "Film looks":
+            k = it["source"].split("/STYLE.md")[0].rstrip("/").rsplit("/", 1)[-1]
+        else:
+            k = it["id"]
+        if k in keys:
+            it["_look"] = k
     herk = ROOT / "vendor/herk-edit-kit"
     html = {
         "sf-herk-vox-explainer-cards-106": herk / "style-library/01-vox-explainer/cards/tier1/t1-stat-isotype.html",
@@ -401,16 +453,19 @@ def build(render: bool, force: bool) -> list[dict]:
             n += 1
         seen.add(it["id"])
     make_previews(items, force, render)
+    uploaded = set(json.loads(UPLOADED.read_text())) if UPLOADED.exists() else set()
     out = []
     for it in items:
         iid = it["id"]
         rec = {k: v for k, v in it.items() if not k.startswith("_")}
         rec.setdefault("house", False)
         rec["preview"] = f"previews/{iid}.jpg" if (PREV / f"{iid}.jpg").exists() else None
-        rec["video"] = f"previews/{iid}.mp4" if (PREV / f"{iid}.mp4").exists() else None
-        more = sorted(p.name for p in PREV.glob(f"{iid}-[0-9].jpg"))
-        if more:
-            rec["images"] = [f"previews/{m}" for m in more]
+        rec["video"] = f"previews/{iid}.mp4" if (PREV / f"{iid}.mp4").exists() or f"{iid}.mp4" in uploaded else None
+        if rec["preview"]:
+            rec["aspect"] = aspect_of(PREV / f"{iid}.jpg")
+        ex = sorted(PREV.glob(f"{iid}-ex-*.jpg"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
+        if ex:
+            rec["examples"] = [f"previews/{p.name}" for p in ex]
         out.append(rec)
     total = sum(f.stat().st_size for f in PREV.iterdir())
     if total > MAX_TOTAL:
@@ -423,9 +478,15 @@ def build(render: bool, force: bool) -> list[dict]:
     return out
 
 
+def aspect_of(p: Path) -> str:
+    from PIL import Image
+    w, h = Image.open(p).size
+    return "9:16" if h > w * 1.4 else "4:5" if h > w else "1:1" if h * 1.2 > w else "16:9"
+
+
 # ---------- upload ----------
 
-def upload() -> None:
+def upload(only_new: bool = False) -> None:
     """Upload catalog.json + previews to Storage bucket `library` under style-catalog/ (public).
 
     Auth: the Management API token is injected by the network proxy for api.supabase.com; the service key is read
@@ -438,16 +499,22 @@ def upload() -> None:
     h = {"apikey": sr, "Authorization": f"Bearer {sr}", "x-upsert": "true", "cache-control": "max-age=300"}
     base = f"https://{REF}.supabase.co/storage/v1/object/library/style-catalog/"
     files = [OUT / "catalog.json"] + sorted(PREV.iterdir())
+    done = set(json.loads(UPLOADED.read_text())) if UPLOADED.exists() else set()
     ok = 0
     for f in files:
         rel = f.name if f.parent == OUT else f"previews/{f.name}"
         ct = {"json": "application/json", "jpg": "image/jpeg", "mp4": "video/mp4"}.get(f.suffix[1:], "application/octet-stream")
+        if only_new and f.suffix == ".mp4" and f.name in done:
+            continue
         r = requests.post(base + rel, headers={**h, "content-type": ct}, data=f.read_bytes(), timeout=120)
         if r.status_code >= 300:
             print("upload failed", rel, r.status_code, r.text[:160])
         else:
             ok += 1
     print(f"uploaded {ok}/{len(files)} to library/style-catalog/")
+    vids = set(json.loads(UPLOADED.read_text())) if UPLOADED.exists() else set()
+    vids |= {f.name for f in PREV.glob("*.mp4")}
+    UPLOADED.write_text(json.dumps(sorted(vids), indent=0) + "\n")
 
 
 if __name__ == "__main__":

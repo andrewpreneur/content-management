@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8>
+<link rel=stylesheet href="fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id=c></canvas>
+<script>window.FRAMES = new URLSearchParams(location.search).get("frames");</script>
+<script src="lib.js"></script>
+<script>window.LOOKS={};</script>
+<script src="looks1.js"></script><script src="looks2.js"></script><script src="looks3.js"></script>
+<script src="effects.js"></script><script src="formats.js"></script>
+<script>
+const FONTS=["Anton","Abril Fatface","Bebas Neue","Caveat","Permanent Marker","Press Start 2P","VT323","Special Elite","Playfair Display","Instrument Serif","Inter","Poiret One","Limelight","Oswald","Space Mono","Patrick Hand","Rye","Bungee","Fraunces","Archivo Black","Noto Serif SC"];
+window.prepare=async(id)=>{
+  await Promise.all(FONTS.map(f=>document.fonts.load(`700 40px "${f}"`).catch(()=>{})));
+  await Promise.all(FONTS.map(f=>document.fonts.load(`italic 40px "${f}"`).catch(()=>{})));
+  await document.fonts.load(`700 40px "Noto Serif SC"`, "光影");
+  const lk=LOOKS[id]; if(!lk) throw new Error("no look "+id);
+  L.O.orient=lk.orient||"h";
+  await L.load(L.O.orient, lk.sets||["plate","person","bg","city"]);
+  const c=document.getElementById("c"); c.width=L.O.orient==="h"?640:540; c.height=L.O.orient==="h"?360:960;
+  if(lk.init) await lk.init();
+  return {w:c.width,h:c.height,dur:lk.dur||3.5,still:lk.still??2.2,fps:lk.fps||24};
+};
+window.frame=(id,t)=>{const lk=LOOKS[id];const c=document.getElementById("c");const x=c.getContext("2d");x.save();lk.draw(x,t,c.width,c.height);x.restore();return c.toDataURL("image/jpeg",0.9).slice(23);};
+</script>
