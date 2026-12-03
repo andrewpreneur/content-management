@@ -12,6 +12,54 @@
  ],
  "items": [
   {
+   "id": "fam-concept-panels",
+   "name": "Concept panels",
+   "group": "Motion graphics",
+   "about": "Calm, premium look: smoked amber glass panels that diagram what you say (cards, checklists, counters, settings), a cream full-screen stage for the big idea, small captions that build word by word, face kept in one spot.",
+   "goodFor": "Explaining a method, a tool or a result; talks; founder reels",
+   "family": "concept-panels",
+   "source": "andrewpreneur/andrews-components src/video/families/concept-panels",
+   "license": "Ours",
+   "runsOn": "Animation library (AutoEdit)",
+   "how": "plan.json \"style\": \"concept-panels\"",
+   "tags": [
+    "Motion graphics"
+   ],
+   "colors": [
+    "#F5A524",
+    "#1C160E",
+    "#FBF6EE"
+   ],
+   "house": false,
+   "preview": "previews/fam-concept-panels.jpg",
+   "video": "previews/fam-concept-panels.mp4",
+   "aspect": "9:16"
+  },
+  {
+   "id": "fam-neon-ad",
+   "name": "Neon ad",
+   "group": "Motion graphics",
+   "about": "Dense product-ad look: black canvas, one violet-to-orange gradient on the key word, working mini versions of the product (prompt bar, workflow graph, dashboard, counters), split screens and big gradient-word captions.",
+   "goodFor": "Course and product ads, launches, software demos",
+   "family": "neon-ad",
+   "source": "andrewpreneur/andrews-components src/video/families/neon-ad",
+   "license": "Ours",
+   "runsOn": "Animation library (AutoEdit)",
+   "how": "plan.json \"style\": \"neon-ad\"",
+   "tags": [
+    "Motion graphics"
+   ],
+   "colors": [
+    "#7B5CFF",
+    "#E255C8",
+    "#FF8A4C"
+   ],
+   "house": false,
+   "preview": "previews/fam-neon-ad.jpg",
+   "video": "previews/fam-neon-ad.mp4",
+   "aspect": "9:16"
+  },
+  {
    "id": "sf-herk-house-reel",
    "num": 1,
    "name": "Herk house reel",
