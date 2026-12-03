@@ -203,6 +203,28 @@ def motion_graphics() -> list[dict]:
     return out
 
 
+# Motion-graphics style families (Dec 2, Andrew: "save these as styles in our software for anyone to use"). Built in
+# andrews-components src/video/families/<id>/ (family.json + scenes); picking one makes it the brand's motion edit style
+# (Your Content System `gallery.pick` → brand setting `edit_style`). Previews: styles/previews/fam-<id>.jpg/.mp4 (neutral sample).
+FAMILIES = [
+    ("concept-panels", "Concept panels",
+     "Calm, premium look: smoked amber glass panels that diagram what you say (cards, checklists, counters, settings), a cream "
+     "full-screen stage for the big idea, small captions that build word by word, face kept in one spot.",
+     "Explaining a method, a tool or a result; talks; founder reels", ["#F5A524", "#1C160E", "#FBF6EE"]),
+    ("neon-ad", "Neon ad",
+     "Dense product-ad look: black canvas, one violet-to-orange gradient on the key word, working mini versions of the product "
+     "(prompt bar, workflow graph, dashboard, counters), split screens and big gradient-word captions.",
+     "Course and product ads, launches, software demos", ["#7B5CFF", "#E255C8", "#FF8A4C"]),
+]
+
+
+def style_families() -> list[dict]:
+    return [{"id": f"fam-{fid}", "name": name, "group": "Motion graphics", "about": about, "goodFor": good, "family": fid,
+             "source": f"andrewpreneur/andrews-components src/video/families/{fid}", "license": "Ours",
+             "runsOn": "Animation library (AutoEdit)", "how": f'plan.json "style": "{fid}"', "tags": ["Motion graphics"],
+             "colors": cols} for fid, name, about, good, cols in FAMILIES]
+
+
 def captions() -> list[dict]:
     return [
         {"id": "cap-herk-boxed", "name": "Herk boxed captions",
@@ -441,7 +463,7 @@ def attach_preview_specs(items: list[dict]) -> None:
 
 
 def build(render: bool, force: bool) -> list[dict]:
-    items = short_form() + captions() + frame_looks() + motion_graphics() + house_styles() + carousels()
+    items = style_families() + short_form() + captions() + frame_looks() + motion_graphics() + house_styles() + carousels()
     attach_preview_specs(items)
     for it in items:
         it["about"] = ABOUT.get(it["id"], it["about"])
