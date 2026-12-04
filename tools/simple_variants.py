@@ -36,7 +36,7 @@ def wrap(text, fnt, maxw, d):
     if cur: lines.append(cur)
     return lines
 
-def headline_png(text, path, box="white", color=None, kind="bold", pos="top"):
+def headline_png(text, path, box="white", color=None, kind="bold", pos="top", above=None):
     """Instagram 'text with background' headline: one rounded box per line (white/black/custom colour) or white text + black stroke."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     size = 76
@@ -49,7 +49,7 @@ def headline_png(text, path, box="white", color=None, kind="bold", pos="top"):
     lines = wrap(text, f, lo, d)
     asc, desc = f.getmetrics(); lh = asc + desc; padx, pady = 26, 14
     block = len(lines) * (lh + pady * 2)
-    y = 250 if pos == "top" else (H - block) // 2 - 120
+    y = (above - block - 50) if above else 250 if pos == "top" else (H - block) // 2 - 120
     fill = {"white": (255, 255, 255, 255), "black": (0, 0, 0, 235)}.get(box, None)
     if color and box != "none": fill = tuple(int(color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
     ink = (255, 255, 255, 255) if box in ("black", "none") else (0, 0, 0, 255)
@@ -119,10 +119,15 @@ def render(spec, a, words, heads, tmp, dur):
         fw, fh = round(W * zoom / 2) * 2, round(H * zoom / 2) * 2
         chain = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{base},split[a][b];"
                  f"[a]gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale={fw}:{fh}[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[v0]")
+    vtop = None
+    if spec.get("layout") == "center":   # the video as a wide 16:9 band in the middle, black around it, headline above (Andrew's ref 9667)
+        bh = round(W * 9 / 16 / 2) * 2; vtop = (H - bh) // 2
+        chain = (f"[0:v]scale={W}:-2,crop={W}:{bh}:0:(in_h-{bh})*0.35,{base}[band];color=c=black:s={W}x{H}:r=30[bk];"
+                 f"[bk][band]overlay=0:{vtop}:shortest=1[v0]")
     last = "v0"; inputs = ["-ss", f"{t0:.3f}", "-i", a.src]; n = 1
     if spec.get("headline") is not None and heads:
         hp = Path(tmp) / f"hl_{spec['id']}.png"; hl = spec.get("hl") or {}
-        headline_png(heads[min(int(spec["headline"]), len(heads) - 1)], hp, hl.get("box", "white"), hl.get("color"), hl.get("font", "bold"), hl.get("pos", "top"))
+        headline_png(heads[min(int(spec["headline"]), len(heads) - 1)], hp, hl.get("box", "white"), hl.get("color"), hl.get("font", "bold"), hl.get("pos", "top"), vtop)
         inputs += ["-i", str(hp)]; chain += f";[{last}][{n}:v]overlay=0:0[v{n}]"; last = f"v{n}"; n += 1
     if spec.get("captions"):
         ap = Path(tmp) / f"c_{spec['id']}.ass"; captions_ass(words, ap, spec["captions"], t0, speed, (dur - t0) / speed)
