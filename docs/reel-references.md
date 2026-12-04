@@ -26,4 +26,4 @@ reel treatment (many versions, tested).
 | 9679 | heavy | long | grid canvas: browser window + framed speaker cutout | GitHub window | huge black word |
 
 Plans that use them: `shotstylepure.ts` SELFIE_PLAN (simple swaps) and TRIPOD_PLAN (heavy + `center` "video in the middle,
-headline on top" + `split`), Make clips (long form → heavy + center + split). Renderer: `tools/simple_variants.py` (`layout: center`).
+headline on top" + `split`), Make clips (long form → heavy + center + split). Renderer: `tools/simple_variants.py` (`layout: center`, horizontal footage only: Andrew, "a vertically filmed video wouldn't work for that format").

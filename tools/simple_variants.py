@@ -120,9 +120,11 @@ def render(spec, a, words, heads, tmp, dur):
         chain = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{base},split[a][b];"
                  f"[a]gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale={fw}:{fh}[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[v0]")
     vtop = None
-    if spec.get("layout") == "center":   # the video as a wide 16:9 band in the middle, black around it, headline above (Andrew's ref 9667)
+    if spec.get("layout") == "center":   # horizontal footage only (Andrew, Dec 4): refuse a vertical source rather than frame it badly
+        sw, sh = map(int, subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", a.src]).decode().strip().split(",")[:2])
+        if sw / max(1, sh) < 1.3: raise subprocess.CalledProcessError(1, "center layout needs horizontal footage (this source is vertical)")   # the video as a wide 16:9 band in the middle, black around it, headline above (Andrew's ref 9667)
         bh = round(W * 9 / 16 / 2) * 2; vtop = (H - bh) // 2
-        chain = (f"[0:v]scale={W}:-2,crop={W}:{bh}:0:(in_h-{bh})*0.35,{base}[band];color=c=black:s={W}x{H}:r=30[bk];"
+        chain = (f"[0:v]scale={W}:-2,crop={W}:min(in_h\\,{bh}):0:(in_h-min(in_h\\,{bh}))/2,{base}[band];color=c=black:s={W}x{H}:r=30[bk];"
                  f"[bk][band]overlay=0:{vtop}:shortest=1[v0]")
     last = "v0"; inputs = ["-ss", f"{t0:.3f}", "-i", a.src]; n = 1
     if spec.get("headline") is not None and heads:
