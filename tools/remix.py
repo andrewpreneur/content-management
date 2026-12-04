@@ -102,6 +102,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return head + '\n'.join(ev) + '\n'
 
 
+def separate_vocals(wav, work):
+    """Voices without the old music: demucs two-stem split (pip install demucs if missing). Falls back to the original sound."""
+    out = work / 'sep'
+    try:
+        subprocess.run([sys.executable, '-c', 'import demucs'], check=True, capture_output=True)
+    except subprocess.CalledProcessError:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'demucs'], check=False)
+    r = subprocess.run([sys.executable, '-m', 'demucs', '--two-stems=vocals', '-n', 'htdemucs', '-o', str(out), str(wav)], capture_output=True, text=True)
+    hits = list(out.rglob('vocals.wav'))
+    if r.returncode != 0 or not hits:
+        print('voice separation failed, keeping the original sound:', r.stderr[-300:]); return wav
+    return hits[0]
+
+
 def main():
     args = sys.argv[1:]
     work_dir = None
@@ -127,8 +141,29 @@ def main():
         fl.append(f'[{n}:a]aresample=48000,volume={vol:.3f},adelay={ms}|{ms}[{tag}{n}]'); n += 1
         return f'[{tag}{n - 1}]'
     voice = [add(fetch(l['file'], urls, base, work), l['t'], float(l.get('volume', 1)), 'v') for l in m['lines'] if not l.get('muted') and l['file'] != m['video']]  # lines read from a finished video: their sound is already in the picture
-    fx = [add(fetch(s['file'], urls, base, work), s['t'], float(s['volume']), 'x') for s in m.get('sfx', [])]
     mu = m.get('music')
+    # Dec 4 (Andrew: "the intros are perfect, the music is just the same as the last video"): a finished video's own sound (lines
+    # read from the picture) is kept. Picking a NEW track on it separates the voices from the old music first (demucs), so the new
+    # bed replaces the old one instead of playing on top. musicUntil = only the first N seconds get the new music (an intro on a
+    # long episode); the rest of the soundtrack stays exactly as it was.
+    pic = any(l['file'] == m['video'] and not l.get('muted') for l in m['lines']) or m.get('pictureSound') or m.get('audioIn')
+    until = float(m.get('musicUntil') or 0) or None
+    if pic:
+        src_wav = work / 'picture.wav'
+        run(['ffmpeg', '-v', 'error', '-y', '-i', str(fetch(m['video'], urls, base, work)), '-vn', '-ac', '2', '-ar', '44100', str(src_wav)])
+        voice_wav = src_wav
+        if mu and m.get('replaceMusic', True):
+            head = work / 'head.wav'
+            run(['ffmpeg', '-v', 'error', '-y', '-i', str(src_wav), *(['-t', f'{until}'] if until else []), str(head)])
+            vocals = separate_vocals(head, work)
+            if until:   # new voices for the intro, the untouched soundtrack after it
+                tail = work / 'tail.wav'; voice_wav = work / 'voice_full.wav'
+                run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{until}', '-i', str(src_wav), str(tail)])
+                run(['ffmpeg', '-v', 'error', '-y', '-i', str(vocals), '-i', str(tail), '-filter_complex', '[0:a]aresample=44100,aformat=channel_layouts=stereo[a0];[1:a]aformat=channel_layouts=stereo[a1];[a0][a1]concat=n=2:v=0:a=1[o]', '-map', '[o]', str(voice_wav)])
+            else:
+                voice_wav = vocals
+        voice.insert(0, add(voice_wav, 0, 1.0, 'v'))
+    fx = [add(fetch(s['file'], urls, base, work), s['t'], float(s['volume']), 'x') for s in m.get('sfx', [])]
     lufs = float(m.get('mix', {}).get('lufs', -16))
     parts = []
     if voice:
@@ -138,8 +173,9 @@ def main():
         fl.append(''.join(fx) + f'amix=inputs={len(fx)}:normalize=0,apad,atrim=0:{dur}[fx]'); parts.append('[fx]')
     if mu:
         ins.extend(['-stream_loop', '-1', '-i', str(fetch(mu['src'], urls, base, work))]); mi = n; n += 1
-        fo = max(0.0, dur - float(mu.get('fadeOut', 2)))
-        fl.append(f'[{mi}:a]aresample=48000,atrim=0:{dur},volume={float(mu["volume"]):.3f},afade=t=in:d={float(mu.get("fadeIn", 1))},afade=t=out:st={fo}:d={float(mu.get("fadeOut", 2))}[bed]')
+        mend = min(dur, until) if until else dur
+        fo = max(0.0, mend - float(mu.get('fadeOut', 2)))
+        fl.append(f'[{mi}:a]aresample=48000,atrim=0:{mend},volume={float(mu["volume"]):.3f},afade=t=in:d={float(mu.get("fadeIn", 1))},afade=t=out:st={fo}:d={float(mu.get("fadeOut", 2))},apad,atrim=0:{dur}[bed]')
         if voice:
             ratio = max(1.5, float(m.get('mix', {}).get('duckDb', 10)) / 2.5)
             fl.append(f'[bed][vkey]sidechaincompress=threshold=0.04:ratio={ratio:.1f}:attack=30:release=400[duck]'); parts.insert(0, '[duck]')
