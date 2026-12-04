@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Simple trial-reel versions from ONE clean cut (Andrew, Dec 4: selfie videos get ~20 trial reels, 15 of them pure headline / font /
+format / caption / zoom swaps, plus mirror, 1.1x, trim, overlay, brightness and song levers). Fast: each version is one ffmpeg pass.
+
+  python3 tools/simple_variants.py --src clean.mp4 --words words.json --headlines '["Headline A","Headline B","Headline C"]' \\
+      --plan plan.json --out out/ [--music bed.mp3] [--only main,caps]
+
+words.json = [{"w": "word", "s": 0.12, "e": 0.40}, ...] (word timings of clean.mp4). plan.json = the app's version list (VersionSpec:
+id, headline index, hl {box white|black|none, color, font bold|serif|condensed, pos top|middle}, captions white|yellow|big|null, zoom,
+flip, speed, trim (-1 = start on the second sentence), overlay grain|progress|lightleak, brightness, music keep|swap|none). Versions
+marked heavy are skipped (they use the animation library). Writes out/<id>.mp4, out/result.json and out/sheet.jpg (one frame each)."""
+import argparse, json, math, re, subprocess, sys, tempfile
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1080, 1920
+FONTS = {
+    "bold": ["/usr/share/fonts/opentype/inter/Inter-Bold.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"],
+    "serif": ["/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"],
+    "condensed": ["/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", "/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf",
+                  "/usr/share/fonts/opentype/inter/Inter-Black.otf"],
+}
+ASS_FONT = "Inter"   # libass finds it by family name; falls back to DejaVu Sans
+
+def font(kind, size):
+    for f in FONTS.get(kind, FONTS["bold"]) + FONTS["bold"]:
+        if Path(f).exists(): return ImageFont.truetype(f, size)
+    return ImageFont.load_default()
+
+def wrap(text, fnt, maxw, d):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=fnt) <= maxw or not cur: cur = t
+        else: lines.append(cur); cur = w
+    if cur: lines.append(cur)
+    return lines
+
+def headline_png(text, path, box="white", color=None, kind="bold", pos="top"):
+    """Instagram 'text with background' headline: one rounded box per line (white/black/custom colour) or white text + black stroke."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    size = 76
+    while True:
+        f = font(kind, size); lines = wrap(text, f, 900, d)
+        if len(lines) <= 3 or size <= 48: break
+        size -= 4
+    lo = 320
+    while lo < 880 and len(wrap(text, f, lo, d)) > len(lines): lo += 20
+    lines = wrap(text, f, lo, d)
+    asc, desc = f.getmetrics(); lh = asc + desc; padx, pady = 26, 14
+    block = len(lines) * (lh + pady * 2)
+    y = 250 if pos == "top" else (H - block) // 2 - 120
+    fill = {"white": (255, 255, 255, 255), "black": (0, 0, 0, 235)}.get(box, None)
+    if color and box != "none": fill = tuple(int(color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+    ink = (255, 255, 255, 255) if box in ("black", "none") else (0, 0, 0, 255)
+    for ln in lines:
+        tw = d.textlength(ln, font=f); x = (W - tw) / 2
+        if box == "none":
+            d.text((x, y + pady), ln, font=f, fill=ink, stroke_width=6, stroke_fill=(0, 0, 0, 255))
+        else:
+            d.rounded_rectangle([x - padx, y, x + tw + padx, y + lh + pady * 2], radius=22, fill=fill)
+            d.text((x, y + pady), ln, font=f, fill=ink)
+        y += lh + pady * 2 - 6
+    img.save(path)
+
+def ts(t):
+    t = max(0.0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+def captions_ass(words, path, style="white", t0=0.0, speed=1.0, dur=None):
+    """Word-accurate captions: 2-4 words a line, plain white with a black stroke; yellow = the spoken word turns yellow; big = larger, centred."""
+    size, margin_v, align = (92, 0, 5) if style == "big" else (66, 560, 2)
+    head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\n"
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+            "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+            f"Style: C,{ASS_FONT},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,5,0,{align},80,80,{margin_v},1\n\n"
+            "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+    W_ = [dict(w=x["w"], s=(x["s"] - t0) / speed, e=(x["e"] - t0) / speed) for x in words if x["e"] > t0]
+    groups, cur = [], []
+    for w in W_:
+        cur.append(w)
+        if len(cur) >= 4 or len(" ".join(c["w"] for c in cur)) > 18 or re.search(r"[.?!,]$", w["w"]): groups.append(cur); cur = []
+    if cur: groups.append(cur)
+    ev = []
+    for i, g in enumerate(groups):
+        end = groups[i + 1][0]["s"] if i + 1 < len(groups) else g[-1]["e"] + 0.3
+        end = min(end, g[-1]["e"] + 0.6)
+        if dur: end = min(end, dur)
+        clean = lambda s: s.replace("{", "").replace("}", "")
+        if style == "yellow":
+            for j, w in enumerate(g):
+                we = g[j + 1]["s"] if j + 1 < len(g) else end
+                txt = " ".join(("{\\c&H0AD6FF&}" + clean(x["w"]) + "{\\c&HFFFFFF&}") if k == j else clean(x["w"]) for k, x in enumerate(g))
+                ev.append(f"Dialogue: 0,{ts(w['s'])},{ts(we)},C,,0,0,0,,{txt}")
+        else:
+            ev.append(f"Dialogue: 0,{ts(g[0]['s'])},{ts(end)},C,,0,0,0,,{clean(' '.join(x['w'] for x in g))}")
+    Path(path).write_text(head + "\n".join(ev) + "\n")
+
+def second_sentence(words):
+    for i, w in enumerate(words[:-1]):
+        if re.search(r"[.?!]$", w["w"]) and words[i + 1]["s"] < 12: return max(0.0, words[i + 1]["s"] - 0.05)
+    return min(1.5, words[3]["s"]) if len(words) > 3 else 0.0
+
+def render(spec, a, words, heads, tmp, dur):
+    out = Path(a.out) / f"{spec['id']}.mp4"
+    t0 = second_sentence(words) if spec.get("trim") else 0.0
+    speed = float(spec.get("speed") or 1.0); zoom = float(spec.get("zoom") or 1.0)
+    vf = []
+    if spec.get("flip"): vf.append("hflip")
+    if zoom > 1.001: vf.append(f"scale={round(W * zoom / 2) * 2}:{round(H * zoom / 2) * 2},crop={W}:{H}:(in_w-{W})/2:(in_h-{H})*0.3")
+    if spec.get("brightness"): vf.append(f"eq=brightness={float(spec['brightness']):.3f}:contrast=1.04:saturation=1.05")
+    ov = spec.get("overlay")
+    if ov == "grain": vf.append("noise=alls=9:allf=t+u")
+    if ov == "lightleak": vf.append("colorbalance=rs=.06:gs=.02:bs=-.04,vignette=PI/5")
+    if speed != 1.0: vf.append(f"setpts=PTS/{speed}")
+    base = ",".join(vf) or "null"
+    chain = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{base}[v0]"
+    if zoom < 0.999:   # zoomed out: the picture smaller over a blurred copy of itself
+        fw, fh = round(W * zoom / 2) * 2, round(H * zoom / 2) * 2
+        chain = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{base},split[a][b];"
+                 f"[a]gblur=sigma=30,eq=brightness=-0.08[bg];[b]scale={fw}:{fh}[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2[v0]")
+    last = "v0"; inputs = ["-ss", f"{t0:.3f}", "-i", a.src]; n = 1
+    if spec.get("headline") is not None and heads:
+        hp = Path(tmp) / f"hl_{spec['id']}.png"; hl = spec.get("hl") or {}
+        headline_png(heads[min(int(spec["headline"]), len(heads) - 1)], hp, hl.get("box", "white"), hl.get("color"), hl.get("font", "bold"), hl.get("pos", "top"))
+        inputs += ["-i", str(hp)]; chain += f";[{last}][{n}:v]overlay=0:0[v{n}]"; last = f"v{n}"; n += 1
+    if spec.get("captions"):
+        ap = Path(tmp) / f"c_{spec['id']}.ass"; captions_ass(words, ap, spec["captions"], t0, speed, (dur - t0) / speed)
+        chain += f";[{last}]ass={ap}[vc]"; last = "vc"
+    if ov == "progress":
+        total = (dur - t0) / speed
+        chain += f";[{last}]drawbox=x=0:y=ih-14:w='iw*t/{total:.2f}':h=14:color=white@0.9:t=fill[vp]"; last = "vp"
+    aud = f"[0:a]atempo={speed}[a0]" if speed != 1.0 else "[0:a]anull[a0]"
+    chain += ";" + aud; amap = "[a0]"
+    if spec.get("music") == "swap" and a.music:
+        inputs += ["-stream_loop", "-1", "-i", a.music]
+        chain += f";[{n}:a]volume=0.10[m];[a0][m]amix=inputs=2:duration=first:normalize=0[am]"; amap = "[am]"; n += 1
+    cmd = ["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", chain, "-map", f"[{last}]", "-map", amap,
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+           "-movflags", "+faststart", "-shortest", str(out)]
+    subprocess.run(cmd, check=True)
+    return out
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--src", required=True); p.add_argument("--words", required=True); p.add_argument("--headlines", default="[]")
+    p.add_argument("--plan", required=True); p.add_argument("--out", default="out"); p.add_argument("--music"); p.add_argument("--only", default="")
+    a = p.parse_args()
+    words = json.loads(Path(a.words).read_text()); heads = json.loads(a.headlines) if a.headlines.strip().startswith("[") else [a.headlines]
+    plan = json.loads(Path(a.plan).read_text()); only = set(x for x in a.only.split(",") if x)
+    dur = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", a.src]))["format"]["duration"])
+    Path(a.out).mkdir(parents=True, exist_ok=True); res = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for s in plan:
+            if s.get("heavy") or (only and s["id"] not in only): continue
+            try: res.append({"id": s["id"], "label": s.get("label"), "file": str(render(s, a, words, heads, tmp, dur))})
+            except subprocess.CalledProcessError as e: res.append({"id": s["id"], "error": str(e)[:300]})
+    ok = [r for r in res if r.get("file")]
+    if ok:  # one frame of each, to look at before reporting
+        frames = []
+        for i, r in enumerate(ok):
+            f = Path(a.out) / f"_f{i}.jpg"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4", "-i", r["file"], "-frames:v", "1", "-vf", "scale=216:-2", str(f)], check=True); frames.append(f)
+        cols = min(10, len(frames)); rows = math.ceil(len(frames) / cols); sheet = Image.new("RGB", (216 * cols, 384 * rows))
+        for i, f in enumerate(frames): sheet.paste(Image.open(f), (216 * (i % cols), 384 * (i // cols))); f.unlink()
+        sheet.save(Path(a.out) / "sheet.jpg", quality=85)
+    Path(a.out, "result.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps({"made": len(ok), "failed": [r for r in res if r.get("error")], "sheet": str(Path(a.out) / "sheet.jpg")}))
+
+if __name__ == "__main__":
+    sys.exit(main())
