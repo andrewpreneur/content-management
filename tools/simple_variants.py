@@ -7,7 +7,8 @@ format / caption / zoom swaps, plus mirror, 1.1x, trim, overlay, brightness and 
 
 words.json = [{"w": "word", "s": 0.12, "e": 0.40}, ...] (word timings of clean.mp4). plan.json = the app's version list (VersionSpec:
 id, headline index, hl {box white|black|none, color, font bold|serif|condensed, pos top|middle}, captions white|yellow|big|null, zoom,
-flip, speed, trim (-1 = start on the second sentence), overlay grain|progress|lightleak, brightness, music keep|swap|none). Versions
+flip, speed, trim (-1 = start on the second sentence), overlay grain|progress|lightleak, brightness, tint warm|cool, open punch|broll
+(first 3 s only), spoken N (take N of the opening line from --takes), music keep|swap|none). Versions
 marked heavy are skipped (they use the animation library). Writes out/<id>.mp4, out/result.json and out/sheet.jpg (one frame each)."""
 import argparse, json, math, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -101,7 +102,26 @@ def second_sentence(words):
         if re.search(r"[.?!]$", w["w"]) and words[i + 1]["s"] < 12: return max(0.0, words[i + 1]["s"] - 0.05)
     return min(1.5, words[3]["s"]) if len(words) > 3 else 0.0
 
+def spliced(take, a, words, tmp, k):
+    """Spoken hook (Dec 5): take k of the opening line + the video from its second sentence on. Returns (file, words, duration)."""
+    t0 = second_sentence(words); f = Path(tmp) / f"spoken_{k}.mp4"
+    norm = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", take["file"], "-ss", f"{t0:.3f}", "-i", a.src, "-filter_complex",
+        f"[0:v]{norm}[a0];[1:v]{norm}[b0];[0:a]aresample=48000[a1];[1:a]aresample=48000[b1];[a0][a1][b0][b1]concat=n=2:v=1:a=1[v][au]",
+        "-map", "[v]", "-map", "[au]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", str(f)], check=True)
+    d0 = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", take["file"]]))["format"]["duration"])
+    w2 = [dict(x) for x in take.get("words", [])] + [dict(w=x["w"], s=x["s"] - t0 + d0, e=x["e"] - t0 + d0) for x in words if x["s"] >= t0]
+    d = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(f)]))["format"]["duration"])
+    return str(f), w2, d
+
 def render(spec, a, words, heads, tmp, dur):
+    if spec.get("spoken"):
+        takes = json.loads(Path(a.takes).read_text()) if getattr(a, "takes", None) else []
+        k = int(spec["spoken"])
+        if k > len(takes): raise subprocess.CalledProcessError(1, f"spoken hook {k} needs --takes with at least {k} opening takes")
+        src, w2, d2 = spliced(takes[k - 1], a, words, tmp, k)
+        a2 = argparse.Namespace(**{**vars(a), "src": src}); s2 = {kk: v for kk, v in spec.items() if kk != "spoken"}
+        return render(s2, a2, w2, heads, tmp, d2)
     out = Path(a.out) / f"{spec['id']}.mp4"
     t0 = second_sentence(words) if spec.get("trim") else 0.0
     speed = float(spec.get("speed") or 1.0); zoom = float(spec.get("zoom") or 1.0)
@@ -112,6 +132,9 @@ def render(spec, a, words, heads, tmp, dur):
     ov = spec.get("overlay")
     if ov == "grain": vf.append("noise=alls=9:allf=t+u")
     if ov == "lightleak": vf.append("colorbalance=rs=.06:gs=.02:bs=-.04,vignette=PI/5")
+    tint = spec.get("tint")   # Dec 5 (Andrew, "repost maxing"): a light colour tint as its own version
+    if tint == "warm": vf.append("colorbalance=rs=.05:gs=.01:bs=-.05:rm=.03:bm=-.03")
+    if tint == "cool": vf.append("colorbalance=rs=-.04:bs=.05:rm=-.02:bm=.03")
     if speed != 1.0: vf.append(f"setpts=PTS/{speed}")
     base = ",".join(vf) or "null"
     chain = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{base}[v0]"
@@ -127,6 +150,15 @@ def render(spec, a, words, heads, tmp, dur):
         chain = (f"[0:v]scale={W}:-2,crop={W}:min(in_h\\,{bh}):0:(in_h-min(in_h\\,{bh}))/2,{base}[band];color=c=black:s={W}x{H}:r=30[bk];"
                  f"[bk][band]overlay=0:{vtop}:shortest=1[v0]")
     last = "v0"; inputs = ["-ss", f"{t0:.3f}", "-i", a.src]; n = 1
+    # Visual hook (Dec 5): change only the first 3 seconds. punch = a 1.35x punch-in on the opening; broll = a B-roll clip over the
+    # opening while the voice keeps going (needs --broll).
+    op = spec.get("open")
+    if op == "punch":
+        chain += f";[{last}]split[pm][pz];[pz]scale={round(W * 1.35 / 2) * 2}:-2,crop={W}:{H}:(in_w-{W})/2:(in_h-{H})*0.3[pzz];[pm][pzz]overlay=0:0:enable='lt(t,3)'[vop]"; last = "vop"
+    elif op == "broll":
+        if not getattr(a, "broll", None): raise subprocess.CalledProcessError(1, "open broll needs --broll <clip>")
+        inputs += ["-t", "3", "-i", a.broll]
+        chain += f";[{n}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setpts=PTS-STARTPTS[br];[{last}][br]overlay=0:0:eof_action=pass[vob]"; last = "vob"; n += 1
     if spec.get("headline") is not None and heads:
         hp = Path(tmp) / f"hl_{spec['id']}.png"; hl = spec.get("hl") or {}
         headline_png(heads[min(int(spec["headline"]), len(heads) - 1)], hp, hl.get("box", "white"), hl.get("color"), hl.get("font", "bold"), hl.get("pos", "top"), vtop)
@@ -152,6 +184,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--src", required=True); p.add_argument("--words", required=True); p.add_argument("--headlines", default="[]")
     p.add_argument("--plan", required=True); p.add_argument("--out", default="out"); p.add_argument("--music"); p.add_argument("--only", default="")
+    p.add_argument("--broll", help="a B-roll clip for open:broll versions (first 3 s)")
+    p.add_argument("--takes", help='JSON file: other takes of the opening line [{"file":"take2.mp4","words":[{"w","s","e"}]}] for spoken:N versions')
     a = p.parse_args()
     words = json.loads(Path(a.words).read_text()); heads = json.loads(a.headlines) if a.headlines.strip().startswith("[") else [a.headlines]
     plan = json.loads(Path(a.plan).read_text()); only = set(x for x in a.only.split(",") if x)
