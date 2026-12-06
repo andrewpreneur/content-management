@@ -1,0 +1,84 @@
+--- a/backend/supabase/functions/_shared/retakes.ts
++++ b/backend/supabase/functions/_shared/retakes.ts
+@@ -314,9 +314,26 @@
+ 
+ 
+ # ── Video work (ffmpeg) ──────────────────────────────────────────────────────────────────────────────────────
++def _what(cmd):
++    # Which step failed, in words (the old message was 'retakes: ffmpeg -v failed' for every step: cmd[:2]).
++    c = ' '.join(map(str, cmd))
++    if cmd[0] == 'ffprobe': return 'reading the video (ffprobe)'
++    if '-filter_complex_script' in cmd: return 'cutting the sound' if '-vn' in cmd else 'the full-quality cut'
++    if '-f concat' in c: return 'joining the pieces'
++    if 'mpegts' in c: return 'copying a piece' if '-c:v copy' in c else 're-encoding a piece'
++    if 'rt_full_' in c: return 're-encoding a kept part'
++    if '-map 1:a:0' in c: return 'adding the sound back'
++    return 'ffmpeg (%s)' % os.path.basename(str(cmd[-1]))
++
++
+ def _run(cmd):
+     r = subprocess.run(cmd, capture_output=True, text=True)
+-    if r.returncode: raise RuntimeError('retakes: %s failed: %s' % (' '.join(cmd[:2]), r.stderr[-600:]))
++    if r.returncode:
++        why = (r.stderr or '').strip()[-600:]
++        if r.returncode < 0 or r.returncode == 137:
++            # killed with no error text: almost always the machine ran out of memory
++            why = 'stopped by the system (exit %d, usually out of memory on a long or 4K video)%s' % (r.returncode, ('; ' + why) if why else '')
++        raise RuntimeError('retakes: %s failed (exit %d): %s' % (_what(cmd), r.returncode, why or 'ffmpeg gave no error text'))
+     return r.stdout
+ 
+ 
+@@ -377,10 +394,42 @@
+     _run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-filter_complex_script', out + '.af', '-map', '[aout]', '-vn', *_aenc(info), out])
+ 
+ 
+-def _full(src, info, ranges, out, say):
++def _full_pieces(src, info, ranges, out, say, work):
++    # One ffmpeg per kept range (seek, encode just that range), then a stream-copy join. Memory stays flat: the old single
++    # graph split the picture N ways and buffered every frame waiting for the later branches, which killed ffmpeg on long
++    # or 4K sources with no error text (Dec 6: 'retakes: ffmpeg -v failed' twice, and a run that hit the 60-minute limit).
++    n = len(ranges); has_a = bool(info['a']); fps = info['fps']
++    v = info['v'] or {}
++    rate = v.get('avg_frame_rate') or v.get('r_frame_rate')
++    work = work or os.path.dirname(os.path.abspath(out)) or '.'
++    lst = []
++    for k, (a, b) in enumerate(ranges):
++        p = os.path.join(work, 'rt_full_%04d.mkv' % k)
++        cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', '%.6f' % a, '-i', src, '-map', '0:v:0']
++        # whole frames per piece (no drift over many pieces); the sound is cut to the same length
++        if fps and info['cfr']: cmd += ['-frames:v', str(max(1, int(round((b - a) * fps)))), '-r', rate]
++        else: cmd += ['-t', '%.6f' % (b - a)]
++        cmd += _venc(info, piece=True)
++        if has_a: cmd += ['-map', '0:a:0', '-af', 'atrim=end=%.6f,asetpts=PTS-STARTPTS%s' % (b - a, _fade_chain(k, a, b, k == n - 1)), *_aenc(info)]
++        _run(cmd + [p]); lst.append(p)
++        if say and k % 5 == 0: say('Cutting the retakes out (part %d of %d)' % (k + 1, n))
++    listf = os.path.join(work, 'rt_full_list.txt')
++    open(listf, 'w').write(''.join("file '%s'\n" % x for x in lst))
++    tag = ['-tag:v', 'hvc1'] if v.get('codec_name') == 'hevc' and _has_encoder('libx265') else []
++    try:
++        _run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listf, '-c', 'copy', *tag, '-movflags', '+faststart', out])
++    finally:
++        for x in lst + [listf]:
++            try: os.remove(x)
++            except OSError: pass
++
++
++def _full(src, info, ranges, out, say, work=None):
+     # Everything through one filter graph: trim every kept range from the picture and the sound, join them, encode
+-    # once at high quality with the source's size, frame rate and pixel format.
++    # once at high quality with the source's size, frame rate and pixel format. Only for ONE kept range: with more, the
++    # graph buffers frames for every branch (out of memory on long videos), so they go piece by piece (_full_pieces).
+     n = len(ranges); has_a = bool(info['a'])
++    if n > 1: return _full_pieces(src, info, ranges, out, say, work)
+     parts = []
+     if n > 1:
+         parts.append('[0:v:0]split=%d%s' % (n, ''.join('[v%d]' % k for k in range(n))))
+@@ -486,7 +535,7 @@
+         except Exception as e:
+             print('retakes: copy-based cut not possible (%s); doing one full-quality pass instead' % str(e)[:300], file=sys.stderr)
+             if mode == 'smart': raise
+-    if used == 'full': _full(src, info, ranges, out, say)
++    if used == 'full': _full(src, info, ranges, out, say, work)
+     for f in os.listdir(work):
+         if f.startswith('rt_') and (f.endswith('.ts') or f in ('rt_list.txt', 'rt_video.mp4', 'rt_audio.m4a')):
+             try: os.remove(os.path.join(work, f))
