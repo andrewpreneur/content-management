@@ -34,7 +34,7 @@ python3 tools/reel_multiply.py clean.mp4 out --count 24 --hook "<winner's hook>"
 ```
 
 - `--spec spec.json` instead of `--count` when the job lists exact versions (input.json `matrix`).
-- Backgrounds: built-in backdrops (studio-warm, studio-cool, night-bokeh, cream-glow, office-blur). Better: 2-3 real-looking
+- Backgrounds: OFF by default since Dec 7 (Andrew: the person points at real things in the room; swaps looked bad). Only with `--allow-bg` for a deliberate test. Old note: built-in backdrops (studio-warm, studio-cool, night-bokeh, cream-glow, office-blur). Better: 2-3 real-looking
   AI scenes that fit the brand (an office, a city at night, a studio), made with the workspace's image AI. Pass them with
   `--bg-image`, and they show up as `img:0`, `img:1`… The PERSON is always the real footage (docs/ai-video-rules.md).
 - Hooks: ≤ 8 words, written in the brand's voice, run through humanizer. Generation 2+ hooks must be NEW angles on the same

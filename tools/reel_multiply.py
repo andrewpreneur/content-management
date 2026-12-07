@@ -39,16 +39,18 @@ def hex_ass(h):
 
 
 # ---------------------------------------------------------------- matrix
-def matrix(count, hooks=1, images=0, seed=7):
+def matrix(count, hooks=1, images=0, seed=7, allow_bg=False):
     """Singles first (each lever alone, the most different values first), then pairs, then mixes of 3-4, all unique, ≤ count."""
-    bgs = BACKDROPS[:3] + [f'img:{i}' for i in range(images)]
+    # Dec 7 (Andrew): never swap the background by default (the person points at real things in the room) and keep
+    # zoom ≤ 1.15x so nothing pointed at is cropped out. --allow-bg turns backgrounds back on for a deliberate test.
+    bgs = (BACKDROPS[:3] + [f'img:{i}' for i in range(images)]) if allow_bg else []
     levers = {
         'flip': [True],
-        'bg': bgs,
         'capColor': ['yellow', 'amber', 'green', 'pink'],
-        'lens': [1.3, 'cuts', 1.15],
+        'lens': ['cuts', 1.15],
         'hook': list(range(1, hooks)),
     }
+    if bgs: levers['bg'] = bgs
     base = dict(flip=False, bg='none', capColor='white', lens=1, hook=0)
     out, seen = [], set()
 
@@ -212,12 +214,13 @@ def main():
     ap.add_argument('--spec'); ap.add_argument('--count', type=int, default=24)
     ap.add_argument('--transcript'); ap.add_argument('--hook', action='append', default=[])
     ap.add_argument('--bg-image', action='append', default=[])
+    ap.add_argument('--allow-bg', action='store_true', help='allow background swaps (off by default, Dec 7)')
     ap.add_argument('--base'); ap.add_argument('--upload'); ap.add_argument('--keep', action='store_true'); ap.add_argument('--sheet', action='store_true')
     ap.add_argument('--plan-only', action='store_true', help='print the matrix and stop')
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); work = out / '_work'; work.mkdir(exist_ok=True)
     hooks = [clean_hook(h) for h in a.hook if h.strip()]
-    spec = json.loads(Path(a.spec).read_text()) if a.spec else matrix(a.count, max(1, len(hooks)), len(a.bg_image))
+    spec = json.loads(Path(a.spec).read_text()) if a.spec else matrix(a.count, max(1, len(hooks)), len(a.bg_image) if a.allow_bg else 0, allow_bg=a.allow_bg)
     for v in spec: v.setdefault('id', vid(v))
     if a.plan_only:
         print(json.dumps(spec, indent=1)); return
