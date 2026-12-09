@@ -1,0 +1,274 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+/* Susan Gladstein, December 9 update (Dec 9, 2026; engine copied from susan-whats-done, Dec 3). Built from the client-walkthrough pack (susan-walkthrough v1/v2: card, camera,
+   highlight ring, note cards, captions from the voice's word stamps) re-skinned to the brief: plum #7A2E52, cream #FAF7F4,
+   gold #C9962E, serif headings, gentle push-ins and cross-fades. 15 scenes from spec.py; timing comes from the voice. */
+@font-face { font-family: 'Inter'; src: url('fonts/InterVariable-opsz-wght-latin.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Playfair'; src: url('fonts/PlayfairDisplay.ttf') format('truetype'); font-weight: 400 900; }
+@font-face { font-family: 'Playfair'; src: url('fonts/PlayfairDisplay-BoldItalic.ttf') format('truetype'); font-weight: 700; font-style: italic; }
+:root { --plum: #7A2E52; --cream: #FAF7F4; --gold: #C9962E; --ink: #3C2832; --ink2: #7d6872; --blush: #f4e9ec; --line: #eadfe3; }
+* { box-sizing: border-box; margin: 0; }
+html, body { overflow: hidden; background: var(--cream); font-family: 'Inter', system-ui, sans-serif; }
+.a { position: absolute; }
+.scene { left: 0; top: 0; width: 1920px; height: 1080px; background: var(--cream); overflow: hidden; }
+.card { overflow: hidden; background: #fff; box-shadow: 0 34px 80px -30px rgba(90,30,60,.42), 0 0 0 1px rgba(122,46,82,.10); }
+.layer { left: 0; top: 0; overflow: hidden; }
+.layer img { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.h { display: flex; align-items: center; gap: 18px; }
+.num { font: 700 20px 'Inter'; letter-spacing: .16em; color: var(--gold); border: 2px solid rgba(201,150,46,.55); border-radius: 999px; padding: 6px 14px 6px 16px; }
+.ttl { font: 600 42px 'Playfair'; color: var(--plum); }
+.cap { left: 50%; transform: translateX(-50%); text-align: center; color: var(--cream); background: rgba(60,32,46,.88);
+  border-radius: 14px; padding: 9px 22px; font: 600 34px/1.3 'Inter'; width: max-content; max-width: 1500px; }
+.ring { left: 0; top: 0; border-radius: 12px; border: 4px solid var(--gold); box-shadow: 0 0 0 5px rgba(255,255,255,.8), 0 0 26px rgba(201,150,46,.45); opacity: 0; }
+.tag { left: 0; top: 0; font: 700 26px 'Inter'; color: var(--cream); background: var(--plum); border-radius: 999px; padding: 10px 22px; white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgba(122,46,82,.6); opacity: 0; }
+.plabel { left: 26px; bottom: 24px; font: 600 26px 'Inter'; color: var(--cream); background: rgba(122,46,82,.94); border-radius: 12px; padding: 10px 20px; opacity: 0; }
+.plabel b { color: #f0d28f; font-weight: 700; }
+.tile { background: var(--cream); border-radius: 22px; padding: 34px 40px; border: 1px solid var(--line); overflow: hidden; }
+.tile .v { font: 700 104px/1 'Playfair'; color: var(--plum); height: 112px; display: flex; align-items: center; }
+.tile .l { margin-top: 20px; font: 600 31px/1.3 'Inter'; color: var(--ink); }
+.tile .bar { left: 0; top: 0; height: 6px; width: 100%; background: var(--gold); transform-origin: 0 0; }
+.dec { display: flex; align-items: center; gap: 30px; padding: 0 34px; border-radius: 18px; }
+.dec .n { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--plum); color: var(--cream); font: 700 36px 'Playfair'; display: flex; align-items: center; justify-content: center; }
+.dec .t { font: 600 33px/1.3 'Inter'; color: var(--ink); flex: 1; }
+.dec .g { flex: none; font: 700 22px 'Inter'; letter-spacing: .04em; color: #6b4a0c; background: #f6e7c6; border: 2px solid var(--gold); border-radius: 999px; padding: 9px 18px; }
+.col { background: var(--cream); border-radius: 22px; border: 1px solid var(--line); padding: 38px 36px; }
+.col h3 { font: 600 46px 'Playfair'; color: var(--plum); }
+.col .u { width: 70px; height: 4px; border-radius: 2px; background: var(--gold); margin: 16px 0 30px; }
+.col .it { display: flex; gap: 18px; align-items: flex-start; font: 600 28px/1.32 'Inter'; color: var(--ink); margin: 0 0 26px; }
+.col .ck { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 3px solid #e3c7d3; display: flex; align-items: center; justify-content: center; margin-top: -2px; }
+.full { left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--plum); }
+</style></head>
+<body>
+<div id="root" class="a" style="left:0;top:0;width:1920px;height:1080px"></div>
+<script src="data.js"></script>
+<script>
+// Contract: window.VIDEO, window.seek(t), window.CUES ([[lineKey, startSec]] for mix.sh), window.STORYBOARD (tools/explainer_qa.mjs),
+// window.SCENE_TIMES (contact sheet + log). Cues in spec.py resolve against the voice's real word times.
+const FW = 1920, FH = 1080, CARD = { x: 240, y: 116, w: 1440, h: 810, r: 22 }, LABEL_Y = 34, CAP_BOTTOM = 34;
+const PACE = { lead: 0.8, firstLead: 1.2, tail: 1.0, xfade: 0.6, segFade: 0.45, lastTail: 3.8, camD: 1.6, drift: 0.04 };
+const K = window.KIT, L = window.LINES;
+const R = document.getElementById('root'); document.body.style.cssText = `width:${FW}px;height:${FH}px`;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+function bez(x) { let lo = 0, hi = 1; for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2, bx = 3 * (1 - m) ** 2 * m * .3 + 3 * (1 - m) * m * m * .2 + m ** 3; bx < x ? lo = m : hi = m; } const m = (lo + hi) / 2; return 3 * (1 - m) ** 2 * m * 0 + 3 * (1 - m) * m * m + m ** 3; }
+const E = (t, t0, d) => bez(cl((t - t0) / d));
+function el(p, cls, css, html = '') { const d = document.createElement('div'); d.className = 'a ' + cls; d.style.cssText = css; d.innerHTML = html; p.appendChild(d); return d; }
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+const nrm = (w) => w.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9'\-]/g, '').replace(/^'+|'+$/g, '');
+window.CUE_ERRORS = [];
+
+// ---- timeline from the voice's real lengths ----
+const scenes = K.scenes.map((s) => ({ ...s, line: L[s.id] }));
+let t = 0; const CUES = [];
+scenes.forEach((s, i) => {
+  s.i = i; s.t0 = +t.toFixed(3); s.vo = s.t0 + (s.lead ?? (i === 0 ? PACE.firstLead : PACE.lead));
+  s.dur = s.line.dur; s.t1 = +(s.vo + s.dur + (i === scenes.length - 1 ? PACE.lastTail : PACE.tail)).toFixed(3); t = s.t1;
+  for (const [k, off] of (s.line.parts || [])) CUES.push([k, +(s.vo + off).toFixed(3)]);
+});
+const DUR = +t.toFixed(2);
+window.VIDEO = { w: FW, h: FH, fps: 30, duration: DUR }; window.CUES = CUES;
+function cue(s, c) {           // → absolute seconds
+  if (typeof c === 'number') return s.vo + c;
+  let m = /^end([+-][\d.]+)?$/.exec(c); if (m) return s.vo + s.dur + (+m[1] || 0);
+  m = /^w:([a-z0-9']+)(?:#(\d+))?([+-][\d.]+)?$/i.exec(c);
+  if (!m) { window.CUE_ERRORS.push(s.id + ' ' + c); return s.vo; }
+  const want = m[1].toLowerCase(), n = +(m[2] || 1); let seen = 0;
+  for (const w of s.line.words) if (nrm(w[0]).startsWith(want) && ++seen === n) return s.vo + w[1] + (+m[3] || 0);
+  window.CUE_ERRORS.push(s.id + ' ' + c); return s.vo;
+}
+
+// ---- captions: ≤ 46 characters, split at pauses, timed by the voice's word stamps; "mail dot …" etc. shown as written ----
+function fixWords(words) {
+  const out = []; let i = 0;
+  while (i < words.length) {
+    let hit = null;
+    for (const [seq, rep] of K.fix) if (seq.every((x, j) => words[i + j] && nrm(words[i + j][0]).replace(/'s$/, '') === x)) { hit = [seq, rep]; break; }
+    if (hit) { const last = words[i + hit[0].length - 1], p = (last[0].match(/[,.:;?!']+$/) || [''])[0]; out.push([hit[1] + p, words[i][1], last[2]]); i += hit[0].length; }
+    else out.push(words[i++]);
+  }
+  return out;
+}
+function chunks(words) {
+  const out = []; let cur = [], len = 0;
+  for (const w of words) {
+    const add = (len ? 1 : 0) + w[0].length;
+    if (cur.length && len + add > 46) { out.push(cur); cur = []; len = 0; }
+    cur.push(w); len += (len ? 1 : 0) + w[0].length;
+    if (/[,.:;?!]['’]?$/.test(w[0]) && len > 16) { out.push(cur); cur = []; len = 0; }
+  }
+  if (cur.length) out.push(cur);
+  return out.map((ws) => ({ text: ws.map((w) => w[0]).join(' '), a: ws[0][1], b: ws[ws.length - 1][2] }));
+}
+const CAPS = scenes.flatMap((s) => chunks(fixWords(s.line.words)).map((c) => ({ text: c.text, a: s.vo + c.a, b: s.vo + c.b + 0.25 })));
+for (let i = 0; i < CAPS.length - 1; i++) if (CAPS[i + 1].a - CAPS[i].b < 0.45) CAPS[i].b = CAPS[i + 1].a;
+
+// ---- floral accent (line drawing, drawn on) ----
+function floral(w, color, op) {
+  const leaf = (x, y, r, s) => `<path d="M0 0 C ${12 * s} -16 ${36 * s} -18 ${52 * s} -2 C ${36 * s} 12 ${12 * s} 12 0 0 Z" transform="translate(${x} ${y}) rotate(${r})"/>`;
+  const petals = [0, 72, 144, 216, 288].map((r) => `<ellipse cx="0" cy="-17" rx="10" ry="17" transform="rotate(${r})"/>`).join('');
+  return `<svg width="${w}" viewBox="0 0 320 220" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:${op}">
+   <path class="draw" d="M14 206 C 70 170 110 150 150 104 C 178 72 206 54 246 44"/>
+   <path class="draw" d="M120 132 C 128 108 150 96 172 96"/><path class="draw" d="M190 70 C 196 50 214 40 232 42"/>
+   <g class="draw">${leaf(60, 176, -40, 1)}${leaf(96, 150, 200, 1)}${leaf(138, 118, -60, 0.9)}${leaf(172, 96, -20, 0.8)}${leaf(214, 60, 190, 0.8)}</g>
+   <g class="draw" transform="translate(262 40)">${petals}<circle r="5"/></g>
+   <g class="draw" transform="translate(178 92) scale(.6)">${petals}<circle r="5"/></g></svg>`;
+}
+
+// ---- stage ----
+const capEl = el(R, 'cap', `bottom:${CAP_BOTTOM}px;opacity:0;z-index:50`); capEl.dataset.qa = 'caption';
+const CW = CARD.w, CH = CARD.h;
+function header(sc, s) {
+  const h = el(sc, 'h', `left:${CARD.x}px;top:${LABEL_Y}px;height:64px`, `<span class="num">${String(s.i + 1).padStart(2, '0')}</span><span class="ttl">${esc(s.title)}</span>`);
+  return h;
+}
+function cardEl(sc) { const c = el(sc, 'card', `left:${CARD.x}px;top:${CARD.y}px;width:${CW}px;height:${CH}px;border-radius:${CARD.r}px`); return c; }
+
+for (const s of scenes) {
+  const sc = s.el = el(R, 'scene', 'display:none'); sc.dataset.qa = 'shot-' + s.id;
+  if (s.kind === 'title' || s.kind === 'close') {
+    const f = el(sc, 'full', '');
+    el(f, '', 'right:70px;bottom:40px', floral(520, 'rgba(201,150,46,.9)', 0.75)); el(f, '', 'left:60px;top:40px;transform:rotate(180deg)', floral(380, 'rgba(250,247,244,.6)', 0.5));
+    const [a, b] = s.text;
+    s.parts = s.kind === 'title'
+      ? [el(f, 'h', 'position:relative;font:700 26px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)', esc(a)),
+         el(f, 'h', "position:relative;margin-top:30px;font:600 104px/1.1 'Playfair';color:var(--cream);max-width:1500px", esc(b)),
+         el(f, 'h', 'position:relative;margin-top:44px;width:130px;height:4px;border-radius:2px;background:var(--gold)')]
+      : [el(f, 'h', "position:relative;font:600 92px/1.12 'Playfair';color:var(--cream);max-width:1500px", esc(a)),
+         el(f, 'h', 'position:relative;margin-top:40px;width:130px;height:4px;border-radius:2px;background:var(--gold)'),
+         el(f, 'h', "position:relative;margin-top:40px;font:500 38px/1.4 'Inter';color:rgba(250,247,244,.88);max-width:1300px", esc(b))];
+    s.parts.forEach((p) => { p.style.position = 'relative'; });
+    s.draws = [...sc.querySelectorAll('.draw')];
+    s.draws.forEach((d) => { const L0 = 900; d.style.strokeDasharray = L0; d.style.strokeDashoffset = L0; });
+    continue;
+  }
+  s.head = header(sc, s); const card = s.card = cardEl(sc);
+  if (s.kind === 'shots') {
+    s.segs.forEach((g, j) => {
+      g.ta = cue(s, g.at); const [w, h] = K.shots[g.shot]; g.w = w; g.h = h;
+      g.layer = el(card, 'layer', `width:${CW}px;height:${CH}px;opacity:0;background:#fff`);
+      g.img = document.createElement('img'); g.img.src = 'kit/shots/' + g.shot + '.jpg'; g.img.style.cssText = `width:${w}px;height:${h}px`; g.layer.appendChild(g.img);
+      g.cover = Math.max(CW / w, CH / h);
+      g.keys = g.cam.map((k, n) => ({ at: n === 0 ? g.ta : cue(s, k[0]), x: k[1], y: k[2], z: k[3], d: k[4] ?? PACE.camD }));
+      g.rs = (g.rings || []).map((r) => ({ at: cue(s, r[0]), boxes: r[1] == null ? [] : (Array.isArray(r[1][0]) ? r[1] : [r[1]]) }));
+      g.rs.forEach((r) => { r.els = r.boxes.map(() => el(card, 'ring', '')); });
+      g.tg = (g.tags || []).map((x) => ({ at: cue(s, x[0]), x: x[1], y: x[2], text: x[3], el: x[1] == null ? null : el(card, 'tag', '', esc(x[3])) }));
+      if (g.pulses) { const a = cue(s, g.pulses.from), b = cue(s, g.pulses.to), n = g.pulses.boxes.length;
+        g.ps = g.pulses.boxes.map((bx, i) => ({ at: a + (b - a) * i / Math.max(1, n - 1) * 0.92, box: bx, el: el(card, 'ring', 'background:rgba(201,150,46,.10)') })); }
+      if (g.label) { const [p, q] = g.label.split(' · '); g.lab = el(card, 'plabel', '', `<b>${esc(p)}</b> · ${esc(q)}`); }
+    });
+    s.segs.forEach((g, j) => { g.tb = j + 1 < s.segs.length ? s.segs[j + 1].ta : s.t1 + 0.2; });
+  } else if (s.kind === 'stats') {
+    const gx = 56, gy = 56, gap = 30, tw = (CW - gx * 2 - gap * 2) / 3, th = (CH - gy * 2 - gap) / 2;
+    s.tiles = s.cards.map((c, i) => {
+      const x = gx + (i % 3) * (tw + gap), y = gy + Math.floor(i / 3) * (th + gap);
+      const icon = c.icon === 'check' ? '<svg width="96" height="96" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#7A2E52"/><path d="M14 24.5l6.5 6.5L34 17.5" fill="none" stroke="#FAF7F4" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : c.icon === 'mail' ? '<svg width="96" height="96" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#7A2E52"/><rect x="12.5" y="15.5" width="23" height="17" rx="2.5" fill="none" stroke="#FAF7F4" stroke-width="2.8"/><path d="M13.5 17l10.5 8 10.5-8" fill="none" stroke="#FAF7F4" stroke-width="2.8" stroke-linejoin="round"/></svg>' : '';
+      const d = el(card, 'tile row', `left:${x}px;top:${y}px;width:${tw}px;height:${th}px;opacity:0`,
+        `<div class="a bar"></div><div class="v">${icon || esc(c.value)}</div><div class="l">${esc(c.label)}</div>`);
+      return { ...c, at: cue(s, c.at), el: d, v: d.querySelector('.v'), bar: d.querySelector('.bar'), nums: c.value ? c.value.split(/(\d+)/) : null };
+    });
+  } else if (s.kind === 'decisions' || s.kind === 'list') {
+    const n = s.items.length, pad = 46, gap = 16, rh = Math.min(150, (CH - pad * 2 - gap * (n - 1)) / n), top = (CH - n * rh - (n - 1) * gap) / 2;
+    const ICON = s.icon === 'open' ? '<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="#FAF7F4" stroke-width="2.6"/></svg>'
+      : '<svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#FAF7F4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    s.rows = s.items.map((it, i) => {
+      const d = el(card, 'dec row', `left:${pad}px;top:${top + i * (rh + gap)}px;width:${CW - pad * 2}px;height:${rh}px;opacity:0`,
+        `<div class="n">${s.kind === 'list' ? ICON : i + 1}</div><div class="t">${esc(it.text)}</div>` + (it.tag ? `<div class="g">${esc(it.tag[1])}</div>` : ''));
+      return { at: cue(s, it.at), el: d, tag: it.tag ? { at: cue(s, it.tag[0]), el: d.querySelector('.g') } : null };
+    });
+  } else if (s.kind === 'actions') {
+    const pad = 46, gap = 30, cw = (CW - pad * 2 - gap * 2) / 3;
+    s.colsEl = s.cols.map((c, i) => {
+      const d = el(card, 'col row', `left:${pad + i * (cw + gap)}px;top:${pad}px;width:${cw}px;height:${CH - pad * 2}px;opacity:0`,
+        `<h3>${esc(c.who)}</h3><div class="u"></div>` + c.items.map((x) => `<div class="it"><span class="ck"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#7A2E52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>${esc(x[1])}</span></div>`).join(''));
+      return { at: cue(s, c.at), el: d, its: [...d.querySelectorAll('.it')].map((e, j) => ({ el: e, at: cue(s, c.items[j][0]) })) };
+    });
+  }
+}
+window.SCENE_TIMES = scenes.map((s) => ({ id: s.id, title: s.title, t0: s.t0, vo: +s.vo.toFixed(2), t1: s.t1, mid: +((s.vo + s.vo + s.dur) / 2).toFixed(2) }));
+window.STORYBOARD = { safe: { top: 30, right: 96, bottom: 30, left: 96 }, minHold: 3, clear: false,
+  steps: scenes.map((s) => ({ id: s.id, title: s.title, t0: +(s.t0 + 0.2).toFixed(2), t1: s.t1 })) };
+
+// ---- camera ----
+function camAt(g, t) {
+  const at = (n, tt) => { let st = g.keys[0]; for (let i = 1; i <= n; i++) { const k = g.keys[i]; if (tt < k.at) break; const s0 = at(i - 1, k.at), e = E(tt, k.at, k.d); st = { x: lerp(s0.x, k.x, e), y: lerp(s0.y, k.y, e), z: lerp(s0.z, k.z, e) }; } return st; };
+  const st = at(g.keys.length - 1, t), drift = g.drift ?? PACE.drift;
+  const z = st.z * (1 + drift * cl((t - g.ta) / Math.max(1, g.tb - g.ta))), sc = g.cover * z;
+  return { sc, tx: cl(CW / 2 - st.x * sc, CW - g.w * sc, 0), ty: cl(CH / 2 - st.y * sc, CH - g.h * sc, 0) };
+}
+function place(r, cam, b, pad = 8) {
+  r.style.width = b[2] * cam.sc + pad * 2 + 'px'; r.style.height = b[3] * cam.sc + pad * 2 + 'px';
+  return [cam.tx + b[0] * cam.sc - pad, cam.ty + b[1] * cam.sc - pad];
+}
+
+function renderShots(s, t) {
+  let cur = 0; s.segs.forEach((g, j) => { if (t >= g.ta) cur = j; });
+  s.segs.forEach((g, j) => {
+    const on = j === cur || (j === cur - 1 && t < s.segs[cur].ta + 0.9);
+    g.layer.style.display = on ? 'block' : 'none';
+    const hideAll = () => { g.rs.forEach((r) => r.els.forEach((e) => { e.style.opacity = 0; })); g.tg.forEach((x) => x.el && (x.el.style.opacity = 0)); (g.ps || []).forEach((p) => { p.el.style.opacity = 0; }); if (g.lab) g.lab.style.opacity = 0; };
+    if (!on) { hideAll(); return; }
+    const cam = camAt(g, t);
+    g.img.style.transform = `translate(${cam.tx}px,${cam.ty}px) scale(${cam.sc})`;
+    let op = 1, tx = 0;
+    if (j === cur && j > 0) { if (g.trans === 'slide') { const e = E(t, g.ta, 0.8); tx = (1 - e) * CW; } else op = E(t, g.ta, PACE.segFade); }
+    if (j === cur - 1) { const n = s.segs[cur]; if (n.trans === 'slide') tx = -E(t, n.ta, 0.8) * CW; }
+    g.layer.style.opacity = op; g.layer.style.transform = `translateX(${tx}px)`; g.layer.style.zIndex = j === cur ? 2 : 1;
+    if (j !== cur) { hideAll(); return; }
+    // rings: one entry at a time; it moves on at the next entry's cue
+    g.rs.forEach((r, n) => {
+      const nx = g.rs[n + 1], end = nx ? nx.at : g.tb;
+      const k = E(t, r.at, 0.35) * (1 - E(t, end - 0.05, 0.25)) * (t >= r.at ? 1 : 0) * op;
+      r.els.forEach((e, m) => { const [x, y] = place(e, cam, r.boxes[m]); e.style.opacity = k; e.style.transform = `translate(${x + tx}px,${y}px) scale(${lerp(1.06, 1, E(t, r.at, 0.35))})`; e.style.zIndex = 5; });
+    });
+    // tags (chips in image coords); a null entry hides them all
+    const off = g.tg.find((x) => !x.el); const offAt = off ? off.at : 1e9;
+    g.tg.forEach((x) => { if (!x.el) return; const k = (t >= x.at ? E(t, x.at, 0.35) : 0) * (1 - E(t, offAt, 0.3)) * op;
+      const px = cam.tx + x.x * cam.sc, py = cam.ty + x.y * cam.sc; x.el.style.opacity = k; x.el.style.zIndex = 6;
+      x.el.style.transform = `translate(${px - x.el.offsetWidth / 2 + tx}px,${py - x.el.offsetHeight / 2}px) scale(${lerp(0.85, 1, k)})`; });
+    (g.ps || []).forEach((p) => { const k = t >= p.at ? E(t, p.at, 0.25) * (1 - E(t, p.at + 0.75, 0.6)) : 0; const [x, y] = place(p.el, cam, p.box);
+      p.el.style.opacity = k; p.el.style.zIndex = 5; p.el.style.transform = `translate(${x + tx}px,${y}px) scale(${lerp(1.04, 1, k)})`; });
+    if (g.lab) { const k = E(t, g.ta + 0.25, 0.4) * (1 - E(t, g.tb - 0.25, 0.25)); g.lab.style.opacity = k; g.lab.style.zIndex = 7; g.lab.style.transform = `translateY(${(1 - k) * 10}px)`; }
+  });
+}
+
+function render(t) {
+  scenes.forEach((s, i) => {
+    const nx = scenes[i + 1];
+    const vis = (i === 0 || t >= s.t0 - PACE.xfade) && (!nx || t < nx.t0);
+    s.el.style.display = vis ? 'block' : 'none'; if (!vis) return;
+    s.el.style.opacity = i === 0 ? 1 : E(t, s.t0 - PACE.xfade, PACE.xfade);
+    if (s.head) { const k = E(t, s.t0 - 0.2, 0.6); s.head.style.opacity = k; s.head.style.transform = `translateY(${(1 - k) * 14}px)`; }
+    if (s.card) { const k = E(t, s.t0 - PACE.xfade, 0.9); s.card.style.transform = `scale(${lerp(0.985, 1, k)})`; }
+    if (s.kind === 'title' || s.kind === 'close') {
+      s.parts.forEach((p, n) => { const e = E(t, s.t0 + 0.15 + n * 0.22, 0.9); p.style.opacity = e; p.style.transform = `translateY(${(1 - e) * 26}px)`; });
+      s.draws.forEach((d, n) => { d.style.strokeDashoffset = 900 * (1 - E(t, s.t0 + 0.2 + n * 0.12, 2.4)); });
+      if (s.kind === 'close') s.el.querySelector('.full').style.opacity = 1;
+    } else if (s.kind === 'shots') renderShots(s, t);
+    else if (s.kind === 'stats') s.tiles.forEach((c) => {
+      const k = E(t, c.at, 0.5); c.el.style.opacity = k; c.el.style.transform = `translateY(${(1 - k) * 24}px)`;
+      c.bar.style.transform = `scaleX(${E(t, c.at + 0.1, 0.9)})`;
+      if (c.nums) { const p = E(t, c.at, 1.0); const txt = c.nums.map((x) => /^\d+$/.test(x) ? String(Math.round(+x * p)) : x).join(''); if (c.v.textContent !== txt) c.v.textContent = txt; }
+    });
+    else if (s.kind === 'decisions' || s.kind === 'list') s.rows.forEach((r, n) => {
+      const k = E(t, r.at, 0.5), nx2 = s.rows[n + 1], live = t >= r.at && (!nx2 || t < nx2.at);
+      r.el.style.opacity = k * (live || t < r.at ? 1 : 0.62) + (k < 1 ? 0 : 0); r.el.style.transform = `translateX(${(1 - k) * -30}px)`;
+      r.el.style.background = live ? 'var(--blush)' : 'transparent';
+      if (r.tag) { const g = E(t, r.tag.at, 0.4); r.tag.el.style.opacity = g; r.tag.el.style.transform = `scale(${lerp(0.8, 1, g)})`; }
+    });
+    else if (s.kind === 'actions') s.colsEl.forEach((c) => {
+      const k = E(t, c.at, 0.5); c.el.style.opacity = 0.0 + k; c.el.style.transform = `translateY(${(1 - k) * 24}px)`;
+      c.its.forEach((it) => { const e = E(t, it.at, 0.4); it.el.style.opacity = 0.35 + 0.65 * e; const ck = it.el.querySelector('.ck');
+        ck.style.background = e > 0.5 ? 'var(--blush)' : 'transparent'; ck.style.borderColor = e > 0.5 ? 'var(--plum)' : '#e3c7d3'; ck.querySelector('svg').style.opacity = e; });
+    });
+  });
+  // the very end: fade the close card a little toward plum-dark
+  const cc = CAPS.find((c) => t >= c.a - 0.05 && t < c.b);
+  if (cc) { if (capEl.textContent !== cc.text) capEl.textContent = cc.text; capEl.style.opacity = 1; } else capEl.style.opacity = 0;
+}
+window.seek = async (t) => { render(t); };
+window.render = render;
+render(0);
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+kit/shots/
+audio/
+out
+__pycache__/
+qa/
+*.png
+*.jpg
+audio-*.log
+data.js
