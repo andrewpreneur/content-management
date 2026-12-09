@@ -8,6 +8,15 @@ What the platform can do today: `docs/platform-features.md`. Every outside repo 
 
 ---
 
+## Dec 9, 2026: Thumbnail face grade + ranking
+- `tools/thumb_grade.py` (new): measures faces in thumbnails (exposure, local contrast, sharpness, colour, size, separation), builds
+  per-category targets from the references that perform (`docs/thumbnail-grade-profile.json`, tutorial + podcast), grades person
+  cut-outs to those targets (clean edges, exposure + face dodge, CLAHE + clarity, skin-safe colour, eyes/teeth, unsharp, rim light),
+  regrades flat thumbnails (`regrade`, rembg), gates finished thumbnails on face numbers (`qa`) and ranks 6-10 candidates
+  (pairwise judge + face numbers + vidIQ score when there are credits) into a numbered top 4 (`rank`).
+- `tools/thumb_compose.py`: `.host` glow + shadow for graded cut-outs, `vig` vignette, `report` in ranked order with `grade` numbers.
+- SOP 15 §3 updated; worked example `tools/thumb_examples/aios_ep1_2026-12-09.py` (AI OS Episode 1).
+
 ## Dec 1, 2026: Styles gallery, every style visible + picks feed agents
 - `tools/style_previews/` (new): one canvas recipe per style, applied to ONE neutral sample (Mixkit free stock: a presenter on chroma, an open office, a skyscraper; downloaded at run time by `prep.py`, never committed). Draws all 99 film looks (read from each STYLE.md), the 33 FavStash on-camera effects, 7 Remotion transitions, 9 talking-head layouts, 4 animated formats and 3 presenters → 480 px JPG + 3.5 s muted MP4. `styles_catalog.py` renders any missing ones in batches of 20 and records `aspect`; MP4s stay out of git (`styles/uploaded_videos.json` remembers which are in Storage).
 - Carousels: catalog `examples` = every reference slide (45); previews made for cutout-objects, magazine-cover (`tools/carousel_styles.py`) and youtube-thumbnail on neutral stills. Result: 196/196 styles have a picture, 166 a moving clip.

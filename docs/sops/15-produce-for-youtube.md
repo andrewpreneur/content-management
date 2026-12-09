@@ -104,10 +104,13 @@ first), `logos` (approved only). Use exactly these.
    python3 tools/thumb_compose.py setup --work th && python3 tools/thumb_compose.py kit --work th --input input.json
    # crop the logo icon you need from th/logos/* into th/<name>.png (approved logos only)
    # write th/concepts.py with add(...) per thumbnail (copy the closest one from tools/thumb_examples/*.py)
-   python3 tools/thumb_compose.py rim --work th <cutout ids you use>      # thin blue edge light, like every reference
-   python3 tools/thumb_compose.py render --work th th/concepts.py
+   python3 tools/thumb_grade.py hs --work th <cutout ids you use>         # FACE GRADE (Dec 9): exposure, local contrast, colour, eyes, sharpen, rim
+   python3 tools/thumb_compose.py render --work th th/concepts.py        # write 6-10 candidates, not 3
+   python3 tools/thumb_grade.py qa --work th                             # face numbers vs the reference targets; soft/dark/flat/small faces fail
    python3 tools/thumb_compose.py compare --work th                      # REQUIRED side-by-side, see step 3
-   python3 tools/thumb_compose.py sheet --work th && python3 tools/thumb_compose.py report --work th   # report refuses without qa.json passes
+   python3 tools/thumb_grade.py judge-request --work th --refs <top ref ids> && POST th/thumbcheck.json to <report url>&thumbcheck=1 → th/judge.json
+   python3 tools/thumb_grade.py rank --work th --keep 4                  # th/ranked/1..4.jpg + th/ranked_sheet.jpg
+   python3 tools/thumb_compose.py report --work th   # ranked order + grade numbers per thumbnail; refuses without qa.json passes
    ```
    For each concept, copy the reference's layout: where the host stands and how big (head 50-63% of the frame height,
    top of head near the top edge), text size/placement/colour (white Montserrat Black or Anton, cap height 130-190 px, i.e.
@@ -131,6 +134,19 @@ first), `logos` (approved only). Use exactly these.
    with high contrast; small white pills or labels for brand names; red X / strike for "no more X".
 4. Report `data.thumbnails` [{headline, ref, headshot, logo, layout, why}] + `images` in the same order (`th/report.json`
    has both). The app rejects any image that doesn't name a reference + a real headshot (`kitThumbCheck`).
+
+**Face grade + ranking (Dec 9, Andrew: "the contrast on the image of our face, the glow, the brightness; the actual editing of
+the face doesn't look great").** Measured on 22 reference thumbnails vs 18 of ours (tools/thumb_grade.py measure, targets in
+docs/thumbnail-grade-profile.json, tutorial vs podcast): our faces were darker (L* 50 vs 59), flatter (local detail 4.1 vs 5.6),
+much softer (sharpness 101 vs 543, i.e. video frames), smaller (face box 38% vs 48% of the height), and blended into the
+background (face minus background L* 6 vs 29). `thumb_grade.py hs` fixes the cut-out before it goes in the page (clean edges,
+exposure + face dodge to the target, CLAHE + clarity, skin-safe colour, eyes/teeth, unsharp, rim light); the page adds the glow
++ shadow (`.host`) and `vig` (vignette under the person, never over text). Make 6-10 candidates, run `qa` (a face below the
+references' lower quartile on exposure, detail or sharpness, or too small, fails: use a sharper headshot or a bigger crop),
+then rank: pairwise "which would you click" vs the top references (`&thumbcheck=1` with `"rank": true`; the app adds vidIQ's
+thumbnail score when the workspace has vidIQ credits) + the face numbers. Keep the top 3-5, numbered. Report each with
+`grade` (cutout before/after, final numbers, rank) so the job report shows the numbers. Example: tools/thumb_examples/aios_ep1_2026-12-09.py.
+A soft headshot can't be graded sharp: f70dfc98 (arms crossed, 862 px) fails "face soft" at any size; ask for a sharper one.
 
 **Podcasts are different (Andrew, Nov 30):** no headshots. Pull sharp 4K frames of the people IN that episode
 (`ffmpeg -ss T -i http://127.0.0.1:8765/<driveId> -frames:v 1` through tools/drive_range_proxy.py), crop 2-4 face tiles with

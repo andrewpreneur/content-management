@@ -1,0 +1,251 @@
+{
+ "_about": "Measured on reference thumbnails that perform (thumb_assets references: research + picked). Targets for tools/thumb_grade.py grade/qa. L* 0-100; sat 0-1; face_sharp = Laplacian variance of the face at 256x256; face_detail = mean |L - blur(L)|; sep = face L* - background L*; rim = edge band L* - inner band L*.",
+ "categories": {
+  "tutorial": {
+   "n": 16,
+   "files": [
+    "R_tutorial_0b7a8144.jpg",
+    "R_tutorial_4111a6a1.jpg",
+    "R_tutorial_63e50de9.jpg",
+    "R_tutorial_8235eec2.jpg",
+    "R_tutorial_97489307.jpg",
+    "R_tutorial_99232001.jpg",
+    "R_tutorial_a927eba5.jpg",
+    "R_tutorial_c8349716.jpg",
+    "R_tutorial_f34350c0.jpg",
+    "D_pick_28f96b23.jpg",
+    "D_pick_38d6cbdd.jpg",
+    "D_pick_4c90db5f.jpg",
+    "D_pick_77085593.jpg",
+    "D_pick_b0f65f71.jpg",
+    "D_pick_bd8249bf.jpg",
+    "D_pick_ed222e90.jpg"
+   ],
+   "stats": {
+    "face_L": {
+     "p25": 55.3,
+     "med": 58.676,
+     "p75": 61.804
+    },
+    "face_contrast": {
+     "p25": 16.994,
+     "med": 19.122,
+     "p75": 21.509
+    },
+    "face_detail": {
+     "p25": 5.182,
+     "med": 5.584,
+     "p75": 6.619
+    },
+    "face_sharp": {
+     "p25": 486.151,
+     "med": 543.312,
+     "p75": 787.526
+    },
+    "face_sat": {
+     "p25": 0.349,
+     "med": 0.406,
+     "p75": 0.438
+    },
+    "face_chroma": {
+     "p25": 23.419,
+     "med": 27.228,
+     "p75": 29.592
+    },
+    "face_warm": {
+     "p25": 13.706,
+     "med": 16.489,
+     "p75": 18.056
+    },
+    "face_hi": {
+     "p25": 81.487,
+     "med": 85.191,
+     "p75": 93.61
+    },
+    "face_pct": {
+     "p25": 10.767,
+     "med": 12.878,
+     "p75": 14.916
+    },
+    "face_h_pct": {
+     "p25": 43.75,
+     "med": 47.847,
+     "p75": 51.493
+    },
+    "bg_L": {
+     "p25": 22.357,
+     "med": 31.279,
+     "p75": 48.916
+    },
+    "sep": {
+     "p25": 9.15,
+     "med": 29.248,
+     "p75": 35.355
+    },
+    "rim": {
+     "p25": -4.68,
+     "med": 0.929,
+     "p75": 3.757
+    },
+    "person_pct": {
+     "p25": 25.901,
+     "med": 32.751,
+     "p75": 37.478
+    },
+    "L_mean": {
+     "p25": 30.407,
+     "med": 33.514,
+     "p75": 48.265
+    },
+    "L_std": {
+     "p25": 29.395,
+     "med": 31.083,
+     "p75": 32.056
+    },
+    "L_p5": {
+     "p25": 0.186,
+     "med": 2.2,
+     "p75": 3.09
+    },
+    "L_p95": {
+     "p25": 92.532,
+     "med": 95.212,
+     "p75": 99.146
+    },
+    "sat": {
+     "p25": 0.268,
+     "med": 0.321,
+     "p75": 0.385
+    },
+    "colorful": {
+     "p25": 60.038,
+     "med": 68.533,
+     "p75": 73.179
+    },
+    "edges": {
+     "p25": 0.033,
+     "med": 0.04,
+     "p75": 0.048
+    }
+   }
+  },
+  "podcast": {
+   "n": 6,
+   "files": [
+    "R_podcast_0cedecfd.jpg",
+    "R_podcast_33f13b67.jpg",
+    "R_podcast_4a4864d7.jpg",
+    "R_podcast_4ab163e8.jpg",
+    "R_podcast_54941707.jpg",
+    "R_podcast_9d6b1c0b.jpg"
+   ],
+   "stats": {
+    "face_L": {
+     "p25": 50.806,
+     "med": 55.559,
+     "p75": 56.443
+    },
+    "face_contrast": {
+     "p25": 20.093,
+     "med": 21.631,
+     "p75": 22.669
+    },
+    "face_detail": {
+     "p25": 4.477,
+     "med": 4.94,
+     "p75": 5.425
+    },
+    "face_sharp": {
+     "p25": 204.792,
+     "med": 321.225,
+     "p75": 396.103
+    },
+    "face_sat": {
+     "p25": 0.429,
+     "med": 0.439,
+     "p75": 0.465
+    },
+    "face_chroma": {
+     "p25": 24.847,
+     "med": 27.526,
+     "p75": 29.593
+    },
+    "face_warm": {
+     "p25": 17.542,
+     "med": 19.353,
+     "p75": 20.471
+    },
+    "face_hi": {
+     "p25": 83.664,
+     "med": 84.442,
+     "p75": 87.262
+    },
+    "face_pct": {
+     "p25": 9.639,
+     "med": 11.57,
+     "p75": 12.398
+    },
+    "face_h_pct": {
+     "p25": 41.354,
+     "med": 45.347,
+     "p75": 46.944
+    },
+    "bg_L": {
+     "p25": 29.388,
+     "med": 40.622,
+     "p75": 49.843
+    },
+    "sep": {
+     "p25": 7.483,
+     "med": 8.893,
+     "p75": 20.039
+    },
+    "rim": {
+     "p25": -7.204,
+     "med": -2.568,
+     "p75": 11.662
+    },
+    "person_pct": {
+     "p25": 37.875,
+     "med": 43.443,
+     "p75": 45.014
+    },
+    "L_mean": {
+     "p25": 33.854,
+     "med": 38.29,
+     "p75": 42.879
+    },
+    "L_std": {
+     "p25": 27.534,
+     "med": 30.801,
+     "p75": 31.297
+    },
+    "L_p5": {
+     "p25": 0.24,
+     "med": 1.025,
+     "p75": 2.805
+    },
+    "L_p95": {
+     "p25": 99.081,
+     "med": 99.57,
+     "p75": 99.811
+    },
+    "sat": {
+     "p25": 0.312,
+     "med": 0.341,
+     "p75": 0.394
+    },
+    "colorful": {
+     "p25": 63.337,
+     "med": 71.939,
+     "p75": 86.161
+    },
+    "edges": {
+     "p25": 0.034,
+     "med": 0.044,
+     "p75": 0.064
+    }
+   }
+  }
+ }
+}

@@ -6,10 +6,14 @@ and never by an image model (Andrew, Nov 30).
   python3 tools/thumb_compose.py recent --work W                      # STEP 1: his last 30/60/90 d thumbnails ranked by views/day
   python3 tools/thumb_compose.py kit    --work W --input input.json   # download thumbKit: references/, hs/ (cutouts), logos/
   python3 tools/thumb_compose.py render --work W concepts.py          # concepts.py calls add(...) per thumbnail → W/jpg/*.jpg
-  python3 tools/thumb_compose.py rim    --work W 5db5ce5c ...          # rim-light the cutouts you use (every reference has one)
+  python3 tools/thumb_grade.py hs      --work W 5db5ce5c ...          # FACE GRADE the cutouts you use (exposure, contrast, colour, eyes, rim)
+  (python3 tools/thumb_compose.py rim --work W ...: the old rim-only pass, superseded by thumb_grade.py hs)
   python3 tools/thumb_compose.py sheet  --work W                      # W/contact_sheet.jpg: each option next to its reference
   python3 tools/thumb_compose.py compare --work W                     # REQUIRED: W/compare/<key>.jpg ref|ours at full + 320x180; write W/qa.json
-  python3 tools/thumb_compose.py report --work W                      # W/report.json = data.thumbnails + images for the app
+  python3 tools/thumb_grade.py qa      --work W                       # face numbers of every render vs the reference targets
+  python3 tools/thumb_grade.py judge-request --work W --refs <ids>    # → POST W/thumbcheck.json to <report url>&thumbcheck=1, save answer as W/judge.json
+  python3 tools/thumb_grade.py rank    --work W --keep 4              # W/ranked/1..4.jpg + W/ranked_sheet.jpg (pairwise judge + face numbers + vidIQ)
+  python3 tools/thumb_compose.py report --work W                      # W/report.json = data.thumbnails + images for the app (ranked order)
 
 concepts.py is plain Python run with these helpers in scope: page(bg, body), host(short_id, face_x, head_top, head_h, flip),
 icon(name, x, y, size) (W/<name>.png, cropped from an APPROVED logo asset), arrow, redx, line_chart, note, plus CSS classes
@@ -57,7 +61,10 @@ body{{position:relative;font-family:'Inter',sans-serif}}
 .pill{{font-family:Mont;font-weight:900;text-transform:uppercase;border-radius:12px;padding:6px 16px;display:inline-block;white-space:nowrap}}
 .red{{background:#e5192b;color:#fff}}
 .yel{{background:#FFE600;color:#000}}
-.host{{position:absolute;filter:contrast(1.06) saturate(1.08) drop-shadow(0 18px 40px rgba(0,0,0,.45))}}
+/* cut-outs are graded by tools/thumb_grade.py hs (exposure, local contrast, colour, eyes, sharpen, rim); here: separation glow + soft shadow */
+.host{{position:absolute;filter:drop-shadow(0 0 26px rgba(150,195,255,.50)) drop-shadow(0 0 70px rgba(90,150,255,.28)) drop-shadow(0 22px 34px rgba(0,0,0,.55))}}
+.host.warm{{filter:drop-shadow(0 0 26px rgba(255,214,160,.45)) drop-shadow(0 0 70px rgba(255,170,90,.22)) drop-shadow(0 22px 34px rgba(0,0,0,.55))}}
+.vig:before{{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 80% 80% at 55% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}}
 .icon{{position:absolute;border-radius:22%;box-shadow:0 34px 60px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.18);overflow:hidden}}
 .icon img{{width:100%;height:100%;display:block}}
 .icon:after{{content:'';position:absolute;inset:0;border-radius:22%;background:linear-gradient(155deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.08) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.25) 100%)}}
@@ -80,7 +87,7 @@ body{{position:relative;font-family:'Inter',sans-serif}}
 """
 
 
-def host(hid, face_x, head_top=26, head_h=330, flip=False, z=5):
+def host(hid, face_x, head_top=26, head_h=330, flip=False, z=5, warm=False):
     s = HS[hid]
     sc = head_h / s["hh"]
     # body must reach the bottom edge
@@ -90,7 +97,7 @@ def host(hid, face_x, head_top=26, head_h=330, flip=False, z=5):
     left = face_x - cx * sc
     top = head_top - s["top"] * sc
     tf = "transform:scaleX(-1);" if flip else ""
-    return f'<img class="host" src="file://{D}/hs/{hid}.png" style="left:{left:.0f}px;top:{top:.0f}px;width:{s["w"]*sc:.0f}px;z-index:{z};{tf}">'
+    return f'<img class="host{" warm" if warm else ""}" src="file://{D}/hs/{hid}.png" style="left:{left:.0f}px;top:{top:.0f}px;width:{s["w"]*sc:.0f}px;z-index:{z};{tf}">'
 
 
 def icon(name, x, y, size, rot="perspective(900px) rotateY(-14deg) rotateX(8deg) rotate(-6deg)", z=6):
@@ -288,10 +295,28 @@ def report():
     C2 = json.load(open(f"{D}/concepts.json"))
     qa = json.load(open(f"{D}/qa.json")) if os.path.exists(f"{D}/qa.json") else {}
     bad = [c["key"] for c in C2 if not qa.get(c["key"], {}).get("pass")]
+    ranked = json.load(open(f"{D}/ranked.json")) if os.path.exists(f"{D}/ranked.json") else None
+    if ranked:  # only the kept ones, best first (tools/thumb_grade.py rank)
+        order = [r["key"] for r in ranked if r.get("kept")]
+        by = {c["key"]: c for c in C2}
+        C2 = [by[k] for k in order if k in by]
+        bad = [k for k in bad if k in order]
     if bad: sys.exit(f"side-by-side check missing or failed for {bad}: run `compare`, look, write qa.json (see compare.__doc__)")
     refs = json.load(open(f"{D}/kit.json"))["references"] if os.path.exists(f"{D}/kit.json") else []
     full = lambda r: next((x["id"] for x in refs if x["id"].startswith(r)), r)  # concepts may use the short id
-    out = {"data": {"thumbnails": [{"headline": c["headline"], "ref": full(c["ref"]), "headshot": c["headshot"], "logo": c.get("logo"), "layout": c["why"], "why": c["why"]} for c in C2]},
+    glog = json.load(open(f"{D}/grade_log.json")) if os.path.exists(f"{D}/grade_log.json") else {}
+    gqa = json.load(open(f"{D}/grade_qa.json")) if os.path.exists(f"{D}/grade_qa.json") else {}
+    rk = {r["key"]: r for r in (ranked or [])}
+
+    def grade_of(c):
+        hid = next((k for k, v in HS.items() if v.get("id") == c["headshot"] or k == c["headshot"]), None)
+        g = glog.get(hid or "", {})
+        r = rk.get(c["key"], {})
+        return {"cutout": {"before": g.get("before"), "after": g.get("after"), "steps": g.get("steps")},
+                "final": (gqa.get(c["key"]) or {}).get("numbers"), "faceQa": (gqa.get(c["key"]) or {}).get("face"),
+                "rank": r.get("rank"), "total": r.get("total"), "judge": r.get("judge"), "vidiq": r.get("vidiq")}
+    out = {"data": {"thumbnails": [{"headline": c["headline"], "ref": full(c["ref"]), "headshot": c["headshot"], "logo": c.get("logo"), "layout": c["why"], "why": c["why"],
+                                    "grade": grade_of(c)} for c in C2]},
            "images": [{"base64": base64.b64encode(open(f"{D}/jpg/{c['key']}.jpg", "rb").read()).decode(), "type": "image/jpeg",
                        "note": f"{c['headline']} · follows “{c['refTitle']}”"} for c in C2]}
     json.dump(out, open(f"{D}/report.json", "w")); print(f"{D}/report.json")
