@@ -9,7 +9,7 @@ import importlib.util, io, tarfile, requests
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('ycs', R / 'tools/ycs_sync.py'); ycs = importlib.util.module_from_spec(spec); spec.loader.exec_module(ycs)
-FILES = ['docs/short-form-styles.md', 'docs/content-value.md', 'tools/carousel_formats.py', 'tools/story_ytpromo.py', 'tools/intro_story.py', 'tools/shot_style.py', 'tools/simple_variants.py', 'tools/shoot.js', 'docs/carousel-formats.md', 'research/brand/pfp_andrew.png', 'tools/recipe_run.py', 'tools/longform_layout.py', 'tools/montage_intro.py', 'tools/intro_edit.py', 'tools/remix.py', 'styles/saassuite/tokens.json', 'tools/drive_range_proxy.py', 'tools/drive_upload.py', 'tools/transcribe.py',
+FILES = ['docs/short-form-styles.md', 'docs/content-value.md', 'tools/carousel_formats.py', 'tools/story_ytpromo.py', 'tools/intro_story.py', 'tools/shot_style.py', 'tools/simple_variants.py', 'tools/shoot.js', 'docs/carousel-formats.md', 'research/brand/pfp_andrew.png', 'tools/recipe_run.py', 'tools/longform_layout.py', 'tools/montage_intro.py', 'tools/intro_edit.py', 'tools/remix.py', 'styles/saassuite/tokens.json', 'tools/drive_range_proxy.py', 'tools/drive_upload.py', 'tools/transcribe.py', 'tools/word_cut.py', 'tools/cut_check.py', 'docs/skills/video-edit/SKILL.md',
          'tools/sound_mix.py', 'tools/drive_fetch.py', 'tools/yt_push.py', 'tools/explainer_render.mjs', 'tools/explainer_setup.sh', 'docs/ai-video-rules.md',
          'docs/sops/12-longform-edits.md', 'docs/sops/14-video-projects.md', 'docs/sops/15-produce-for-youtube.md', 'docs/sops/16-engine-edit.md', 'docs/edit-style-lock.md', 'docs/brand-video/reference/instagram-basic.png', 'docs/templates.md',
          'docs/brand-video/reference/template-instagram-basic-ad.jpg', 'docs/brand-video/reference/template-podcast-montage.jpg', 'tools/house_captions.py', 'tools/style_check.py',
@@ -25,7 +25,7 @@ PACKS = {
 # 1 → 50 kit (Dec 1, SOP 18): one talking-head video → ~50 differently edited versions + montage + carousels, split across machines.
 O2F_FILES = ['tools/one_to_fifty.py', 'tools/one_to_fifty_setup.sh', 'tools/one_to_fifty_prep.sh', 'tools/one_to_fifty_render.sh', 'tools/format_engine.py', 'tools/textlayer.py', 'tools/frame_map.py', 'tools/safezone.py',
              'tools/retention_pass.py', 'tools/broll_scan.py', 'tools/flattery.py', 'tools/frame_picker.py', 'tools/ref_analyze.py', 'tools/montage_quote.py',
-             'tools/carousel_styles.py', 'tools/carousel_compare.py', 'tools/recipe_run.py', 'tools/transcribe.py', 'tools/drive_fetch.py', 'tools/drive_upload.py',
+             'tools/carousel_styles.py', 'tools/carousel_compare.py', 'tools/recipe_run.py', 'tools/transcribe.py', 'tools/word_cut.py', 'tools/cut_check.py', 'docs/skills/video-edit/SKILL.md', 'tools/drive_fetch.py', 'tools/drive_upload.py',
              'docs/sops/18-one-to-fifty.md', 'docs/sops/19-make-clips.md', 'tools/clip_finder.py', 'vendor/instagram-agent-skill/skills/ig-reel/hookscore.py', 'tools/reel_variants.py', 'tools/house_captions.py', 'tools/style_check.py', 'tools/reel.py', 'docs/sops/14-video-projects.md', 'tools/project_push.py', 'docs/ai-video-rules.md', '.claude/skills/flattery/SKILL.md']
 O2F_DIRS = ['tools/fonts', 'styles/brands', 'docs/carousel-styles', 'vendor/motion-graphics/skills/sound-effects/sfx/kit',
             'vendor/favstash-skills/skills/3-styles-characters/cartoon-character', 'vendor/favstash-skills/skills/3-styles-animated/animated-explainer',
