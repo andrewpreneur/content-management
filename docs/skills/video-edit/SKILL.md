@@ -1,0 +1,35 @@
+---
+name: video-edit
+description: How every cut is made and checked (word-boundary cuts, no dead air, no clipped words, every clip used). Mirror of the platform house skill (content-hq editskillpure.ts).
+---
+
+# Editing talking videos
+
+Every video job follows this. It wins over shortcuts in a brief; the brief wins on WHAT to make.
+
+## 1. Know what you were given
+- Transcribe every file first: python3 ~/engine/tools/transcribe.py FILE.mov tr_<n>  (word timings in tr_<n>/transcript.json).
+- Sort each file: TALKING (he speaks to camera), B-ROLL (no speech or background sound only: the place, the event, people),
+  SCREEN (a screen recording), or a camera/screen pair of one recording. Look at 3 frames of each.
+- Write the story order in one line before cutting, e.g. "event B-roll (where I am) → hook → lesson → CTA". B-roll is part of the
+  story: it opens the video or cuts in where he names the place; every version uses every B-roll file.
+
+## 2. Cut on words, never by ear or by seconds
+- Pick what to keep as word ranges from the transcripts (python3 ~/engine/tools/word_cut.py plan.json --list prints numbered words).
+- Make the talking cut with python3 ~/engine/tools/word_cut.py plan.json clean.mp4 --vf "<your 9:16 crop>,scale=1080:1920".
+  It starts 0.10 s before the first word, ends 0.20 s after the last, never reaches into a neighbouring word, and shortens any
+  pause over 0.30 s (inside a take and between pieces). It writes words.json and joins.json.
+- Never trim a clip by a fixed number of seconds, never cut inside a sentence you keep, never leave the CTA hanging after a
+  silence: the call to action follows the last line within 0.3 s.
+- A sentence is kept whole or dropped whole. If a take has a mistake, use the clean retake of the WHOLE sentence.
+
+## 3. Check the sound before making any version
+- python3 ~/engine/tools/cut_check.py clean.mp4 --expect words.json --joins joins.json
+  FAIL on: any silence over 0.45 s (the very end may rest 0.6 s), a join inside a word, or the cut transcribed again missing
+  planned words (cut-offs show up here). Fix the plan and cut again until it prints "ok": true. Never report a version made
+  from a cut that failed.
+- Then listen to the first 5 s, every join and the last 5 s yourself.
+
+## 4. Versions
+- Every version is made from the checked clean.mp4. Captions come from words.json (word-accurate). Music never starts a gap.
+- Report the story order, which file went where, and cut_check's result in the summary.
