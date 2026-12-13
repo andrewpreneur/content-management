@@ -32,4 +32,9 @@ Every video job follows this. It wins over shortcuts in a brief; the brief wins 
 
 ## 4. Versions
 - Every version is made from the checked clean.mp4. Captions come from words.json (word-accurate). Music never starts a gap.
+- Check every FINAL version too. With a music bed under him, the loudness check can't hear his pauses (the music fills them), so run
+  cut_check.py FINAL.mp4 --music --expect words.json (pauses judged from the word timings, words re-heard). Without music, the same
+  command as for clean.mp4.
+- Sound and picture must stay in sync after every join: word_cut.py renders the whole cut in one encode (joining separately
+  encoded pieces drifted up to 0.5 s). Never join pieces yourself with the concat demuxer; if you must, re-encode in one pass.
 - Report the story order, which file went where, and cut_check's result in the summary.

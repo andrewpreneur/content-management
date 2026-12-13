@@ -44,6 +44,16 @@ def gaps(db, win, thr, max_gap, total):
     return out
 
 
+def word_gaps(expect, max_gap):
+    """Pauses between the planned words (words.json). Works under a music bed, where the level check can't tell music from speech."""
+    out = []
+    for a, b in zip(expect, expect[1:]):
+        g = float(b["s"]) - float(a["e"])
+        if g > max_gap:
+            out.append({"check": "gaps", "at": round(float(a["e"]), 2), "detail": f"{g:.2f} s between \"{a['w']}\" and \"{b['w']}\""})
+    return out
+
+
 def norm(w): return re.sub(r"[^a-z0-9']", "", w.lower())
 
 
@@ -95,12 +105,15 @@ def main():
     ap.add_argument("--expect", default=None); ap.add_argument("--max-gap", type=float, default=0.45)
     ap.add_argument("--no-transcribe", action="store_true")
     ap.add_argument("--joins", default=None, help="joins.json from word_cut.py (where pieces were joined)")
+    ap.add_argument("--music", action="store_true", help="the file has a music bed: judge pauses from --expect word timings, not loudness "
+                    "(music fills the quiet, so the level check would flag his normal short pauses). Needs --expect.")
     a = ap.parse_args()
     x = pcm(a.video); total = len(x) / 16000
     db, win = levels(x); thr = quiet_threshold(db)
     expect = json.load(open(a.expect)) if a.expect else []
     joins = json.load(open(a.joins)) if a.joins else []
-    probs = gaps(db, win, thr, a.max_gap, total) + join_check(joins, expect)
+    if a.music and not expect: sys.exit("--music needs --expect words.json")
+    probs = ([] if a.music else gaps(db, win, thr, a.max_gap, total)) + (word_gaps(expect, a.max_gap) if expect else []) + join_check(joins, expect)
     note = None
     if expect and not a.no_transcribe:
         p, note = word_check(a.video, expect); probs += p

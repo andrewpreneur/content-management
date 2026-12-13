@@ -84,19 +84,24 @@ def main():
                 if w["s"] >= s - 0.02 and w["e"] <= e + 0.25:
                     words_out.append({"w": w["w"], "s": round(t + max(0, w["s"] - s), 3), "e": round(t + min(e, w["e"]) - s, 3)})
             ranges.append((src[seg["src"]]["file"], s, e)); t += e - s; joins.append(round(t, 3))
+    # ONE encode for the whole cut (Dec 13: encoding each piece and joining them with the concat demuxer let the sound drift up to
+    # 0.5 s behind the picture: every AAC piece adds its own priming samples). Each piece is its own input (fast seek), trimmed to
+    # exactly its frame-snapped length on both streams, then the concat FILTER joins picture and sound together.
+    fade, args, chains, labels = 0.012, [], [], ""
+    vf = ",".join(x for x in [a.vf, f"fps={a.fps}"] if x)
+    for i, (f, s, e) in enumerate(ranges):
+        d = round(e - s, 4)
+        args += ["-ss", f"{s:.4f}", "-t", f"{d + 0.5:.4f}", "-i", f]
+        chains.append(f"[{i}:v:0]{vf},trim=duration={d:.4f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1,trim=duration={d:.4f},setpts=PTS-STARTPTS[v{i}]")
+        chains.append(f"[{i}:a:0]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={d:.4f},asetpts=PTS-STARTPTS,"
+                      f"apad=whole_dur={d:.4f},afade=t=in:st=0:d={fade},afade=t=out:st={max(0, d - fade):.4f}:d={fade}[a{i}]")
+        labels += f"[v{i}][a{i}]"
+    chains.append(f"{labels}concat=n={len(ranges)}:v=1:a=1[v][a]")
     with tempfile.TemporaryDirectory() as td:
-        parts = []
-        for i, (f, s, e) in enumerate(ranges):
-            p = os.path.join(td, f"p{i:03d}.mp4"); d = e - s; fade = 0.012
-            vf = ",".join(x for x in [a.vf, f"fps={a.fps}"] if x)
-            af = f"afade=t=in:st=0:d={fade},afade=t=out:st={max(0, d - fade):.3f}:d={fade},aresample=48000"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s:.3f}", "-i", f, "-t", f"{d:.3f}", "-vf", vf, "-af", af,
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                            "-ar", "48000", "-ac", "2", p], check=True)
-            parts.append(p)
-        lst = os.path.join(td, "list.txt")
-        open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", a.out], check=True)
+        fc = os.path.join(td, "graph.txt"); open(fc, "w").write(";\n".join(chains))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-filter_complex_script", fc, "-map", "[v]", "-map", "[a]",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", f"{a.fps:g}",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", a.out], check=True)
     wo = a.words_out or os.path.join(os.path.dirname(os.path.abspath(a.out)), "words.json")
     json.dump(words_out, open(wo, "w"), indent=0)
     jo = os.path.join(os.path.dirname(os.path.abspath(wo)), "joins.json")
