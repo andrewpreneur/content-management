@@ -154,7 +154,13 @@ def main():
                 inside = [k for k in range(lo, hi + 1) if ws[k]["e"] > ps and ws[k]["s"] < pe] or [lo]
                 k0, k1 = inside[0], inside[-1]
                 ctx.append((ws[k0 - 1]["e"] if k0 > 0 else None, ws[k0]["s"], ws[k1]["e"], ws[k1 + 1]["s"] if k1 + 1 < len(ws) else None))
-            pieces = snap_to_sound(src[seg["src"]]["file"], pieces, ctx, pad_in=a.pad_in, pad_out=pout)
+            snapped = snap_to_sound(src[seg["src"]]["file"], pieces, ctx, pad_in=a.pad_in, pad_out=pout)
+            if last and snapped:
+                # the video's very last word is never cut short (Dec 14, Andrew: "and that's it" lost the end of "it"): a soft final
+                # consonant is quieter than the loudness line, so the end is never earlier than the transcript's end + 0.25 s
+                ps, pe = snapped[-1]
+                snapped[-1] = (ps, max(pe, pieces[-1][1]))
+            pieces = snapped
         for s, e in pieces:
             s, e = snap(s), snap(e)
             if e <= s: continue

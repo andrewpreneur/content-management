@@ -115,8 +115,11 @@ def main():
     expect = json.load(open(a.expect)) if a.expect else []
     joins = json.load(open(a.joins)) if a.joins else []
     logic = json.load(open(a.logic)) if a.logic else []
+    tail = []
+    if expect and total - float(expect[-1]["e"]) < 0.15:   # Dec 14: "and that's it" ended on half of "it"
+        tail = [{"check": "end", "at": round(total, 2), "detail": f"the video ends {total - float(expect[-1]['e']):.2f} s after its last word \"{expect[-1]['w']}\"; let it play out (≥ 0.15 s)"}]
     if a.music and not expect: sys.exit("--music needs --expect words.json")
-    probs = ([] if a.music else gaps(db, win, thr, a.max_gap, total)) + (word_gaps(expect, a.max_gap) if expect else []) + join_check(joins, expect) + [
+    probs = ([] if a.music else gaps(db, win, thr, a.max_gap, total)) + (word_gaps(expect, a.max_gap) if expect else []) + join_check(joins, expect) + tail + [
         {"check": "logic", "at": j["join"], "detail": f"join {j['join']} starts \"{j['after'][:50]}\" but the lead-in was cut: …{j['cut_before_after'][-100:]}"}
         for j in logic if j.get("leans_on_cut") and not j.get("ok")]
     note = None
