@@ -105,6 +105,8 @@ def main():
     ap.add_argument("--expect", default=None); ap.add_argument("--max-gap", type=float, default=0.45)
     ap.add_argument("--no-transcribe", action="store_true")
     ap.add_argument("--joins", default=None, help="joins.json from word_cut.py (where pieces were joined)")
+    ap.add_argument("--logic", default=None, help="logic.json from word_cut.py: FAIL when a part starts by leaning on words that were cut "
+                    "(\"then paste this URL\" with the step before it gone), unless that segment says lead_in_ok with a reason")
     ap.add_argument("--music", action="store_true", help="the file has a music bed: judge pauses from --expect word timings, not loudness "
                     "(music fills the quiet, so the level check would flag his normal short pauses). Needs --expect.")
     a = ap.parse_args()
@@ -112,8 +114,11 @@ def main():
     db, win = levels(x); thr = quiet_threshold(db)
     expect = json.load(open(a.expect)) if a.expect else []
     joins = json.load(open(a.joins)) if a.joins else []
+    logic = json.load(open(a.logic)) if a.logic else []
     if a.music and not expect: sys.exit("--music needs --expect words.json")
-    probs = ([] if a.music else gaps(db, win, thr, a.max_gap, total)) + (word_gaps(expect, a.max_gap) if expect else []) + join_check(joins, expect)
+    probs = ([] if a.music else gaps(db, win, thr, a.max_gap, total)) + (word_gaps(expect, a.max_gap) if expect else []) + join_check(joins, expect) + [
+        {"check": "logic", "at": j["join"], "detail": f"join {j['join']} starts \"{j['after'][:50]}\" but the lead-in was cut: …{j['cut_before_after'][-100:]}"}
+        for j in logic if j.get("leans_on_cut") and not j.get("ok")]
     note = None
     if expect and not a.no_transcribe:
         p, note = word_check(a.video, expect); probs += p

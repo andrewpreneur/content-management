@@ -88,6 +88,34 @@ def snap_to_sound(path, ranges, words_by_range, look=0.40, pad_in=0.04, pad_out=
     return out
 
 
+CONNECTORS = {"then", "and", "so", "but", "also", "because", "cause", "'cause", "or", "plus", "next", "after", "afterwards", "which",
+              "anyway", "same", "again", "otherwise", "instead", "finally", "lastly", "second", "third"}
+
+
+def _clean(w): return "".join(ch for ch in w.lower() if ch.isalnum() or ch == "'")
+
+
+def logic_joins(plan, src):
+    """The read-through (Dec 14, Andrew: "this is how I run my ads… then paste this URL": the step before "then" was cut, so it made
+    no sense). For every place two segments meet: the words heard on each side, the words that were CUT between them, and a flag when
+    the next segment leans on what came before (starts with "then", "so", "and", "it", "this"…) but that lead-in isn't in the cut."""
+    out, segs = [], plan["segments"]
+    for i in range(1, len(segs)):
+        a, b = segs[i - 1], segs[i]
+        wa, wb = src[a["src"]]["words"], src[b["src"]]["words"]
+        before = " ".join(w["w"] for w in wa[max(int(a["from"]), int(a["to"]) - 11): int(a["to"]) + 1])
+        after = " ".join(w["w"] for w in wb[int(b["from"]): int(b["from"]) + 12])
+        bl = int(b["from"])
+        follows = a["src"] == b["src"] and int(a["to"]) + 1 == bl            # nothing cut in between
+        lo_cut = int(a["to"]) + 1 if (a["src"] == b["src"] and int(a["to"]) < bl) else max(0, bl - 25)
+        dropped = "" if follows or bl == 0 else " ".join(w["w"] for w in wb[max(lo_cut, bl - 25): bl])
+        first = _clean(wb[bl]["w"]) if bl < len(wb) else ""
+        leans = first in CONNECTORS and not follows and bl > 0
+        out.append({"join": i, "before": before, "after": after, "cut_before_after": dropped, "leans_on_cut": leans,
+                    "ok": bool(b.get("lead_in_ok")), "why_ok": b.get("lead_in_ok") if isinstance(b.get("lead_in_ok"), str) else None})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan"); ap.add_argument("out", nargs="?")
@@ -156,6 +184,16 @@ def main():
     json.dump(words_out, open(wo, "w"), indent=0)
     jo = os.path.join(os.path.dirname(os.path.abspath(wo)), "joins.json")
     json.dump(joins[:-1], open(jo, "w"))  # the end of the last piece isn't a join
+    lj = logic_joins(plan, src)
+    lo = os.path.join(os.path.dirname(os.path.abspath(wo)), "logic.json"); json.dump(lj, open(lo, "w"), indent=1)
+    rt = os.path.join(os.path.dirname(os.path.abspath(wo)), "readthrough.txt")
+    open(rt, "w").write(" ".join(w["w"] for w in words_out) + "\n\n" + "\n".join(
+        f"JOIN {j['join']}: …{j['before']} || {j['after']}…" + (f"\n   CUT HERE (said just before the next part): …{j['cut_before_after']}" if j["cut_before_after"] else "")
+        + ("\n   !! starts by leaning on something that was cut. Put the lead-in back, or set \"lead_in_ok\": \"why\" on this segment." if j["leans_on_cut"] and not j["ok"] else "")
+        for j in lj))
+    for j in lj:
+        if j["leans_on_cut"] and not j["ok"]:
+            print(f"WARNING join {j['join']}: \"{j['after'][:60]}\" leans on cut words: …{j['cut_before_after'][-120:]}", file=sys.stderr)
     print(json.dumps({"out": a.out, "words": wo, "joins": jo, "pieces": len(ranges), "seconds": round(t, 2)}))
 
 

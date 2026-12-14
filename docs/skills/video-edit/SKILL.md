@@ -30,11 +30,22 @@ Every video job follows this. It wins over shortcuts in a brief; the brief wins 
 - A sentence is kept whole or dropped whole. If a take has a mistake, use the clean retake of the WHOLE sentence.
 
 ## 3. Check the sound before making any version
-- python3 ~/engine/tools/cut_check.py clean.mp4 --expect words.json --joins joins.json
+- python3 ~/engine/tools/cut_check.py clean.mp4 --expect words.json --joins joins.json --logic logic.json
   FAIL on: any silence over 0.45 s (the very end may rest 0.6 s), a join inside a word, or the cut transcribed again missing
   planned words (cut-offs show up here). Fix the plan and cut again until it prints "ok": true. Never report a version made
   from a cut that failed.
 - Then listen to the first 5 s, every join and the last 5 s yourself.
+
+## 3b. Read it through: does it make sense? (Andrew, Dec 14: "this is how I run my ads… then paste this URL". The step before
+   "then" was cut, so it made no sense)
+- word_cut.py writes readthrough.txt: the whole cut as text, then every join with the words on each side and the words that
+  were CUT just before the next part. Read all of it as a viewer who never saw the raw video. Every step must be there and in
+  order (go to → copy → paste → click), nothing may refer to something cut ("then", "so", "that", "it", "this one"), and
+  every "here's how" must get its how.
+- A part that starts with then / so / and / but / because / also / next… right after a cut is flagged. Put the cut lead-in back
+  (usually the step or sentence just before it), or, only when it truly reads fine, set "lead_in_ok": "<why>" on that segment.
+- cut_check.py … --logic logic.json fails on any flag left. Write the read-through's story in one line in your report.
+- With separate camera + screen files, the screen must show the step being said (the website, the copy, the paste) at that moment.
 
 ## 4. Versions
 - Every version is made from the checked clean.mp4. Captions come from words.json (word-accurate). Music never starts a gap.
