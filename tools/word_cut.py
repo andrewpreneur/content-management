@@ -53,6 +53,41 @@ def pieces_for(words, a, b, pad_in, pad_out, max_pause):
     return [(round(s, 3), round(e, 3)) for s, e in out if e - s > 0.05]
 
 
+_LOUD = {}
+def _loud(path):
+    """10 ms frames where his voice is on (loudness over a per-file line between room noise and speech). Decoded once per file."""
+    if path not in _LOUD:
+        import numpy as np
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
+        x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+        if not len(x): _LOUD[path] = None
+        else:
+            win = 160
+            db = 20 * np.log10(np.sqrt((x[:len(x) // win * win].reshape(-1, win) ** 2).mean(1)) + 1e-9)
+            _LOUD[path] = db > max(np.percentile(db, 10) + 8, np.percentile(db, 90) - 28)
+    return _LOUD[path]
+
+
+def snap_to_sound(path, ranges, words_by_range, look=0.40, pad_in=0.04, pad_out=0.06):
+    """Reels: move each piece's edges to where his voice really starts/stops. Transcript word times can be off by up to 0.4 s
+    (Dec 14: a late start and a clipped "GPT" came from trusting them). Uses the loudness of the source around each edge."""
+    loud = _loud(path)
+    if loud is None: return ranges
+    at = lambda t: min(max(int(t * 100), 0), len(loud) - 1)
+    out = []
+    for (s, e), (prev_e, first_s, last_e, next_s) in zip(ranges, words_by_range):
+        lo = max(prev_e if prev_e is not None else 0.0, first_s - look)        # never reach back into the word before
+        i = at(lo)
+        while i < at(first_s + 0.25) and not loud[i]: i += 1                  # first real sound of the first word
+        ns = max(lo, i / 100 - pad_in) if loud[i] else s
+        hi = min(next_s if next_s is not None else last_e + look, last_e + look)  # never run into the next word
+        j = at(hi)
+        while j > at(last_e - 0.25) and not loud[j]: j -= 1                   # last real sound of the last word
+        ne = min(hi, (j + 1) / 100 + pad_out) if loud[j] else e
+        out.append((round(ns, 3), round(max(ne, ns + 0.1), 3)))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan"); ap.add_argument("out", nargs="?")
@@ -62,6 +97,7 @@ def main():
     ap.add_argument("--vf", default=None, help="filter applied to every piece (crop/scale to 9:16)")
     ap.add_argument("--fps", type=float, default=30)
     ap.add_argument("--list", action="store_true", help="print every source's numbered words and stop")
+    ap.add_argument("--no-snap", action="store_true", help="with --reel: trust the transcript times (don't move edges to the sound)")
     ap.add_argument("--reel", action="store_true", help="REELS ONLY (Andrew, Dec 14): tight, almost match-cut joins. Every piece starts "
                     "0.04 s before its first word and ends 0.06 s after its last, pauses inside a take are cut to 0.12 s, so the video "
                     "starts on his first word and each clip runs straight into the next. The very end keeps 0.25 s. Long form: leave it off.")
@@ -82,7 +118,16 @@ def main():
         last = n_seg == len(plan["segments"]) - 1
         lo, hi = int(seg["from"]), int(seg["to"])
         if not (0 <= lo <= hi < len(ws)): sys.exit(f"segment {seg} is outside {seg['src']}'s {len(ws)} words")
-        for s, e in pieces_for(ws, lo, hi, a.pad_in, max(a.pad_out, 0.25) if (a.reel and last) else a.pad_out, a.max_pause):
+        pout = max(a.pad_out, 0.25) if (a.reel and last) else a.pad_out
+        pieces = pieces_for(ws, lo, hi, a.pad_in, pout, a.max_pause)
+        if a.reel and not a.no_snap:
+            ctx = []
+            for ps, pe in pieces:
+                inside = [k for k in range(lo, hi + 1) if ws[k]["e"] > ps and ws[k]["s"] < pe] or [lo]
+                k0, k1 = inside[0], inside[-1]
+                ctx.append((ws[k0 - 1]["e"] if k0 > 0 else None, ws[k0]["s"], ws[k1]["e"], ws[k1 + 1]["s"] if k1 + 1 < len(ws) else None))
+            pieces = snap_to_sound(src[seg["src"]]["file"], pieces, ctx, pad_in=a.pad_in, pad_out=pout)
+        for s, e in pieces:
             s, e = snap(s), snap(e)
             if e <= s: continue
             for w in ws[lo:hi + 1]:

@@ -23,7 +23,8 @@ Every video job follows this. It wins over shortcuts in a brief; the brief wins 
   0.04 s before its first word and 0.06 s after its last, so one sentence runs straight into the next with no silent beat at the
   join, and the video starts the instant he starts talking (no quiet lead-in). Pauses inside a take go down to 0.12 s; only the
   very end keeps 0.25 s. It should feel like it's almost cutting him off, but never clips a word: cut_check --expect proves that.
-  Long form: leave --reel off (the default padding is right there).
+  --reel also moves each edge to where his voice really starts and stops (transcript word times can be off by 0.4 s), so
+  trust it over the transcript. Long form: leave --reel off (the default padding is right there).
 - Never trim a clip by a fixed number of seconds, never cut inside a sentence you keep, never leave the CTA hanging after a
   silence: the call to action follows the last line within 0.3 s.
 - A sentence is kept whole or dropped whole. If a take has a mistake, use the clean retake of the WHOLE sentence.
