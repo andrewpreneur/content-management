@@ -62,7 +62,11 @@ def main():
     ap.add_argument("--vf", default=None, help="filter applied to every piece (crop/scale to 9:16)")
     ap.add_argument("--fps", type=float, default=30)
     ap.add_argument("--list", action="store_true", help="print every source's numbered words and stop")
+    ap.add_argument("--reel", action="store_true", help="REELS ONLY (Andrew, Dec 14): tight, almost match-cut joins. Every piece starts "
+                    "0.04 s before its first word and ends 0.06 s after its last, pauses inside a take are cut to 0.12 s, so the video "
+                    "starts on his first word and each clip runs straight into the next. The very end keeps 0.25 s. Long form: leave it off.")
     a = ap.parse_args()
+    if a.reel: a.pad_in, a.pad_out, a.max_pause = 0.04, 0.06, 0.12
     plan = json.load(open(a.plan))
     base = os.path.dirname(os.path.abspath(a.plan))
     src = {k: {"file": os.path.join(base, v["file"]), "words": words_of(os.path.join(base, v["transcript"]))} for k, v in plan["sources"].items()}
@@ -73,11 +77,12 @@ def main():
     if not a.out: sys.exit("OUT.mp4 is required")
     snap = lambda t: round(round(t * a.fps) / a.fps, 4)
     ranges, words_out, joins, t = [], [], [], 0.0
-    for seg in plan["segments"]:
+    for n_seg, seg in enumerate(plan["segments"]):
         ws = src[seg["src"]]["words"]
+        last = n_seg == len(plan["segments"]) - 1
         lo, hi = int(seg["from"]), int(seg["to"])
         if not (0 <= lo <= hi < len(ws)): sys.exit(f"segment {seg} is outside {seg['src']}'s {len(ws)} words")
-        for s, e in pieces_for(ws, lo, hi, a.pad_in, a.pad_out, a.max_pause):
+        for s, e in pieces_for(ws, lo, hi, a.pad_in, max(a.pad_out, 0.25) if (a.reel and last) else a.pad_out, a.max_pause):
             s, e = snap(s), snap(e)
             if e <= s: continue
             for w in ws[lo:hi + 1]:
