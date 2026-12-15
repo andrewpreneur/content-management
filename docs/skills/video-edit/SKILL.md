@@ -58,3 +58,26 @@ Every video job follows this. It wins over shortcuts in a brief; the brief wins 
   34 versions; stills and cut_check missed it). Run python3 ~/engine/tools/rep_check.py on clean.mp4 AND on every FINAL: video_ok and
   audio_ok must both be true. A repeat = re-cut it, never report it. word_cut.py now refuses to start a piece inside the one before it.
 - Report the story order, which file went where, and cut_check's and rep_check's results in the summary.
+
+## 5. Watch every frame before you report (Andrew, Dec 15: "we need to be looking at the whole reel, each frame, everything that's
+## showing in every single second")
+Stills at a few times are not a check. For EVERY version, before reporting:
+- Contact sheet at 2 frames per second for the whole video (python3 ~/engine/tools/frame_sheet.py FINAL.mp4 sheet.png), and LOOK at it.
+- Hooks start on a real first word. The first word heard is the start of a sentence: never "and", "but", "so", "which", or the tail of
+  the last word from another take (choppy start). Trim to the exact word onset and check the first 0.3 s has no other sound.
+- Pointing / out of frame: when he points, looks or moves his head out of the frame, something goes where he points: the thing he
+  names (a logo when he says the product's name, the screen he means) or a short caption. Never leave the space he points at empty.
+  Use the regions (andrews-components tools/frame_regions.py: face, hands, pointing, free space) and never cover screen footage.
+- Dead space: no second where the picture is empty or idle (a still screen, nothing happening) while he talks. Use the busiest
+  matching B-roll (motion-measured), and the thing he names.
+- Text: every on-screen headline/caption is readable, inside the safe area, not on his face, spelled right, and matches what he says.
+- Audio: no doubled word, no stutter, no choppy start or end (rep_check.py, cut_check.py, and transcribe the first 3 s and every join).
+- Write one line per version in the report: pass, or what failed and how you fixed it. Never report a version that fails.
+
+## 6. Trial reel sets: 20, built on the strong hooks (Andrew, Dec 15)
+- 20 versions per video unless told otherwise. Find the 4 strongest opening hooks (spoken AND visual), 5 versions each.
+- Within one hook, change only small things: the text hook (the on-screen headline), speed (3% / 5% faster or slower), zoom in / out.
+- A good spoken hook is a whole, strong sentence ("It's 26x faster than ChatGPT's browser agent", "This is Skydive", "I genuinely
+  can't believe how fast it's moving around my computer"). A screen/B-roll opening needs a text hook on it ("Skydive is insanely fast").
+- Hooks can be spliced: a strong line from later, then straight into the real opening ("It's 26x faster…" → "This is Skydive").
+- Post caption for every version: starts with "Comment <KEYWORD> below to …" + ⬇️ arrows, one short line, then hashtags.
