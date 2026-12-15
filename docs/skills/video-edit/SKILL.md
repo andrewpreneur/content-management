@@ -81,3 +81,20 @@ Stills at a few times are not a check. For EVERY version, before reporting:
   can't believe how fast it's moving around my computer"). A screen/B-roll opening needs a text hook on it ("Skydive is insanely fast").
 - Hooks can be spliced: a strong line from later, then straight into the real opening ("It's 26x faster…" → "This is Skydive").
 - Post caption for every version: starts with "Comment <KEYWORD> below to …" + ⬇️ arrows, one short line, then hashtags.
+
+## 7. Save the parts (Andrew, Dec 15: "when it clips something up, it should have those clips stored… so if we want to just throw the captions onto it, we can")
+Every revision starts from these, never from the raw takes. Keep them in one flat work folder with these names:
+- clean.mp4 + words.json + joins.json: the checked talking cut and its timings (+ takes.json: other takes of the opening line).
+- base.mp4: the caption-free, text-free render (every cut, zoom, B-roll and graphic, but no captions and no on-screen text). Burn
+  captions and text on top of it as the LAST step, so new captions or a new text hook is one burn, not a re-edit.
+- clip-*.mp4 / broll-*.mp4 + clips.json [{file, source, in, out, at, role}]: every piece you cut in and where it came from.
+- captions.json (word-timed) + the .ass/.srt you burned; plan.json (edit plan, overlays, regions); text.json (headline / hook text:
+  words, font, colour, box, position, times); end cards, logo / overlay images, music.mp3 / sfx-*.
+- recipes.json: one per finished version {key, label, driveId, base, uses, changes}; changes = only what makes it different
+  (hook text, speed, zoom, opening, captions on/off, font, colour).
+Then: python3 ~/kit/tools/save_parts.py WORK_DIR --url '<report address>' --key '<x-ycs-run-key>' > project.json uploads them all
+(&file=, ≤50 MB each; bigger → Drive, listed in parts.json as "drive:<id>") and prints {"project": …}: put it in your report as
+data.project (one per clip in data.projects).
+When input.json has `parts` (a revision): download only what you need from parts.urls and change only the layer asked for: captions
+→ re-burn on base.mp4; hook text → text.json + re-burn; new opening → cut it and join it to clean.mp4; a cut fix → fix clean.mp4 once
+and re-run every recipe. Report data.project with the changed parts only. Parts missing → say which (data.partsMissing) and rebuild.
