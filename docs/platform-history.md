@@ -103,3 +103,5 @@ PR https://github.com/andrewpreneur/content-management/pull/2 (branch `imports/c
 - App: music by video type (`music.make`, ElevenLabs Music, faith → worship), Trial reels replace Split testing (Main + Trial Reel tags,
   hourly 48 h trial watch, 24 h / 48 h texts), Long form shows only long videos, Styles gallery previews for all 196 styles.
 - SOP: `docs/sops/18-one-to-fifty.md`.
+
+- **Dec 15 — word_cut overlap fix + rep_check** (Skydive v3: two pieces of one take overlapped after snapping, 7-9 frames of picture and sound played twice in all 34 versions). `tools/word_cut.py` never starts a piece inside the one before it; new `tools/rep_check.py` (repeated frames + repeated audio) required on clean.mp4 and every final (video-edit SKILL); test `tools/tests/test_word_cut_overlap.py`. Shipped in longform.tar.gz + onetofifty.tar.gz.

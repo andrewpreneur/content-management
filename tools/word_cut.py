@@ -163,6 +163,9 @@ def main():
             pieces = snapped
         for s, e in pieces:
             s, e = snap(s), snap(e)
+            # Dec 15 (Skydive v3): snap_to_sound may push a piece's end past the next piece's start in the SAME take, which
+            # played 7-9 frames twice ("Seriously", "computer"). Never let a piece start before the previous one ended.
+            if ranges and ranges[-1][0] == src[seg["src"]]["file"] and ranges[-1][1] <= s < ranges[-1][2]: s = ranges[-1][2]
             if e <= s: continue
             for w in ws[lo:hi + 1]:
                 if w["s"] >= s - 0.02 and w["e"] <= e + 0.25:

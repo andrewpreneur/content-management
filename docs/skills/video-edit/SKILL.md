@@ -54,4 +54,7 @@ Every video job follows this. It wins over shortcuts in a brief; the brief wins 
   command as for clean.mp4.
 - Sound and picture must stay in sync after every join: word_cut.py renders the whole cut in one encode (joining separately
   encoded pieces drifted up to 0.5 s). Never join pieces yourself with the concat demuxer; if you must, re-encode in one pass.
-- Report the story order, which file went where, and cut_check's result in the summary.
+- No moment may play twice (Dec 15, Skydive v3: two pieces of one take overlapped and "Seriously" / "computer" played twice in all
+  34 versions; stills and cut_check missed it). Run python3 ~/engine/tools/rep_check.py on clean.mp4 AND on every FINAL: video_ok and
+  audio_ok must both be true. A repeat = re-cut it, never report it. word_cut.py now refuses to start a piece inside the one before it.
+- Report the story order, which file went where, and cut_check's and rep_check's results in the summary.
