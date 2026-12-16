@@ -3,7 +3,12 @@
 format / caption / zoom swaps, plus mirror, 1.1x, trim, overlay, brightness and song levers). Fast: each version is one ffmpeg pass.
 
   python3 tools/simple_variants.py --src clean.mp4 --words words.json --headlines '["Headline A","Headline B","Headline C"]' \\
-      --plan plan.json --out out/ [--music bed.mp3] [--only main,caps]
+      --plan plan.json --out out/ [--music bed.mp3] [--only main,caps] [--hooks hooks.json]
+
+Dec 15 (Andrew: "4 good hooks, 5 versions each"): --hooks hooks.json = [{"src": "hook1.mp4", "words": "hook1_words.json", "kind":
+"spoken"|"visual", "line": "..."}, ...] in hook order. An entry with "hook": n renders from hooks[n] (its own cut that opens on that
+hook) instead of --src. Without --hooks every entry uses --src. Speeds below 1 (0.97 = 3% slower) and zoom below 1 (0.9 = smaller over
+a blurred copy) work as well as the faster / zoomed-in ones.
 
 words.json = [{"w": "word", "s": 0.12, "e": 0.40}, ...] (word timings of clean.mp4). plan.json = the app's version list (VersionSpec:
 id, headline index, hl {box white|black|none, color, font bold|serif|condensed, pos top|middle}, captions white|yellow|big|null, zoom,
@@ -180,21 +185,39 @@ def render(spec, a, words, heads, tmp, dur):
     subprocess.run(cmd, check=True)
     return out
 
+def hook_cuts(path):
+    """hooks.json → [{src, words (list), dur}]: one cut per hook, each opening on that hook. Paths are relative to hooks.json."""
+    base = Path(path).resolve().parent; out = []
+    for h in json.loads(Path(path).read_text()):
+        src = Path(h["src"]); src = src if src.is_absolute() else base / src
+        wf = h.get("words"); words = wf if isinstance(wf, list) else json.loads(((Path(wf) if Path(wf).is_absolute() else base / wf)).read_text())
+        d = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(src)]))["format"]["duration"])
+        out.append({"src": str(src), "words": words, "dur": d, "kind": h.get("kind"), "line": h.get("line")})
+    return out
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--src", required=True); p.add_argument("--words", required=True); p.add_argument("--headlines", default="[]")
     p.add_argument("--plan", required=True); p.add_argument("--out", default="out"); p.add_argument("--music"); p.add_argument("--only", default="")
     p.add_argument("--broll", help="a B-roll clip for open:broll versions (first 3 s)")
     p.add_argument("--takes", help='JSON file: other takes of the opening line [{"file":"take2.mp4","words":[{"w","s","e"}]}] for spoken:N versions')
+    p.add_argument("--hooks", help='JSON file: one cut per hook [{"src":"hook1.mp4","words":"hook1_words.json"}] for entries with "hook": n')
     a = p.parse_args()
     words = json.loads(Path(a.words).read_text()); heads = json.loads(a.headlines) if a.headlines.strip().startswith("[") else [a.headlines]
     plan = json.loads(Path(a.plan).read_text()); only = set(x for x in a.only.split(",") if x)
     dur = float(json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", a.src]))["format"]["duration"])
+    hooks = hook_cuts(a.hooks) if a.hooks else []
     Path(a.out).mkdir(parents=True, exist_ok=True); res = []
     with tempfile.TemporaryDirectory() as tmp:
         for s in plan:
             if s.get("heavy") or (only and s["id"] not in only): continue
-            try: res.append({"id": s["id"], "label": s.get("label"), "file": str(render(s, a, words, heads, tmp, dur))})
+            try:
+                a2, w2, d2 = a, words, dur
+                if hooks and s.get("hook") is not None:
+                    h = int(s["hook"])
+                    if h >= len(hooks): raise subprocess.CalledProcessError(1, f"hook {h + 1} needs --hooks with at least {h + 1} cuts")
+                    a2 = argparse.Namespace(**{**vars(a), "src": hooks[h]["src"]}); w2, d2 = hooks[h]["words"], hooks[h]["dur"]
+                res.append({"id": s["id"], "label": s.get("label"), "hook": s.get("hook"), "file": str(render(s, a2, w2, heads, tmp, d2))})
             except subprocess.CalledProcessError as e: res.append({"id": s["id"], "error": str(e)[:300]})
     ok = [r for r in res if r.get("file")]
     if ok:  # one frame of each, to look at before reporting

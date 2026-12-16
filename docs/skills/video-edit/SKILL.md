@@ -81,3 +81,24 @@ Stills at a few times are not a check. For EVERY version, before reporting:
   can't believe how fast it's moving around my computer"). A screen/B-roll opening needs a text hook on it ("Skydive is insanely fast").
 - Hooks can be spliced: a strong line from later, then straight into the real opening ("It's 26x faster…" → "This is Skydive").
 - Post caption for every version: starts with "Comment <KEYWORD> below to …" + ⬇️ arrows, one short line, then hashtags.
+- The app's plan (the `&shotstyle=1` answer) lists the 20: each entry has `hook` (which of your 4 hooks) and `headline` (hook × 2 +
+  wording: write TWO text hooks per hook, in order hook 1 A, hook 1 B, hook 2 A…). The brand's size can cut it to 3 hooks × 4 (12) or
+  2 × 4 (8). Make one cut per hook (hook1.mp4 … opening on that hook, with hook1_words.json) and list them in hooks.json
+  `[{"src","words","kind":"spoken"|"visual","line"}]`; `python3 ~/engine/tools/simple_variants.py … --hooks hooks.json` renders every
+  simple entry from its own hook's cut (speed 1.03 / 1.05 / 0.97, zoom 1.12 / 0.9 all work). Report attrs.hookKind on every version.
+- **3 to 5 of the 20 are high-motion versions, selfie videos too** (Andrew, Dec 15: "we don't prioritize the crazy animations, but we
+  still want some… even selfie-style videos should have 3 to 5 versions with the super crazy cool animations for testing"). In the
+  plan they are `heavy: true`, ids `motion-1` … (attrs edit "motion"), spread over the best hooks (two on hook 1, one each on hooks 2
+  and 3 in the full plan; 1 in 8, 2 in 12). They are never optional and never a simple version with a zoom. High motion means ALL of:
+  - animated scenes from the edit kit's scene library (andrews-components `catalog/scenes.json`, via the app's planner `&plan=1` and
+    `tools/ysa_edit_render.sh auto-edit`) that diagram what he says, about one every 5-8 s, in the entry's style family (brand /
+    concept-panels / neon-ad);
+  - kinetic type on the key words (type stack, depth word, pixel word, word-by-word captions);
+  - 2-4 B-roll cut-ins from the brand's B-roll folders where he names a place, thing or result (never over the first 2 s). The kit's
+    render takes no B-roll: overlay them on the finished file with ffmpeg, picture only, his voice untouched;
+  - camera punches / shakes on the emphasis words (the planner's camera moves);
+  - a sound pass under his voice: whooshes, hits and risers on cuts and scene changes (the planner's cues, `ysa_edit_join.sh` mixes
+    them with `edit_mix.py`; house sound library when offered). The join always adds a quiet music bed (Mixkit 525).
+  Graphics never cover his face or screen footage, captions stay readable, and §5 applies frame by frame. Versions with the same hook,
+  wording and family share one render; their speed / zoom changes go on afterwards with ffmpeg. If a motion version's contact sheet
+  looks like a simple version, it isn't done.
