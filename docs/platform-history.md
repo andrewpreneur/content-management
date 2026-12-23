@@ -8,6 +8,12 @@ What the platform can do today: `docs/platform-features.md`. Every outside repo 
 
 ---
 
+## Dec 23, 2026: MCP knows plans, usage, limits and every connection (branch `mcp-account` in content-hq)
+- MCP tools `account_plan` (plan, what it includes, billing, this month's use, limits), `connect_guide` (every service: live status, the
+  page on the customer's own domain, steps, what the agent can do itself), `app_links`, `team`, `invite_teammate`, `sign_up_links`,
+  `make_sign_up_link`; resources `ycs://account/plan|connections|links`. Agent & MCP is now on every plan; tools above a plan answer
+  with the plan they need and the upgrade link. Fixed four tools wrongly marked read-only. Public page prompt: `docs/mcp-page-prompt.md`.
+
 ## Dec 9, 2026: Thumbnail face grade + ranking
 - `tools/thumb_grade.py` (new): measures faces in thumbnails (exposure, local contrast, sharpness, colour, size, separation), builds
   per-category targets from the references that perform (`docs/thumbnail-grade-profile.json`, tutorial + podcast), grades person
