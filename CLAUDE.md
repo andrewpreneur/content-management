@@ -45,6 +45,9 @@ Never publish a 100% AI talking-head video. Allowed: extra angles for a visual h
 - Do NOT create a new Artifact for each task. **Content HQ** https://claude.ai/artifact/XfAzpe3aC23M7qAsyDrzsd (formerly the Review Hub) is Andrew's ONE page: post queue with captions + approve/change/skip, library of every content page, how posting works. New content goes into `outputs/planner/plan.json` and Content HQ is republished (`tools/build_hq.py`). Posting rules: `posting/README.md` + skill `posting-funnel`.
 - Workers/sub-agents never create Artifacts; they push files and list them in the stream's README; the main session updates the pages.
 
+## Where editing runs (Dec 29, Andrew)
+- **All editing runs on Claude Code, never on Your Software Agent** ("there should be no estimate… all editing should happen in claude code"). Workspace setting `runner` = default claude_code + byKind for every edit kind. Don't send edit jobs to YSA or approve YSA estimates for edits.
+
 ## Spending + versions (Dec 14, Andrew)
 - Your Software Agent (YSA): approve a job's estimate only up to **$5 per job**, and never more than **$100 per calendar month** in total on YSA. Keep a running total in the day's log before approving. Over either limit: run it on Claude Code instead, or ask Andrew.
 - Automatic long-form prep (titles, description, thumbnails for finished long videos, ≤3/brand/hour) is approved.
